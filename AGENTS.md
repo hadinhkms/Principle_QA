@@ -68,7 +68,7 @@ Danh sách và mục đích từng skill: bảng "Bộ Kỹ Năng AI Agent" tron
 
 - Đang làm **trong repo này**: đọc thẳng `.agents/skills/` (kể cả thay đổi chưa commit).
 - Repo khác lấy skill từ bản **đã commit và push** trên `origin/main` (clone cục bộ → GitHub
-  `hadinhkms/Support_doc_n_TestCase` → bản copy trong repo đó), theo quy tắc "Nguồn skill & Live
+  `hadinhkms/Principle_QA` → bản copy trong repo đó), theo quy tắc "Nguồn skill & Live
   Skill Discovery" trong `AGENTS.md` của Hub framework. Vì vậy skill mới chỉ tới repo khác sau khi push.
 - Entry point theo AI: Claude Code đọc `CLAUDE.md`, Codex đọc `AGENTS.md`, Gemini CLI đọc `GEMINI.md`
   (import `AGENTS.md`). Thêm AI khác thì thêm entry point tương ứng trỏ về `AGENTS.md`.

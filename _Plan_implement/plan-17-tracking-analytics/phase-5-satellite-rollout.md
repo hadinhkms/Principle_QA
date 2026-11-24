@@ -47,7 +47,7 @@ bắn đúng 1 lần). Hành vi reload còn Open question nên không assert.
 ## Live Skill Discovery (bổ sung theo yêu cầu user)
 
 `AGENTS.md` của `_Automation-Project` và `_SV_Automation` (giống nhau) có quy tắc "Nguồn skill & Live Skill
-Discovery" ở mục 3A. Chỉ dùng skill **đã commit và push** lên `main` của `hadinhkms/Support_doc_n_TestCase`, lấy theo
+Discovery" ở mục 3A. Chỉ dùng skill **đã commit và push** lên `main` của `hadinhkms/Principle_QA`, lấy theo
 thứ tự:
 
 1. Clone cục bộ `D:/_QA_Test_Automation`, nhánh `origin/main` (`git fetch` → `ls-tree` → `show "origin/main:./<path>"`;
