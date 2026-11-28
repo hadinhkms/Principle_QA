@@ -2,7 +2,7 @@
 
 > **Plan ID:** `PLAN-QA-20-hub-health-2026-11-07` · **Trạng thái:** `DONE` · **Baseline:** `ddf5ea9` (refreshed `88eaf60`, 2026-11-29) · **Cấp độ:** L2  
 > **Research Gate:** R0 Internal Maintenance (bảo trì nội bộ QA Hub dựa trên audit 2026-11-07)  
-> **Nguồn gốc:** [../20_HUB_HEALTH_MAINTENANCE_PLAN.md](../20_HUB_HEALTH_MAINTENANCE_PLAN.md) — giữ nguyên, không xoá.
+> **Nguồn gốc:** [./20_HUB_HEALTH_MAINTENANCE_PLAN.md](./20_HUB_HEALTH_MAINTENANCE_PLAN.md) — giữ nguyên, không xoá.
 
 ---
 

@@ -86,7 +86,7 @@ heuristic phù hợp charter; không cố chạy hết.
 
 | Loại | Điều kiện | Hành động |
 |---|---|---|
-| `BUG-xx` | Vi phạm ít nhất một oracle mạnh (Claims, Standards, Purpose, History) **và** qua cổng mục 14 của workspace: loại trừ lỗi script/môi trường, tái hiện ≥ 3 lần, có bằng chứng kép | Báo bug theo mẫu workspace, có mục **`Bối cảnh nghiệp vụ`**, ảnh khoanh đỏ (`captureAnnotatedBugEvidence`) |
+| `BUG-xx` | Vi phạm ít nhất một oracle mạnh (Claims, Standards, Purpose, History) **và** qua cổng mục 14 của workspace: loại trừ lỗi script/môi trường, tái hiện ≥ 2 lần liên tiếp cho deterministic (3 lần cho intermittent/flaky), có bằng chứng kép | Báo bug theo mẫu workspace, có mục **`Bối cảnh nghiệp vụ`**, ảnh khoanh đỏ (`captureAnnotatedBugEvidence`) |
 | `SUSPECT` | Bất thường nhưng chưa tái hiện ổn định hoặc chỉ vi phạm oracle yếu (Comparable, Image) | Ghi vào report, không báo bug; đề xuất probe (vd `Promise.all`, `expectMultiTabConcurrency`) |
 | `Q-xxx` | Requirement im lặng, oracle mâu thuẫn nhau | Mở câu hỏi cho PO; không tự bịa Expected result |
 | `TC-xxx` mới | Kịch bản đáng giữ để hồi quy | Thêm vào `test-cases/` theo quy tắc mã TC (lớn nhất + 1), cân nhắc automation |

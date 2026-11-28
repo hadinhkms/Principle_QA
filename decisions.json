@@ -109,7 +109,7 @@
       "status": "confirmed",
       "answer": {
         "optionId": "keep-tools-qa",
-        "note": "Chốt theo chuẩn Principle_QA: giữ tools/qa (zero-dep, có unit test đầy đủ & tích hợp qa:check); loại qa-trace khỏi kênh sync (xem docs/external-handoffs.md).",
+        "note": "Chốt theo chuẩn Principle_QA: giữ tools/qa (zero-dep, có unit test đầy đủ & tích hợp qa:check); loại qa-trace khỏi kênh sync (xem _Plan_implement/EXTERNAL_HANDOFFS.md).",
         "confirmedBy": "CEO (Owner-delegated)",
         "confirmedAt": "2026-11-29"
       }
@@ -194,7 +194,7 @@
       "status": "confirmed",
       "answer": {
         "optionId": "move-to-hub",
-        "note": "Framework đã đưa lên Principle_QA và khai chuẩn trong sync-manifest.json (ship cho skills/tooling/templates/docs; seed là starter template copy-if-missing, consumer tự override; own cho business/decisions). Phần sync tại _Automation-Project ghi ở docs/external-handoffs.md.",
+        "note": "Framework đã đưa lên Principle_QA và khai chuẩn trong sync-manifest.json (ship cho skills/tooling/templates/docs; seed là starter template copy-if-missing, consumer tự override; own cho business/decisions). Phần sync tại _Automation-Project ghi ở _Plan_implement/EXTERNAL_HANDOFFS.md.",
         "confirmedBy": "CEO (Owner-delegated)",
         "confirmedAt": "2026-11-29"
       }

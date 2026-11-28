@@ -10,7 +10,7 @@
 | Nhóm trong `sync-manifest.json` | Nội dung điển hình | Cách consumer nhận | Có được sửa tại chỗ? |
 |---|---|---|---|
 | **`ship`** | `.agents/skills/`, `docs/`, `templates/`, `tools/qa/`, `tools/boundary/`, `tools/decisions/`, `tools/scaffold/`, `tools/skills/`, `.github/copilot-instructions.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Đồng bộ từ bản đã commit/push trên Hub | **Không** — mọi lần sync mới sẽ ghi đè |
-| **`seed`** | `qa.config.json`, `playwright/package.json`, `playwright/playwright.config.ts`, `playwright/tests/support/`, `.github/workflows/playwright.yml`, `.githooks/` | Khởi tạo một lần nếu consumer chưa có | **Có** — tùy biến theo sản phẩm |
+| **`seed`** | `qa.config.json`, `playwright/package.json`, `playwright/playwright.config.ts`, `playwright/tests/support/`, `.githooks/` | Khởi tạo một lần nếu consumer chưa có | **Có** — tùy biến theo sản phẩm |
 | **`own`** | `requirements/`, `test-cases/`, `playwright/tests/pages/`, `playwright/tests/data/`, `playwright/tests/<domain>/`, `decisions.json` | Consumer tự sở hữu | **Có** — Hub **không bao giờ** copy fixture `REQ-001` của Hub vào đây |
 
 > **Lưu ý quan trọng:** `requirements/REQ-001-sign-in.md`, `test-cases/REQ-001-sign-in.md`, `playwright/tests/auth/login.spec.ts` trong `Principle_QA` chỉ là **fixture minh họa và tự kiểm chứng framework**. Consumer không được copy các file `own` này làm coverage sản phẩm.
@@ -46,7 +46,7 @@
 5. **Cập nhật định kỳ từ Hub:**
    - So sánh `git diff` giữa commit SHA cũ và mới của Hub trước khi nâng phiên bản.
    - Chạy lại `npm run skills:check`, `npm run qa:check`, và `cd playwright && npm run verify`.
-   - Với các file nhóm `seed` (như `playwright/package.json` hoặc `.github/workflows/playwright.yml`), đối chiếu mục *Ghi chú nâng cấp `seed`* trong `README.md` của Hub và tự hợp nhất có kiểm soát.
+   - Với các file nhóm `seed` (như `playwright/package.json` hoặc `playwright/playwright.config.ts`), đối chiếu mục *Ghi chú nâng cấp `seed`* trong `README.md` của Hub và tự hợp nhất có kiểm soát.
 
 ---
 

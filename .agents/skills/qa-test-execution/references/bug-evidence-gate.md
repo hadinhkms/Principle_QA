@@ -1,6 +1,6 @@
 # Bug Evidence Gate — kiểm chứng trước khi báo bug
 
-Bổ sung cho Rule 14. Tái hiện đủ 3/3 lần **chưa đủ** nếu cả 3 lần đều đo sai cùng một cách.
+Bổ sung cho Rule 14. Tái hiện đủ 2/2 lần (deterministic) hay 3/3 lần (intermittent/flaky) **chưa đủ** nếu cả các lần đều đo sai cùng một cách.
 Trước khi đưa bất kỳ phát hiện nào vào bug draft hoặc báo cáo, phải qua đủ 4 cổng dưới đây.
 
 ## Cổng 1 — Đo đúng cái người dùng nhìn thấy (UI)

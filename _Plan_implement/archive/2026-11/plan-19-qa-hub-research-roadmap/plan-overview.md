@@ -1,8 +1,8 @@
 # Plan 19 — QA Hub Research & Improvement Roadmap — Plan Overview
 
-> **Plan ID:** `PLAN-QA-19-hub-research-roadmap-2026-11-06` · **Trạng thái:** `DONE` (100% phạm vi Hub hoàn tất; các hạng mục ngoài repo chuyển sang `docs/external-handoffs.md`) · **Baseline:** `ddf5ea9` (chuẩn hoá 2026-11-29 @ `88eaf60`) · **Cấp độ:** L3  
+> **Plan ID:** `PLAN-QA-19-hub-research-roadmap-2026-11-06` · **Trạng thái:** `DONE` (100% phạm vi Hub hoàn tất; các hạng mục ngoài repo chuyển sang [../../../EXTERNAL_HANDOFFS.md](../../../EXTERNAL_HANDOFFS.md)) · **Baseline:** `ddf5ea9` (chuẩn hoá 2026-11-29 @ `88eaf60`) · **Cấp độ:** L3  
 > **Research Gate:** R0 Internal Hub Research (đối chiếu 2026-11-06: Agent Skills Spec, Vercel Skills CLI, Testomatio AI Skills, Microsoft Playwright CLI & `docs/testing-capability-inventory.md`)  
-> **Nguồn gốc:** [../19_QA_HUB_RESEARCH_IMPROVEMENT_ROADMAP.md](../19_QA_HUB_RESEARCH_IMPROVEMENT_ROADMAP.md) — giữ nguyên, không xoá.
+> **Nguồn gốc:** [./19_QA_HUB_RESEARCH_IMPROVEMENT_ROADMAP.md](./19_QA_HUB_RESEARCH_IMPROVEMENT_ROADMAP.md) — giữ nguyên, không xoá.
 
 ---
 

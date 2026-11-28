@@ -120,7 +120,7 @@ Before reporting any application defect (`BUG-xx`) discovered during deep testin
    - Inspect whether the failure was caused by the **test script itself**: wrong/fragile selector, missing `await`, interacting before hydration/animation settles, dirty/colliding test data from a prior run, or expired fixture credentials.
    - If caused by the test script or environment setup: **fix the test script immediately and re-run**. Never report a test-script mistake as an application bug.
 2. **Prove Deterministic Reproducibility**:
-   - Re-run the exact scenario in a clean state (`npx playwright test <spec> --repeat-each=3` or isolated executions) to verify reproducibility.
+   - Re-run the exact scenario in a clean state (`npx playwright test <spec> --repeat-each=2` for deterministic bugs; `--repeat-each=3` for intermittent/flaky bugs, or isolated executions) to verify reproducibility.
    - A finding is only classified as a **Confirmed Bug (`BUG-xx`)** if it reproduces consistently with the same symptom and root cause.
    - If a failure disappears on re-run, do **not** guess it is a bug: either fix the test's async waiting, or—if suspecting an application race condition—construct a concurrency probe (`Promise.all`, `expectIdempotentSubmit`, `expectMultiTabConcurrency`) that reliably reproduces the defect.
 3. **Require Dual Evidence & Clear Bug Presentation**:

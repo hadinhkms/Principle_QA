@@ -2,7 +2,7 @@
 
 > **Cập nhật gần nhất:** 2026-11-29 (**14/14 plan đã hoàn tất & archive**, 0 plan treo)  
 > **Chuẩn áp dụng:** Master Process (`.master_process/plan/README.md`, `plan-check`, `plan-archive`).  
-> **Hạng mục ngoài phạm vi Hub:** [../docs/external-handoffs.md](../docs/external-handoffs.md) (remote GitHub, satellite repos `_Automation-Project` / `CarThings` / `Vieclam24h`, Mixpanel EU MCP, Jira `JS-8939`, app đích thật).
+> **Hạng mục ngoài phạm vi Hub:** [EXTERNAL_HANDOFFS.md](EXTERNAL_HANDOFFS.md) (remote GitHub, satellite repos `_Automation-Project` / `CarThings` / `Vieclam24h`, Mixpanel EU MCP, Jira `JS-8939`, app đích thật).
 
 ---
 
@@ -14,7 +14,7 @@ _Không còn plan nào đang treo mở._ Tất cả 14/14 plan của `Principle_
 
 - Kiểm tra cấu trúc plan: `python .master_process/master.py plan-check _Plan_implement/archive/.../plan-overview.md`
 - Toàn bộ file trong `_Plan_implement/archive/` được index SHA-256 trong [archive/index.json](archive/index.json).
-- Hạng mục ngoài phạm vi repo `Principle_QA` được theo dõi tập trung tại [../docs/external-handoffs.md](../docs/external-handoffs.md).
+- Hạng mục ngoài phạm vi repo `Principle_QA` được theo dõi tập trung tại [EXTERNAL_HANDOFFS.md](EXTERNAL_HANDOFFS.md).
 
 ---
 

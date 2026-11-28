@@ -57,7 +57,7 @@ Lập ngày 2026-09-20. Nguồn: Audit đọc trực tiếp 3 repo: D:\_QA_Test_
 ```
 ĐÃ XÁC NHẬN: Giữ tools/qa, loại qa-trace khỏi sync
 Người xác nhận: CEO (Owner-delegated)    Ngày: 2026-11-29
-Ghi chú: Chốt theo chuẩn Principle_QA: giữ tools/qa (zero-dep, có unit test đầy đủ & tích hợp qa:check); loại qa-trace khỏi kênh sync (xem docs/external-handoffs.md).
+Ghi chú: Chốt theo chuẩn Principle_QA: giữ tools/qa (zero-dep, có unit test đầy đủ & tích hợp qa:check); loại qa-trace khỏi kênh sync (xem _Plan_implement/EXTERNAL_HANDOFFS.md).
 ```
 
 ---
@@ -111,7 +111,7 @@ Ghi chú: Hub sở hữu hoàn toàn CLAUDE.md, AGENTS.md, GEMINI.md, .github/co
 ```
 ĐÃ XÁC NHẬN: Đưa framework lên Hub trước, giữ nguyên nhóm ship
 Người xác nhận: CEO (Owner-delegated)    Ngày: 2026-11-29
-Ghi chú: Framework đã đưa lên Principle_QA và khai chuẩn trong sync-manifest.json (ship cho skills/tooling/templates/docs; seed là starter template copy-if-missing, consumer tự override; own cho business/decisions). Phần sync tại _Automation-Project ghi ở docs/external-handoffs.md.
+Ghi chú: Framework đã đưa lên Principle_QA và khai chuẩn trong sync-manifest.json (ship cho skills/tooling/templates/docs; seed là starter template copy-if-missing, consumer tự override; own cho business/decisions). Phần sync tại _Automation-Project ghi ở _Plan_implement/EXTERNAL_HANDOFFS.md.
 ```
 
 ---

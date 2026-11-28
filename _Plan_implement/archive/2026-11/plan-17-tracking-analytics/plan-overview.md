@@ -1,9 +1,9 @@
 # Plan 17 — Tracking & Analytics Review (Mixpanel) — Plan Overview (Standardized Index)
 
-> **Plan ID:** `PLAN-QA-17-tracking-analytics-2026-11-05` · **Trạng thái:** `DONE (Hub Scope) — External items moved to docs/external-handoffs.md`  
+> **Plan ID:** `PLAN-QA-17-tracking-analytics-2026-11-05` · **Trạng thái:** `DONE (Hub Scope) — External items moved to _Plan_implement/EXTERNAL_HANDOFFS.md`  
 > **Baseline:** `bc64c08` (chuẩn hoá 2026-11-29 @ `b763275`) · **Cấp độ:** L2  
 > **Research:** Không áp dụng (L2 — quy tắc chọn nguồn đã chốt với Owner 2026-11-05)  
-> **Nguồn gốc:** [../17_TRACKING_ANALYTICS_SKILL_PLAN.md](../17_TRACKING_ANALYTICS_SKILL_PLAN.md) — giữ nguyên, không xoá.
+> **Nguồn gốc:** [./17_TRACKING_ANALYTICS_SKILL_PLAN.md](./17_TRACKING_ANALYTICS_SKILL_PLAN.md) — giữ nguyên, không xoá.
 
 ---
 
@@ -24,15 +24,15 @@ Phase 1 (DONE) ──► Phase 2 (DONE) ──► Phase 3 (DONE) ──► Phase
 
 ## 3. Liên Kết Bằng Chứng & Quy Tắc
 - Báo cáo pilot thực tế: [evidence/pilot-JS-8939.md](evidence/pilot-JS-8939.md)
-- Phạm vi Hub (`Principle_QA`) của Plan 17 (Phases 1–3 + `GEMINI.md` + SKILL Step 6) đã hoàn tất 100%; chỉ còn các mục phụ thuộc môi trường ngoài/Owner ở Phases 4–5 nên giữ ở khu vực **Bị chặn một phần** trên `_Plan_implement/README.md` cho tới khi Owner chốt đóng hoặc hoàn tất MCP EU & Jira.
+- Phạm vi Hub (`Principle_QA`) của Plan 17 (Phases 1–3 + `GEMINI.md` + SKILL Step 6) đã hoàn tất 100%; các mục phụ thuộc môi trường ngoài/Owner ở Phases 4–5 được chuyển sang [../../../EXTERNAL_HANDOFFS.md](../../../EXTERNAL_HANDOFFS.md) để đóng và lưu trữ plan tại Hub.
 
 ## 4. Checklist Tổng Thể
 - [x] Phases 1–3 tại Hub (`Principle_QA`) hoàn tất & pass gates
 - [x] Phase 4 Desktop guest pilot & Phase 5 rollout đã thực thi cục bộ
 - [x] Chuẩn hoá phân tách Hub vs Nhóm C (2026-11-29)
-- [x] Chuyển toàn bộ hạng mục ngoài phạm vi Hub (Mixpanel EU MCP, comment Jira `JS-8939`, commit 2 repo satellite `_Automation-Project` & `_SV_Automation`) sang [../../docs/external-handoffs.md](../../docs/external-handoffs.md) §3
+- [x] Chuyển toàn bộ hạng mục ngoài phạm vi Hub (Mixpanel EU MCP, comment Jira `JS-8939`, commit 2 repo satellite `_Automation-Project` & `_SV_Automation`) sang [../../../EXTERNAL_HANDOFFS.md](../../../EXTERNAL_HANDOFFS.md) §3
 
 ## I. Bằng Chứng Thực Nghiệm (Evidence Block)
 - **Ngày đóng phạm vi Hub:** 2026-11-29 (`main @ 88eaf60` + Plan completion).
 - **Phạm vi Hub đã hoàn tất 100%:** Skill `qa-tracking-analytics`, helper `mixpanel-capture.ts` + `HM-16` spec (`mixpanel-capture.spec.ts`), `templates/tracking-plan-template.md`, capability `tracking` trong `tools/qa`, `GEMINI.md` & quy tắc Live Skill Discovery (`AGENTS.md`), đồng bộ format câu hỏi `Q-001` trong `tracking-review-report.md`.
-- **Hạng mục ngoài phạm vi Hub:** Đã ghi nhận đầy đủ tại `docs/external-handoffs.md` §2–3 để không treo mở tại Hub.
+- **Hạng mục ngoài phạm vi Hub:** Đã ghi nhận đầy đủ tại `_Plan_implement/EXTERNAL_HANDOFFS.md` §2–3 để không treo mở tại Hub.

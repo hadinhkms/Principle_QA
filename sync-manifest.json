@@ -123,10 +123,6 @@
       "reason": "Luồng đăng nhập khác nhau theo sản phẩm"
     },
     {
-      "path": ".github/workflows/playwright.yml",
-      "reason": "Project đổi trigger/secret/shard theo nhu cầu"
-    },
-    {
       "path": ".githooks",
       "reason": "Hook mẫu opt-in (git config core.hooksPath .githooks) chạy qa:limits --staged --strict"
     },
@@ -201,6 +197,10 @@
     {
       "path": "tools/ci",
       "reason": "CI glue của riêng repo: chọn test theo REQ bị PR ảnh hưởng (bug-hunting Phase 4). Hub chưa có."
+    },
+    {
+      "path": ".github/workflows/playwright.yml",
+      "reason": "Quyết định D-10: không bao giờ sync .github/workflows sang satellite; mỗi repo tự quản lý CI workflow & secret riêng."
     },
     {
       "path": ".quality-policy.json",

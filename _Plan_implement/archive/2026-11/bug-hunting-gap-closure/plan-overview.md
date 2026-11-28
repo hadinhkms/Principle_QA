@@ -1,9 +1,9 @@
 # Bug-Hunting Gap Closure — Plan Overview (Standardized Index)
 
-> **Plan ID:** `PLAN-QA-bug-hunting-gap-closure-2026-11-04` · **Trạng thái:** `DONE (Hub Scope) — External items moved to docs/external-handoffs.md`  
+> **Plan ID:** `PLAN-QA-bug-hunting-gap-closure-2026-11-04` · **Trạng thái:** `DONE (Hub Scope) — External items moved to _Plan_implement/EXTERNAL_HANDOFFS.md`  
 > **Baseline:** `main` (2026-11-04; refreshed 2026-11-29 @ `b763275`) · **Cấp độ:** L3  
 > **Research:** Không áp dụng bổ sung (kế thừa `RES-16` & Plan 16 đã lưu trữ)  
-> **Nguồn gốc:** [../BUG_HUNTING_GAP_CLOSURE_ROADMAP.md](../BUG_HUNTING_GAP_CLOSURE_ROADMAP.md) — giữ nguyên, không xoá.
+> **Nguồn gốc:** [./BUG_HUNTING_GAP_CLOSURE_ROADMAP.md](./BUG_HUNTING_GAP_CLOSURE_ROADMAP.md) — giữ nguyên, không xoá.
 
 ---
 
@@ -30,14 +30,14 @@ Owned product source ──► Phase 5 (hiện N/A)
 
 ## 3. Liên Kết & Ghi Chú Chuẩn Hoá
 - 6 file `phase-0..5` giữ nguyên nội dung kiểm chứng chi tiết gốc bằng tiếng Anh (không viết lại hay làm mất bằng chứng kiểm tra ngày 2026-11-04).
-- Không đóng/archive plan này cho tới khi Owner quyết định: (a) giữ chờ môi trường đích, hoặc (b) đóng dạng `SUPERSEDED / SCOPE_MOVED_TO_SATELLITE` theo định hướng Plan 19 (`REQ-001` là fixture demo của Hub, không phải backlog sản phẩm).
+- Plan đã đóng theo phạm vi Hub (`REQ-001` là fixture demo của Hub); các hạng mục phụ thuộc app đích thật & hosted PR run được chuyển sang [../../../EXTERNAL_HANDOFFS.md](../../../EXTERNAL_HANDOFFS.md) §4.
 
 ## 4. Checklist Tổng Thể
 - [x] Toàn bộ phần tự chủ tại Hub ở Phases 0–4 đã có mã nguồn & kiểm chứng cục bộ
 - [x] Chuẩn hoá phân tách Hub vs Nhóm C (2026-11-29)
-- [x] Đóng theo phạm vi Hub (`REQ-001` là fixture demo của Hub; toàn bộ mục phụ thuộc app đích thật & hosted PR run chuyển sang [../../docs/external-handoffs.md](../../docs/external-handoffs.md) §4)
+- [x] Đóng theo phạm vi Hub (`REQ-001` là fixture demo của Hub; toàn bộ mục phụ thuộc app đích thật & hosted PR run chuyển sang [../../../EXTERNAL_HANDOFFS.md](../../../EXTERNAL_HANDOFFS.md) §4)
 
 ## I. Bằng Chứng Thực Nghiệm (Evidence Block)
 - **Ngày đóng phạm vi Hub:** 2026-11-29 (`main @ 88eaf60` + Plan completion).
 - **Phạm vi Hub đã hoàn tất 100%:** `tools/ci/pr-impact.js`, `tools/qa/lib/testing-health.js`, `TC-014` & `TC-021`, sửa HM-14 timeout (`16ad952`) & ổn định HM-04/05 (`15/15` PASS `--repeat-each=3`), xác nhận Phase 5 `N/A` cho product code tại Hub.
-- **Hạng mục ngoài phạm vi Hub:** Đã ghi nhận đầy đủ tại `docs/external-handoffs.md` §4 (áp dụng lên app đích thật khi có repo sản phẩm mục tiêu).
+- **Hạng mục ngoài phạm vi Hub:** Đã ghi nhận đầy đủ tại `_Plan_implement/EXTERNAL_HANDOFFS.md` §4 (áp dụng lên app đích thật khi có repo sản phẩm mục tiêu).
