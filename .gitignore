@@ -40,7 +40,8 @@ desktop.ini
 npm-debug.log*
 
 # AI-generated tests, drafts & temporary test scripts (Tuyệt đối không commit lên Git)
-.ai/
+# (.ai/knowledge & .ai/learning governance được quản lý bởi Master Process; chỉ ignore scratch bên trong)
+.ai/learning/scratch/
 ai/
 playwright/tests/ai/
 playwright/tests/**/ai_*

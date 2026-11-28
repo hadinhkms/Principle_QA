@@ -193,6 +193,10 @@
     {
       "path": "tools/ci",
       "reason": "CI glue của riêng repo: chọn test theo REQ bị PR ảnh hưởng (bug-hunting Phase 4). Hub chưa có."
+    },
+    {
+      "path": ".quality-policy.json",
+      "reason": "Override nhỏ của Master Process modularity audit (cho phép .code-snippets là dataExtension)."
     }
   ],
   "notes": [
