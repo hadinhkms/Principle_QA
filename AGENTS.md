@@ -20,7 +20,7 @@ Chạy ở **thư mục gốc**:
 | `npm run qa:summary` | Tóm tắt chỉ số sức khỏe QA (hỗ trợ `--json` cho Dashboard) |
 | `npm run qa:fix` | Tự động sửa và chuẩn hoá liên kết truy vết (hỗ trợ `--dry-run`) |
 | `npm run qa:drift` | Phát hiện liên kết truy vết bị mục/lệch |
-| `npm run qa:limits` | Kiểm tra trần số dòng, vùng vàng 80%, độ dài dòng & file nháp trước khi commit |
+| `npm run qa:limits` | Kiểm tra trần số dòng, vùng vàng 80%, độ dài dòng & file nháp cho `playwright/` + `tools/` trước khi commit |
 | `npm run qa:boundary` | Kiểm tra ranh giới đồng bộ Hub <-> Project |
 | `npm run qa:check` | Gate cuối: boundary + drift + gaps + limits (đồng bộ với CI job `traceability`) |
 | `npm run qa:learn` | Thu thập bài học từ diff/decisions vào tri thức cục bộ (`--apply` / `--dry-run`) |

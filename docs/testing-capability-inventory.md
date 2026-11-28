@@ -62,5 +62,6 @@
    - Tỷ trọng thực tế được điều chỉnh theo kiến trúc và rủi ro của từng consumer (ví dụ: microservice thuần API tăng tỷ trọng API/Contract; sản phẩm nặng tương tác giao diện/multi-portal cần tỷ trọng UI geometry & cross-portal cao hơn ở Critical User Journeys).
 3. **5 Điều Kiện Bắt Buộc Trước Khi Rollout Capability Mở Rộng (`CAP-10` Visual, `CAP-11` Performance/k6, `CAP-12` CDC/Pact):**
    - Chỉ chuyển từ `Proposed` / `Partial` sang triển khai mặc định hoặc adapter chính thức khi đủ 5 thông tin từ Consumer Owners (`GAP-19-4`): **(1) Owner**, **(2) Consumer pilot repo**, **(3) Đánh giá chi phí & rủi ro**, **(4) Chiến lược kiểm chứng (SLO / topology / baseline governance)**, và **(5) Cơ chế bật/tắt `opt-in`** (không tăng thời gian cài đặt hay CI cho repo không bật).
+   - **Quyết định Zero-Bloat tại Hub (2026-11-29):** Không cài thêm dependency nặng cho visual/perf/CDC vào Hub `Principle_QA` khi chưa có consumer pilot + SLO thực tế; mọi mở rộng tương lai bắt buộc theo mô hình opt-in adapter.
 
 

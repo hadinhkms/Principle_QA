@@ -137,13 +137,14 @@ function checkCodeLimits(root, options = {}) {
   const todayIso = options.todayIso || new Date().toISOString().slice(0, 10);
   const gitCtx = options.gitContext || resolveGitContext(root, { baseRef: options.baseRef });
 
+  const extraIncludes = options.include === undefined ? ['tools'] : options.include;
   const { files: discovered, skippedByIgnoreSpecs, scanRoot } = collectAutomationFiles(
     root,
     projectDir,
     policy,
     cfg.ignoreSpecs || [],
     gitCtx,
-    options.include || [],
+    extraIncludes,
   );
 
   const targetFiles = discovered.filter((relPath) => {

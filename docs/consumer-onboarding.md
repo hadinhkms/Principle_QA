@@ -21,7 +21,7 @@
 
 1. **Chốt phiên bản nguồn từ Hub (pin commit SHA hoặc release tag):**
    - Không trỏ floating branch cho repo sản phẩm quan trọng; ghi rõ commit SHA (ví dụ `6fa7934`) hoặc release tag (ví dụ `v1.x.y`) của `hadinhkms/Principle_QA`.
-   - Kênh phát hành hiện hành là đồng bộ nội bộ từ bản đã commit/push của Hub; việc hỗ trợ thêm kênh `npx skills` tùy chọn đang chờ Owner chốt (`GAP-19-1`).
+   - Kênh phát hành chính là đồng bộ nội bộ từ bản đã commit/push của Hub (`sync-manifest.json` + `_Automation-Project`); `npx skills` được hỗ trợ dưới dạng kênh **opt-in** cho người dùng/consumer muốn kéo trực tiếp mà không thêm bước build/publish nặng vào Hub.
 2. **Cài / đồng bộ đúng tập `ship` (và `seed` còn thiếu):**
    - Copy `.agents/skills/`, `docs/`, `templates/`, `tools/{qa,boundary,decisions,scaffold,skills}/`, và bộ entry point (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`).
    - Nếu consumer là repo mới, khởi tạo thêm `qa.config.json` (khai đúng `projectDir`, `project`, `requirementsDir`, `testCasesDir`) và `sync-manifest.json`.

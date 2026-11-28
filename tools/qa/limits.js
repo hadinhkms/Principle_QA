@@ -3,13 +3,14 @@
 /**
  * Cổng kiểm tra giới hạn kích thước code automation trước khi commit.
  *
- *   node tools/qa/limits                  quét toàn bộ thư mục automation (<projectDir>)
+ *   node tools/qa/limits                  quét toàn bộ thư mục automation (<projectDir> + tools/)
  *   node tools/qa/limits --strict         exit 1 khi có finding từ mức major trở lên
  *   node tools/qa/limits --changed        chỉ kiểm tra file đã sửa / thêm mới so với nhánh gốc
  *   node tools/qa/limits --staged         chỉ kiểm tra file đang staged
  *   node tools/qa/limits --json           xuất JSON sạch cho CI / AI Agent đọc
  *   node tools/qa/limits --project-dir=X  ghi đè thư mục Playwright
- *   node tools/qa/limits --include=tools  quét bổ sung thư mục ngoài <projectDir> (opt-in)
+ *   node tools/qa/limits --include=X      quét bổ sung thư mục ngoài <projectDir> (mặc định: tools)
+ *   node tools/qa/limits --no-tools       tắt quét mặc định thư mục tools/
  *   node tools/qa/limits --base=REF       ghi đè mốc Git base cho kiểm tra vùng vàng 80%
  */
 
@@ -27,7 +28,7 @@ const bold = (s) => c('1', s);
 
 const SEVERITY_RANK = { blocker: 3, major: 2, minor: 1 };
 
-function appendIncludeDirs(target, rawValue) {
+function appendIncludeDirs(target, rawValue, root = ROOT) {
   const parts = String(rawValue || '')
     .split(',')
     .map((p) => p.trim())
@@ -37,14 +38,22 @@ function appendIncludeDirs(target, rawValue) {
   }
   for (const part of parts) {
     const normalized = part.replace(/\\/g, '/').replace(/^\.\/+|\/+$/g, '');
-    if (!normalized || normalized.startsWith('..') || path.isAbsolute(part)) {
+    const rel = normalized ? path.relative(root, path.resolve(root, normalized)).replace(/\\/g, '/') : '';
+    if (
+      !normalized ||
+      !rel ||
+      rel === '..' ||
+      rel.startsWith('../') ||
+      path.isAbsolute(rel) ||
+      path.isAbsolute(part)
+    ) {
       throw new Error(`Đường dẫn --include không hợp lệ (phải là đường dẫn tương đối trong repo): "${part}"`);
     }
     if (!target.includes(normalized)) target.push(normalized);
   }
 }
 
-function parseLimitsArgs(argv) {
+function parseLimitsArgs(argv, root = ROOT) {
   const flags = {
     json: false,
     strict: false,
@@ -52,7 +61,7 @@ function parseLimitsArgs(argv) {
     stagedOnly: false,
     projectDir: null,
     baseRef: null,
-    include: [],
+    include: ['tools'],
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -60,6 +69,7 @@ function parseLimitsArgs(argv) {
     else if (arg === '--strict') flags.strict = true;
     else if (arg === '--changed' || arg === '--changed-only') flags.changedOnly = true;
     else if (arg === '--staged') flags.stagedOnly = true;
+    else if (arg === '--no-tools') flags.include = flags.include.filter((d) => d !== 'tools');
     else if (arg.startsWith('--project-dir=')) flags.projectDir = arg.slice('--project-dir='.length).trim();
     else if (arg === '--project-dir' && argv[i + 1]) {
       flags.projectDir = argv[i + 1].trim();
@@ -69,12 +79,12 @@ function parseLimitsArgs(argv) {
       flags.baseRef = argv[i + 1].trim();
       i += 1;
     } else if (arg.startsWith('--include=')) {
-      appendIncludeDirs(flags.include, arg.slice('--include='.length));
+      appendIncludeDirs(flags.include, arg.slice('--include='.length), root);
     } else if (arg === '--include') {
       if (!argv[i + 1] || argv[i + 1].startsWith('-')) {
         throw new Error('Cờ --include thiếu đường dẫn thư mục (ví dụ: --include=tools).');
       }
-      appendIncludeDirs(flags.include, argv[i + 1]);
+      appendIncludeDirs(flags.include, argv[i + 1], root);
       i += 1;
     } else {
       throw new Error(`Cờ không hợp lệ cho qa:limits: ${arg}`);
@@ -122,7 +132,7 @@ function renderHuman(result) {
 function runCli(argv = process.argv.slice(2), root = ROOT) {
   let flags;
   try {
-    flags = parseLimitsArgs(argv);
+    flags = parseLimitsArgs(argv, root);
   } catch (err) {
     if (argv.includes('--json')) {
       process.stdout.write(`${JSON.stringify({ error: err.message })}\n`);

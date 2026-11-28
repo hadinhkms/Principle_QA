@@ -47,4 +47,4 @@
 - **Category**: Selector Fragility
 - **Trigger**: Locator dùng `nth-child`, `nth()`, XPath tuyệt đối, chuỗi CSS dài hoặc class do CSS-in-JS/bundler sinh ra (`.css-1x2y3z`).
 - **Failure Mode**: Đổi bố cục nhỏ là test vỡ (false negative), hoặc tệ hơn trỏ nhầm sang phần tử khác cùng vị trí và vẫn PASS (false positive).
-- **Actionable Check**: Dùng `getByRole`/`getByLabel`/`getByTestId` theo `docs/selector-convention.md`; nếu buộc dùng `nth()` thì neo trong vùng chứa có ngữ nghĩa và assert nội dung phần tử.
+- **Actionable Check**: Dùng `getByRole` → `getByLabel` / `getByPlaceholder` → `getByText` → `getByTestId` theo `docs/selector-convention.md`; nếu buộc dùng `nth()` thì neo trong vùng chứa có ngữ nghĩa và assert nội dung phần tử.

@@ -178,3 +178,13 @@ test('TC-19-P1-02: docs/consumer-onboarding.md tồn tại, được liên kết
   const readme = fs.readFileSync(path.join(HUB_ROOT, 'README.md'), 'utf8');
   assert.match(readme, /docs\/consumer-onboarding\.md/);
 });
+
+test('TC-19-P2-01: Ngữ nghĩa seed (copy-if-missing) & kênh phát hành nhất quán giữa sync-manifest.json và docs/consumer-onboarding.md', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(HUB_ROOT, 'sync-manifest.json'), 'utf8'));
+  assert.match(manifest.categories.seed, /Chỉ copy khi project chưa có\. Không bao giờ ghi đè/i);
+
+  const onboarding = fs.readFileSync(path.join(HUB_ROOT, 'docs', 'consumer-onboarding.md'), 'utf8');
+  assert.match(onboarding, /Khởi tạo một lần nếu consumer chưa có/);
+  assert.match(onboarding, /sync-manifest\.json/);
+  assert.match(onboarding, /npx skills.*opt-in/i);
+});

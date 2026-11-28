@@ -31,7 +31,7 @@ Automation đề xuất khi tổng điểm từ 17/25 hoặc là P0/P1 critical 
 
 ## Nguyên tắc Playwright
 
-- Dùng `getByRole`, `getByLabel`, `getByTestId`; tránh CSS/XPath phụ thuộc layout.
+- Dùng `getByRole` → `getByLabel` / `getByPlaceholder` → `getByText` → `getByTestId` (`data-testid`); tránh CSS/XPath mong manh phụ thuộc layout.
 - Mỗi test độc lập, không phụ thuộc thứ tự chạy.
 - Tạo dữ liệu bằng API/fixture khi có thể; UI chỉ kiểm chứng UI.
 - Không dùng `waitForTimeout`; chờ theo web-first assertion hoặc `waitForResponse` cho đúng request cần chờ (không dùng `networkidle`, ESLint chặn).

@@ -69,7 +69,7 @@ Khi phát hiện một test fail hoặc hành vi bất thường, **bắt buộc
 1. **Bước 4.1 — Loại trừ lỗi do Test Script / Môi trường:**
    - Kiểm tra xem lỗi có phải do sai locator, thiếu `await`, bấm khi trang chưa hydrate, dữ liệu test bị trùng từ lần chạy trước, hay cấu hình thiếu biến môi trường không. Nếu do test $\to$ sửa test ngay, **cấm báo là bug của ứng dụng**.
 2. **Bước 4.2 — Xác minh khả năng tái hiện (Reproducibility Verification):**
-   - Chạy lại kịch bản trong trạng thái sạch (`npx playwright test <spec> --repeat-each=3` hoặc gọi lại API độc lập). Chỉ khi lỗi tái hiện nhất quán mới được công nhận là **Confirmed Bug (`BUG-xx`)**.
+   - Chạy lại kịch bản trong trạng thái sạch: **2 lần liên tiếp** (`npx playwright test <spec> --repeat-each=2`) cho bug deterministic, **3 lần** (`--repeat-each=3`) cho bug intermittent/flaky, hoặc gọi lại API độc lập. Chỉ khi lỗi tái hiện nhất quán mới được công nhận là **Confirmed Bug (`BUG-xx`)**.
 3. **Bước 4.3 — Bằng chứng kép & Trình bày Báo cáo Bug (Dual Proof):**
    - **Mục mô tả tình huống:** Đặt tên đúng là **`Bối cảnh nghiệp vụ`** (ngắn gọn, tự nhiên, dễ hình dung tác động tới người dùng/hệ thống).
    - **Bằng chứng thực thi:** Log từ `runtimeTrap`, cURL/HTTP status & payload thực tế, kết quả truy vấn DB thực tế so với mong đợi.

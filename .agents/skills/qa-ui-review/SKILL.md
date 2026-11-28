@@ -103,7 +103,7 @@ Keep **classification**, **severity**, and **confidence** separate:
 | Static risk (`UI-RISK-xx`) | Concrete source path/line and a plausible trigger; rendered impact remains unverified. |
 | Confirmed bug (`BUG-xx`) | The reproducibility and dual-proof gate in workspace rule 14 has been satisfied. |
 | Design recommendation (`UI-REC-xx`) | Optional improvement, tied to a user goal; not counted as a defect. |
-| Open question (`Q-xx`) | Expected behavior or product scope needs confirmation. |
+| Open question (`Q-xxx`, vd `Q-001`) | Expected behavior or product scope needs confirmation. |
 
 - Missing utility classes alone are not defects. Trace the effective styles,
   constraints, component behavior, and data path. Do not invent file lines or

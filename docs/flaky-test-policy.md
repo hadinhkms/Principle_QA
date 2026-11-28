@@ -22,20 +22,21 @@ Test được coi là **flaky** khi cho kết quả khác nhau trên cùng một
    | Locator không ổn định | Fail sau khi UI đổi nhỏ | Áp `docs/selector-convention.md` |
    | Hạ tầng | Timeout mạng, môi trường sập | Sửa môi trường, không sửa test |
 
-4. **Sửa hoặc quarantine trong 3 ngày làm việc.** Nếu chưa sửa được:
+4. **Sửa hoặc quarantine trong 3 ngày làm việc.** Không được quarantine test thuộc nhóm security hoặc blocker. Với test flaky ngoài tầm kiểm soát được phép quarantine có thời hạn:
 
    ```ts
-   // QUARANTINE - issue #123 - owner: @qa-an - review lai: 2026-10-05
+   // QUARANTINE - ISS-123 - owner: @qa-an - review lai: 2026-10-05
    test('TC-0xx - ...', { tag: ['@wip'] }, async () => { ... });
    ```
 
-   Tag `@wip` bị loại khỏi `npm run test:regression` và khỏi gate của PR, nhưng **vẫn chạy ở nightly** để không bị quên.
+   Tag `@wip` bị loại khỏi `npm run test:regression` và khỏi gate của PR, nhưng **vẫn chạy ở nightly** và **bắt buộc báo rõ trong summary**, không âm thầm bỏ qua.
 
-5. **Hạn quarantine tối đa 2 tuần.** Quá hạn: hoặc sửa, hoặc xoá test và ghi lại rủi ro chưa được phủ vào mục `Uncovered risk` của file test case. Không để test bị tắt vô thời hạn.
+5. **Hạn quarantine tối đa 7 ngày.** Quá hạn: hoặc sửa, hoặc xoá test và ghi lại rủi ro chưa được phủ vào mục `Uncovered risk` của file test case. Không để test bị tắt vô thời hạn.
 
 ## Cấm
 
-- `test.skip()` không kèm comment lý do + issue.
+- `test.skip()` không kèm mã issue + lý do; chỉ dùng `test.fixme(condition, 'ISS-xxx: lý do')` hoặc điều kiện môi trường rõ ràng (`test.skip(condition, 'reason')`).
+- Quarantine test security/blocker.
 - Tăng `timeout` để "chữa" flaky mà chưa phân loại nguyên nhân.
 - Tăng `retries` quá 2.
 - Xoá test vì hay fail mà không ghi lại rủi ro tương ứng.

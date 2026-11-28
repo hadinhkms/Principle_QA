@@ -296,3 +296,26 @@ test('P5-W3-01: Page exposure Public/Customer bắt buộc XSS và Exempt bắt 
   const exemptWithReason = mkCase('- **Page exposure**: Customer\n- **XSS applicability**: Exempt (reason: Read-only static page)');
   assert.equal(exemptWithReason.some((f) => f.kind === 'missing-xss-coverage'), false);
 });
+
+test('P5-W4-01: 7 quyết định chính sách Đợt 4 & Rule 15 mặc định tools/ đồng bộ xuyên suốt docs & skills', () => {
+  const copilot = fs.readFileSync(path.join(ROOT, '.github', 'copilot-instructions.md'), 'utf8');
+  const flaky = fs.readFileSync(path.join(ROOT, 'docs', 'flaky-test-policy.md'), 'utf8');
+  const trackingTpl = fs.readFileSync(
+    path.join(ROOT, '.agents', 'skills', 'qa-tracking-analytics', 'templates', 'tracking-review-report.md'),
+    'utf8',
+  );
+  const uiReview = fs.readFileSync(path.join(ROOT, '.agents', 'skills', 'qa-ui-review', 'SKILL.md'), 'utf8');
+
+  assert.match(flaky, /tối đa 7 ngày/);
+  assert.doesNotMatch(flaky, /tối đa 2 tuần/);
+  assert.match(flaky, /security/i);
+  assert.match(flaky, /test\.fixme/);
+  assert.match(copilot, /getByRole.*getByLabel.*getByPlaceholder.*getByText.*getByTestId/);
+  assert.match(copilot, /--repeat-each=2.*deterministic/i);
+  assert.match(copilot, /--repeat-each=3.*intermittent/i);
+  assert.match(copilot, /mặc định quét cả.*playwright.*tools/);
+  assert.match(trackingTpl, /Q-001/);
+  assert.doesNotMatch(trackingTpl, /`Q-01`/);
+  assert.match(uiReview, /Q-001/);
+  assert.match(uiReview, /Pass \/ Risk \/ Fail \/ Not verified \/ N\/A/);
+});
