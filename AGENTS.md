@@ -24,6 +24,7 @@ Chạy ở **thư mục gốc**:
 | `npm run qa:boundary` | Kiểm tra ranh giới đồng bộ Hub <-> Project |
 | `npm run qa:check` | Gate cuối: boundary + drift + gaps + limits (đồng bộ với CI job `traceability`) |
 | `npm run qa:learn` | Thu thập bài học từ diff/decisions vào tri thức cục bộ (`--apply` / `--dry-run`) |
+| `npm run skills:check` | Kiểm tra frontmatter, link, npm script và helper API của toàn bộ `.agents/skills/*` |
 | `npm run decisions` | Quản lý và render nhật ký quyết định kỹ thuật |
 
 Chạy trong **`playwright/`**:

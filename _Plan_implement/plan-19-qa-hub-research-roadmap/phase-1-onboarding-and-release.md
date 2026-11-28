@@ -1,6 +1,6 @@
 # Phase 1 — Chuẩn hóa onboarding và nguồn phát hành
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DRAFT`  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (Hub autonomous 3/4 items DONE; `GAP-19-1` distribution channel awaits Owner)  
 > **Tác giả Nghiệp vụ:** @qa-ba · **Tác giả Kỹ thuật:** @qa-tl · **Research:** R1 inline (2026-11-06)  
 > **Cấp độ:** L3 · **Phụ thuộc:** Plan 20
 
@@ -87,10 +87,10 @@
 ---
 
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
-- [ ] Viết hướng dẫn cho repo nhận: lấy skills đã phát hành, chọn commit/tag, cập nhật, kiểm tra version/provenance, xử lý local overrides.
-- [ ] Công bố ma trận agent được hỗ trợ (format cơ bản dùng chung / wrapper riêng / phần chưa xác minh).
-- [ ] Chốt quyết định kênh phát hành (sync nội bộ vs `npx skills` tùy chọn vs cả hai) kèm đánh giá đại diện.
-- [ ] Thêm smoke test ở fixture consumer sạch xác minh cài/đồng bộ skill, link tài nguyên và source/version.
+- [x] Viết hướng dẫn cho repo nhận: lấy skills đã phát hành, chọn commit/tag, cập nhật, kiểm tra version/provenance, xử lý local overrides ([docs/consumer-onboarding.md](../../docs/consumer-onboarding.md), liên kết từ [README.md](../../README.md)).
+- [x] Công bố ma trận agent được hỗ trợ (format cơ bản dùng chung / wrapper riêng / phần chưa xác minh — tách bạch rõ đã kiểm chứng vs chưa xác minh độc lập trong `docs/consumer-onboarding.md`).
+- [ ] Chốt quyết định kênh phát hành (sync nội bộ vs `npx skills` tùy chọn vs cả hai) kèm đánh giá đại diện (`GAP-19-1` — chờ Owner).
+- [x] Thêm smoke test ở fixture consumer sạch xác minh cài/đồng bộ skill, link tài nguyên, source/version provenance và không lọt fixture `own` của Hub (`tools/qa/consumer-onboarding.test.js`).
 
 ---
 
@@ -101,4 +101,13 @@
 ---
 
 ## I. Bằng Chứng Thực Nghiệm (Evidence Block)
-_(Chưa thực thi — Backlog Stage 2)_
+- **Ngày thực thi:** 2026-11-29 (Stage 2 Wave 3)
+- **Thành phần triển khai:**
+  - Tạo [docs/consumer-onboarding.md](../../docs/consumer-onboarding.md) (83 dòng, nằm trong thư mục `docs/` nhóm `ship`): hướng dẫn pin commit/tag từ `Principle_QA`, schema `.agents/skills-provenance.json`, quy tắc tách Local Overrides ngoài vùng `ship`, ma trận tương thích đa agent trung thực (tách riêng cột "Đã kiểm chứng thực tế" và "Chưa xác minh độc lập"), và mục xử lý sự cố.
+  - Liên kết `docs/consumer-onboarding.md` và `npm run skills:check` trong [README.md](../../README.md).
+  - Tạo [tools/qa/consumer-onboarding.test.js](../../tools/qa/consumer-onboarding.test.js) (180 dòng):
+    - `TC-19-P1-01`: dựng temp consumer repo sạch offline, copy đúng bộ `ship` + `seed` support/fixtures, khẳng định 0 fixture `own` của Hub (`REQ-001`, `decisions.json`, `_Plan_implement`), chạy `validateSkillsCatalog` (9 skills, 0 lỗi), chạy `boundary.analyse` (0 lỗi), xác minh provenance khớp danh sách skills.
+    - `TC-19-P1-02`: kiểm tồn tại & nội dung cốt lõi của `docs/consumer-onboarding.md` và liên kết trong `README.md`.
+- **Kết quả kiểm chứng:**
+  - `node --test tools/qa/consumer-onboarding.test.js`: 2/2 PASS (~462ms, offline 100%).
+- **Phần còn lại (Nhóm C — Owner):** `GAP-19-1` chọn kênh phân phối chính thức (sync nội bộ vs `npx skills` tùy chọn vs cả hai).

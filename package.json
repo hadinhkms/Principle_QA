@@ -20,6 +20,7 @@
     "qa:summary": "node tools/qa summary",
     "qa:fix": "node tools/qa fix",
     "qa:learn": "node tools/qa learn",
+    "skills:check": "node tools/skills/index.js",
     "test": "node --test \"tools/**/*.test.js\"",
     "test:watch": "node --test --watch \"tools/**/*.test.js\""
   },

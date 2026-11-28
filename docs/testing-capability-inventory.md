@@ -34,6 +34,8 @@
 | **CAP-12** | Consumer-Driven Contract | `Partial` | `playwright/tests/support/api-guards.ts:40` | `seed` / `support` | Đã có schema validator; chưa có CDC broker/Pact |
 | **CAP-13** | Evidence Manifest & Receipt | `Partial` | `playwright/tests/support/evidence.ts:91` | `seed` / `support` | Đã có ảnh/log; chưa có manifest schema 5 chiều |
 | **CAP-14** | Independent Bug Reproduce | `Partial` | `.github/copilot-instructions.md:29` (Rule 14) | `ship` (Policy) | Quy tắc 3 bước đã định nghĩa; chưa có runner recipe |
+| **CAP-15** | Skills Catalog Gate | `Existing` | `tools/skills/index.js:1` (Plan 19 P3) | `ship` (Hub) | `npm run skills:check` kiểm frontmatter, links, scripts, helper APIs |
+| **CAP-16** | AI / Visual Browser Agent | `Opt-in` | `.agents/skills/qa-exploratory/SKILL.md:1` | `ship` (Policy) | Chỉ chạy ở chế độ exploratory/opt-in; không bắt buộc trên CI mặc định |
 
 ---
 
@@ -41,10 +43,24 @@
 
 1. **Vùng Hub (`ship`)**:
    - `docs/testing-capability-inventory.md` và `docs/adr/`: Chuẩn quy định chung cho mọi dự án vệ tinh.
-   - `tools/qa`, `tools/boundary`: Động cơ kiểm tra zero-dependency.
+   - `tools/qa`, `tools/boundary`, `tools/skills`: Động cơ kiểm tra zero-dependency.
 2. **Vùng Dự Án (`seed` / `own`)**:
    - `playwright/tests/support/`: Dự án kế thừa bản khởi tạo (`seed`), được phép mở rộng helper riêng.
    - `playwright/tests/{pages, data, auth, a11y}`: Nghiệp vụ riêng của từng sản phẩm (`own`), Hub không ghi đè.
 3. **Quy tắc không phình mã (Rule 15)**:
    - Mọi file module hạ tầng trong `playwright/tests/support` (bao gồm `evidence-contract` và các adapter mở rộng) tuân thủ trần dòng & vùng vàng 80% định nghĩa tại [.github/copilot-instructions.md](../.github/copilot-instructions.md) (mục 15), kiểm chứng qua `npm run qa:limits -- --strict`.
+
+---
+
+## 4. Chính Sách Mở Rộng Capability & Heuristics (Plan 19 Phase 4)
+
+1. **AI / Visual Browser Agent — Chế độ Exploratory / Opt-in (`BR-19-P4-01`):**
+   - Browser AI agent và đánh giá visual bằng LLM **chỉ vận hành ở chế độ exploratory / opt-in** (tìm lỗi ẩn, UX review, gợi ý charter).
+   - **Không bật bắt buộc trên CI gate mặc định.** Bộ regression cốt lõi tiếp tục ưu tiên assertion xác định (deterministic DOM/API/Contract assertions và `ui-checks` / `deep-guards`) để đảm bảo độ ổn định, chi phí thấp và khả năng tái lập.
+2. **Test Pyramid (70 / 20 / 10) — Heuristic Khởi Đầu (Không Áp Thành Quota Cứng):**
+   - Tỷ lệ `~70% Unit/Component · ~20% API/Integration · ~10% UI/E2E` trong [qa-system-testing](../.agents/skills/qa-system-testing/SKILL.md) là **mốc heuristic khởi đầu** để ưu tiên shift-left, **không phải quota cứng** cho mọi sản phẩm.
+   - Tỷ trọng thực tế được điều chỉnh theo kiến trúc và rủi ro của từng consumer (ví dụ: microservice thuần API tăng tỷ trọng API/Contract; sản phẩm nặng tương tác giao diện/multi-portal cần tỷ trọng UI geometry & cross-portal cao hơn ở Critical User Journeys).
+3. **5 Điều Kiện Bắt Buộc Trước Khi Rollout Capability Mở Rộng (`CAP-10` Visual, `CAP-11` Performance/k6, `CAP-12` CDC/Pact):**
+   - Chỉ chuyển từ `Proposed` / `Partial` sang triển khai mặc định hoặc adapter chính thức khi đủ 5 thông tin từ Consumer Owners (`GAP-19-4`): **(1) Owner**, **(2) Consumer pilot repo**, **(3) Đánh giá chi phí & rủi ro**, **(4) Chiến lược kiểm chứng (SLO / topology / baseline governance)**, và **(5) Cơ chế bật/tắt `opt-in`** (không tăng thời gian cài đặt hay CI cho repo không bật).
+
 

@@ -13,8 +13,9 @@ phẩm cần tạo coverage theo requirement, rủi ro và kiến trúc của ch
 
 Skills chuẩn nằm ở [`.agents/skills/`](.agents/skills/). Repo nhận nên dùng bản đã
 commit/push từ Hub theo quy trình live skill discovery của repo đó; không dùng dữ liệu
-fixture ở đây làm coverage report cho sản phẩm. Quy tắc sở hữu và đồng bộ xem
-[docs/hub-and-project-boundary.md](docs/hub-and-project-boundary.md).
+fixture ở đây làm coverage report cho sản phẩm. Xem hướng dẫn onboarding & provenance cho
+repo nhận tại [docs/consumer-onboarding.md](docs/consumer-onboarding.md) và quy tắc sở
+hữu/đồng bộ tại [docs/hub-and-project-boundary.md](docs/hub-and-project-boundary.md).
 
 ## Bắt đầu
 
@@ -48,7 +49,7 @@ Workspace tích hợp các bộ kỹ năng chuyên sâu cho AI Coding & QA Agent
 
 | Skill | Mục đích & Khi nào sử dụng |
 |---|---|
-| [`qa-system-testing`](.agents/skills/qa-system-testing/SKILL.md) | **Điều phối kiểm thử hệ thống đa tầng & Multi-portal** qua 3 pha:<br>• `Workflow 01`: Review PRD/SRS/API Spec, bắt lỗ hổng phân quyền liên cổng (`RBAC`/`BOLA`), State Machine & Webhook.<br>• `Workflow 02`: Thiết kế Test Matrix phân tầng **Test Pyramid (70/20/10)** và chuẩn hóa `REQ -> AC -> TC`.<br>• `Workflow 03`: Kiểm thử E2E Diff-aware (`git diff`) & đối soát đa điểm (`UI + API + Database`). |
+| [`qa-system-testing`](.agents/skills/qa-system-testing/SKILL.md) | **Điều phối kiểm thử hệ thống đa tầng & Multi-portal** qua 3 pha:<br>• `Workflow 01`: Review PRD/SRS/API Spec, bắt lỗ hổng phân quyền liên cổng (`RBAC`/`BOLA`), State Machine & Webhook.<br>• `Workflow 02`: Thiết kế Test Matrix phân tầng **Test Pyramid (70/20/10 — heuristic khởi đầu)** và chuẩn hóa `REQ -> AC -> TC`.<br>• `Workflow 03`: Kiểm thử E2E Diff-aware (`git diff`) & đối soát đa điểm (`UI + API + Database`). |
 | [`qa-logic-gaps`](.agents/skills/qa-logic-gaps/SKILL.md) | Rà soát lỗ hổng độ phủ `REQ <-> AC <-> TC <-> Spec`, phát hiện assertion yếu (`PA-xx`), bẫy nghiệp vụ (`DH-xx`) và vận hành **Selective Learning** (`npm run qa:learn`). |
 | [`qa-api-testing`](.agents/skills/qa-api-testing/SKILL.md) | Thiết kế & tự động hóa kiểm thử API chuyên sâu (`APIRequestContext`, OWASP API Top 10: BOLA/IDOR, BFLA, Mass Assignment, Race Condition `Promise.all`, Read-After-Write/Reject). |
 | [`qa-contract-testing`](.agents/skills/qa-contract-testing/SKILL.md) | Kiểm thử contract giữa producer/consumer bất đồng bộ: schema evolution, ordering, retry/idempotency, DLQ, replay và eventual consistency. |
@@ -138,6 +139,8 @@ playwright/
 | [docs/test-data-management.md](docs/test-data-management.md) | Seed, cleanup, cô lập khi chạy song song, dữ liệu nhạy cảm |
 | [docs/flaky-test-policy.md](docs/flaky-test-policy.md) | Phân loại nguyên nhân, quy trình quarantine, ngưỡng cảnh báo |
 | [docs/hub-and-project-boundary.md](docs/hub-and-project-boundary.md) | Cái gì thuộc Hub, cái gì thuộc project, và cách chặn ghi đè business |
+| [docs/consumer-onboarding.md](docs/consumer-onboarding.md) | Hướng dẫn onboarding repo nhận, pin commit/tag, provenance, local overrides & ma trận tương thích agent |
+| [docs/testing-capability-inventory.md](docs/testing-capability-inventory.md) | Kiểm kê năng lực kiểm thử của Hub, tiêu chí opt-in và governance AI/Visual/Test Pyramid |
 | [docs/qa-research-references.md](docs/qa-research-references.md) | Danh mục link GitHub tham khảo về Agentic QA Skills, AI Web/Visual Testing, DOM/A11y & Architecture |
 
 ## Lệnh Playwright
@@ -171,7 +174,8 @@ npm run qa:scaffold             # tự động sinh bộ 3 file REQ/TC/Spec ho�
 npm run qa:summary              # tóm tắt chỉ số sức khỏe QA (hỗ trợ --json cho Dashboard)
 npm run qa:fix                  # tự động sửa và chuẩn hoá liên kết truy vết (hỗ trợ --dry-run)
 npm run qa:boundary             # ranh giới Hub <-> project còn khớp không
-npm run qa:check                # boundary + drift + gaps + limits --strict (CI chưa chạy limits)
+npm run qa:check                # boundary + drift + gaps + limits --strict
+npm run skills:check            # kiểm tra frontmatter, link, npm scripts & helper APIs của .agents/skills/*
 npm run decisions               # quản lý và render nhật ký quyết định kỹ thuật
 ```
 

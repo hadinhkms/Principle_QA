@@ -33,6 +33,6 @@ abort), không gửi gì tới Mixpanel thật.
 
 ## Hạn chế còn lại
 
-- `sendBeacon` mới kiểm trên Chromium; Firefox/WebKit chưa kiểm.
+- `sendBeacon` mới kiểm trên Chromium; Firefox/WebKit chưa kiểm. *(Kiểm tra cache cục bộ ngày 2026-11-29 sau khi nâng `@playwright/test@1.65.1`: máy chỉ có `chromium-1255` khớp bản 1.65.1; `firefox-1572` và `webkit-2388` chưa cài — chỉ có bản cũ `firefox-1465`/`webkit-2359`, không tự tải trình duyệt ngoài phạm vi).*
 - Event server-side không đi qua browser: vẫn phải dùng `Get-Live-Events` của Mixpanel MCP.
 - Mobile native không áp dụng.

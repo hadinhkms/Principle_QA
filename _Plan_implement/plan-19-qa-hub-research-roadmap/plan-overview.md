@@ -1,6 +1,6 @@
 # Plan 19 — QA Hub Research & Improvement Roadmap — Plan Overview
 
-> **Plan ID:** `PLAN-QA-19-hub-research-roadmap-2026-11-06` · **Trạng thái:** `DRAFT` · **Baseline:** `ddf5ea9` (chuẩn hoá 2026-11-29 @ `b763275`) · **Cấp độ:** L3  
+> **Plan ID:** `PLAN-QA-19-hub-research-roadmap-2026-11-06` · **Trạng thái:** `IN_PROGRESS` (tất cả phần tự chủ tại Hub của Phases 1, 3, 4 đã xong; còn `GAP-19-1/2/4` chờ Owner/Consumer & live multi-agent discovery smoke) · **Baseline:** `ddf5ea9` (chuẩn hoá 2026-11-29 @ `b763275`, cập nhật Wave 3) · **Cấp độ:** L3  
 > **Research Gate:** R0 Internal Hub Research (đối chiếu 2026-11-06: Agent Skills Spec, Vercel Skills CLI, Testomatio AI Skills, Microsoft Playwright CLI & `docs/testing-capability-inventory.md`)  
 > **Nguồn gốc:** [../19_QA_HUB_RESEARCH_IMPROVEMENT_ROADMAP.md](../19_QA_HUB_RESEARCH_IMPROVEMENT_ROADMAP.md) — giữ nguyên, không xoá.
 
@@ -13,10 +13,10 @@
 ## 2. WBS & Dependency Graph
 | Phase | Tên | Phụ thuộc | Chủ (BA / TL) | Trạng thái |
 |---|---|---|---|---|
-| 1 | [phase-1-onboarding-and-release.md](phase-1-onboarding-and-release.md) | Plan 20 | @qa-ba / @qa-tl | `DRAFT` (4 items) |
-| 2 | [phase-2-seed-ship-runtime.md](phase-2-seed-ship-runtime.md) | Plan 20, `D-10` | @qa-ba / @qa-tl | `DRAFT` (4 items) |
-| 3 | [phase-3-skills-catalog-gate.md](phase-3-skills-catalog-gate.md) | Plan 20 | @qa-ba / @qa-tl | `DRAFT` (5 items — tự chủ cao nhất ở Hub) |
-| 4 | [phase-4-capability-extensions.md](phase-4-capability-extensions.md) | Phases 1–3 + consumer demand | @qa-ba / @qa-tl | `DRAFT` (6 items) |
+| 1 | [phase-1-onboarding-and-release.md](phase-1-onboarding-and-release.md) | Plan 20 | @qa-ba / @qa-tl | `IN_PROGRESS` (3/4 items tự chủ xong: `docs/consumer-onboarding.md`, ma trận agent trung thực, offline smoke test; còn `GAP-19-1` chờ Owner) |
+| 2 | [phase-2-seed-ship-runtime.md](phase-2-seed-ship-runtime.md) | Plan 20, `D-10` | @qa-ba / @qa-tl | `DRAFT` (4 items — chờ Owner chốt `D-10` / `GAP-19-2` tại Hub điều phối) |
+| 3 | [phase-3-skills-catalog-gate.md](phase-3-skills-catalog-gate.md) | Plan 20 | @qa-ba / @qa-tl | `IN_PROGRESS` (4/5 items Hub tự chủ DONE: `tools/skills/`, `npm run skills:check`, CI gate, 5/5 tests; còn live multi-agent runtime discovery smoke) |
+| 4 | [phase-4-capability-extensions.md](phase-4-capability-extensions.md) | Phases 1–3 + consumer demand | @qa-ba / @qa-tl | `IN_PROGRESS` (items 5–6 tự chủ DONE: AI/visual exploratory/opt-in + Test Pyramid 70/20/10 heuristic; items 1–4 `GAP-19-4` chờ Consumer Owners) |
 
 ```text
 Plan 20 ──► Phase 1 (Onboarding/Release) ──► Phase 2 (Seed/Ship Runtime) ──► Phase 4 (Capabilities)
@@ -44,11 +44,12 @@ Plan 20 ──► Phase 1 (Onboarding/Release) ──► Phase 2 (Seed/Ship Runt
 |---|---|---|---|---|
 | `GAP-19-1` | Chọn kênh phát hành chính: sync nội bộ, `npx skills` tùy chọn hay cả hai | Phase 1 item 3 | Owner | `OPEN` |
 | `GAP-19-2` | Hướng xử lý `seed` tại Hub điều phối (`_Automation-Project`): copy-if-missing hay đổi tên/docs | Phase 2 item 1–2 (liên quan `D-10`) | Owner / TL | `OPEN` |
-| `GAP-19-3` | Chọn validator `skills:check`: zero-dep nội bộ hay pin `skills-ref validate` | Phase 3 item 3 | TL | `OPEN` |
+| `GAP-19-3` | Chọn validator `skills:check`: zero-dep nội bộ hay pin `skills-ref validate` | Phase 3 item 3 | TL | `RESOLVED` (`TECH-19-P3-01`: zero-dep Node core trong `tools/skills/`) |
 | `GAP-19-4` | Nhu cầu thực tế và SLO/topology từ các repo consumer cho visual/perf/CDC | Phase 4 items 1–4 | Consumer Owners | `OPEN` |
 
 ## 6. Checklist Tổng Thể
 - [x] Chuẩn hoá roadmap gốc thành 4 phase chuẩn Master Process (2026-11-29; giữ đủ 19/19 items)
-- [ ] Phase 3 (`skills:check` zero-dep) khả thi làm sớm trong Stage 2
-- [ ] Phase 1, Phase 2, Phase 4 giải quyết GAP với Owner/Consumer rồi triển khai
+- [x] Phase 3 (`skills:check` zero-dep, CI gate, unit tests) hoàn tất toàn bộ phần tự chủ tại Hub (Stage 2 Wave 3)
+- [x] Phase 1 (onboarding docs, ma trận agent trung thực, consumer smoke test) & Phase 4 (items 5–6) hoàn tất phần tự chủ tại Hub (Stage 2 Wave 3)
+- [ ] Giải quyết `GAP-19-1`, `GAP-19-2` (`D-10`), `GAP-19-4` với Owner/Consumer & live multi-agent discovery smoke
 - [ ] `master plan-archive` sau khi hoàn tất

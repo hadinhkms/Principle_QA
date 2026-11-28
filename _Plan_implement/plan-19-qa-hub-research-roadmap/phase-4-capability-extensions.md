@@ -1,6 +1,6 @@
 # Phase 4 — Mở rộng coverage capability theo nhu cầu consumer
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DRAFT`  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (Items 5–6 autonomous DONE; items 1–4 `GAP-19-4` await Consumer Owners)  
 > **Tác giả Nghiệp vụ:** @qa-ba · **Tác giả Kỹ thuật:** @qa-tl · **Research:** R1 inline (2026-11-06)  
 > **Cấp độ:** L3 · **Phụ thuộc:** Phases 1–3 + bằng chứng nhu cầu từ consumer repos
 
@@ -87,12 +87,12 @@
 ---
 
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
-- [ ] Phỏng vấn/thu thập nhu cầu từ consumer repos, xếp ưu tiên theo tần suất/rủi ro/chi phí.
-- [ ] Đánh giá visual regression dạng opt-in (baseline governance, OS/font, pixel diff, CI).
-- [ ] Đánh giá performance/workload dạng adapter (ví dụ k6) với SLO do service owner cung cấp.
-- [ ] Đánh giá CDC/Pact chỉ khi consumer có producer-consumer thực tế và topology rõ.
-- [ ] Ghi rõ giữ browser AI/visual agent ở chế độ exploratory/opt-in; regression cốt lõi ưu tiên assertion xác định.
-- [ ] Rà lại tỷ lệ Test Pyramid 70/20/10 trong skill thành heuristic khởi đầu, không áp thành quota cứng.
+- [ ] Phỏng vấn/thu thập nhu cầu từ consumer repos, xếp ưu tiên theo tần suất/rủi ro/chi phí (`GAP-19-4` — chờ Consumer Owners).
+- [ ] Đánh giá visual regression dạng opt-in (baseline governance, OS/font, pixel diff, CI) (`GAP-19-4` — chờ Consumer Owners).
+- [ ] Đánh giá performance/workload dạng adapter (ví dụ k6) với SLO do service owner cung cấp (`GAP-19-4` — chờ Consumer Owners).
+- [ ] Đánh giá CDC/Pact chỉ khi consumer có producer-consumer thực tế và topology rõ (`GAP-19-4` — chờ Consumer Owners).
+- [x] Ghi rõ giữ browser AI/visual agent ở chế độ exploratory/opt-in; regression cốt lõi ưu tiên assertion xác định (`docs/testing-capability-inventory.md` `CAP-16` & mục 4, `.agents/skills/qa-system-testing/SKILL.md`).
+- [x] Rà lại tỷ lệ Test Pyramid 70/20/10 trong skill thành heuristic khởi đầu, không áp thành quota cứng (`docs/testing-capability-inventory.md` mục 4, `.agents/skills/qa-system-testing/SKILL.md`, `.agents/skills/qa-system-testing/workflows/02-testcase-generation.md`, `README.md`).
 
 ---
 
@@ -103,4 +103,12 @@
 ---
 
 ## I. Bằng Chứng Thực Nghiệm (Evidence Block)
-_(Chưa thực thi — items 5–6 tự chủ đưa vào Backlog Stage 2; items 1–4 chờ Consumer Owners thuộc Nhóm C)_
+- **Ngày thực thi:** 2026-11-29 (Stage 2 Wave 3 — items 5 & 6 tự chủ tại Hub)
+- **Thành phần cập nhật:**
+  - [docs/testing-capability-inventory.md](../../docs/testing-capability-inventory.md): thêm `CAP-15` (Skills Catalog Gate), `CAP-16` (AI / Visual Browser Agent — `Opt-in / Exploratory`), và Mục 4 chuẩn hoá chính sách: (a) AI/visual browser agent chỉ dùng cho thăm dò/opt-in, không bật mặc định trong CI regression; (b) Test Pyramid 70/20/10 là heuristic khởi đầu, không áp thành quota cứng; (c) nhắc đủ 5 điều kiện rollout cho `CAP-10/11/12` (owner, pilot, cost/risk, validation, opt-in toggle).
+  - [.agents/skills/qa-system-testing/SKILL.md](../../.agents/skills/qa-system-testing/SKILL.md) và [.agents/skills/qa-system-testing/workflows/02-testcase-generation.md](../../.agents/skills/qa-system-testing/workflows/02-testcase-generation.md): cập nhật định hướng Test Pyramid 70/20/10 thành heuristic khởi đầu (điều chỉnh theo rủi ro/kiến trúc) và tách rõ AI/visual agent sang exploratory/opt-in.
+  - [README.md](../../README.md): đồng bộ mô tả `qa-system-testing` sang heuristic khởi đầu.
+- **Kết quả kiểm chứng:**
+  - `npm run skills:check`: Exit 0 (0 lỗi frontmatter/link/command/helper trên 9 skills).
+  - `node --test tools/qa/docs-consistency.test.js`: 6/6 PASS.
+- **Phần còn lại (Nhóm C — Consumer Owners):** Items 1–4 (`GAP-19-4`: phỏng vấn consumer, đánh giá visual/perf/CDC kèm SLO & topology).

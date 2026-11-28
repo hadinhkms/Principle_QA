@@ -61,6 +61,10 @@
       "reason": "Bộ công cụ tự động sinh requirement, test case và spec mẫu - dùng chung cho mọi project"
     },
     {
+      "path": "tools/skills",
+      "reason": "Gate kiểm tra chất lượng bộ skills (.agents/skills/*) theo Agent Skills Spec - zero dependency"
+    },
+    {
       "path": ".vscode",
       "reason": "Snippets và cấu hình IDE giúp chuẩn hoá cú pháp mã kiểm thử"
     },
