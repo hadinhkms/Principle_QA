@@ -147,10 +147,40 @@ test('skills:check negative — bắt lệnh npm run không tồn tại và help
   }
 });
 
-test('skills:check CLI — cờ lạ trả exit 2 kèm JSON sạch khi có --json', () => {
+test('skills:check CLI — cờ lạ hoặc --skills-dir nuốt cờ kế tiếp trả exit 2 kèm JSON sạch khi có --json', () => {
   const cli = runMainCaptured(ROOT, ['--unknown-flag', '--json']);
   assert.equal(cli.code, 2);
   const parsed = JSON.parse(cli.stdout);
   assert.equal(parsed.ok, false);
   assert.match(parsed.error, /Cờ không hợp lệ/);
+
+  const missingDir = runMainCaptured(ROOT, ['--skills-dir', '--json']);
+  assert.equal(missingDir.code, 2);
+  const parsedMissing = JSON.parse(missingDir.stdout);
+  assert.equal(parsedMissing.ok, false);
+  assert.match(parsedMissing.error, /--skills-dir/);
+});
+
+test('skills:check negative — frontmatter không đóng nhầm bởi "---text" bên trong block và inline backtick chặn ".." thoát repo', () => {
+  const dir = makeFixtureRepo({
+    'package.json': JSON.stringify({ scripts: { 'qa:check': 'echo ok' } }),
+    '.agents/skills/edge-probe/SKILL.md': [
+      '---',
+      'name: edge-probe',
+      'description: >-',
+      '  Dòng đầu mô tả',
+      '---not-a-closing-delimiter',
+      '---',
+      '',
+      '- Inline ref thoát repo: `references/../../../../../outside.md`',
+      '',
+    ].join('\n'),
+  });
+  try {
+    const res = validateSkillsCatalog(dir);
+    assert.equal(res.findings.length, 1);
+    assert.equal(res.findings[0].kind, 'link-escapes-repo');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

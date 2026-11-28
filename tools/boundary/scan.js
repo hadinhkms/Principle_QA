@@ -103,7 +103,6 @@ function scanBusinessDirs(manifest, root, problems) {
 }
 
 module.exports = {
-  IGNORED,
   norm,
   isUnder,
   inventory,

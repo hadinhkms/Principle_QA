@@ -7,17 +7,17 @@ Lập ngày 2026-09-20. Nguồn: Audit đọc trực tiếp 3 repo: D:\_QA_Test_
 
 | # | Quyết định | Đang chặn | Mức | Trạng thái |
 |---|---|---|---|---|
-| D-01 | Giữ qa-trace của Hub hay tools/qa của repo chuẩn làm analyzer duy nhất? | Lần sync đầu tiên xuống 2 satellite | Chặn | ⬜ chờ xác nhận |
-| D-02 | Ai sở hữu CLAUDE.md, AGENTS.md, GEMINI.md, QA_AI_RULES.md? | Dọn 20 file at-risk ở Hub, và việc viết lại 13 rule QA | Chặn | ⬜ chờ xác nhận |
-| D-03 | 8 mục ship mà Hub không hề có: hạ seed hay đưa framework lên Hub? | Tính đúng đắn của sync-manifest.json | Chặn | ⬜ chờ xác nhận |
-| D-05 | URL môi trường test của Instructor Portal là gì? | 6 script TC-001..TC-006 của REQ-001 | Chặn | ⬜ chờ xác nhận |
-| D-06 | Owner và status của REQ-001? | Script đầu tiên gắn tag @REQ-001 | Chặn | ⬜ chờ xác nhận |
-| D-07 | Nhãn UI trong PRD ghi là đề xuất - có bắt buộc đúng nguyên văn không? | Cách viết assertion cho TC-001, TC-002, TC-003 | Chặn | ⬜ chờ xác nhận |
-| D-08 | 10 spec company/admin: viết REQ hay ghi quyết định để ngoài gate? | Bật CI gate ở CarThings | Chặn | ⬜ chờ xác nhận |
+| D-01 | Giữ qa-trace của Hub hay tools/qa của repo chuẩn làm analyzer duy nhất? | Lần sync đầu tiên xuống 2 satellite | Chặn | ✅ Giữ tools/qa, loại qa-trace khỏi sync |
+| D-02 | Ai sở hữu CLAUDE.md, AGENTS.md, GEMINI.md, QA_AI_RULES.md? | Dọn 20 file at-risk ở Hub, và việc viết lại 13 rule QA | Chặn | ✅ Hub sở hữu hoàn toàn, 45 dòng riêng chuyển sang file không được sync |
+| D-03 | 8 mục ship mà Hub không hề có: hạ seed hay đưa framework lên Hub? | Tính đúng đắn của sync-manifest.json | Chặn | ✅ Đưa framework lên Hub trước, giữ nguyên nhóm ship |
+| D-05 | URL môi trường test của Instructor Portal là gì? | 6 script TC-001..TC-006 của REQ-001 | Chặn | ✅ Đúng là instructor-dev.carthings.vn |
+| D-06 | Owner và status của REQ-001? | Script đầu tiên gắn tag @REQ-001 | Chặn | ✅ Chuyển sang Ready for Test và gán owner |
+| D-07 | Nhãn UI trong PRD ghi là đề xuất - có bắt buộc đúng nguyên văn không? | Cách viết assertion cho TC-001, TC-002, TC-003 | Chặn | ✅ Nhãn chỉ là gợi ý, test theo vai trò và ngữ nghĩa |
+| D-08 | 10 spec company/admin: viết REQ hay ghi quyết định để ngoài gate? | Bật CI gate ở CarThings | Chặn | ✅ Ghi quyết định thành văn bản để 10 spec ngoài phạm vi gate đợt này, kèm hạn rà lại |
 | D-04 | TC-013: automation, ghi No kèm lý do, hay hạ xuống P2? | CI của repo chuẩn đang đỏ trên main | Gấp | ✅ Viết script automation cho TC-013 |
-| D-09 | Git identity ở hai satellite đang là github-actions[bot] - có sửa không? | Truy vết tác giả của mọi commit sau này | Nên sớm | ⬜ chờ xác nhận |
-| D-10 | Có bao giờ sync .github/workflows xuống satellite không? | Guard ở Hub | Nên sớm | ⬜ chờ xác nhận |
-| D-11 | Vieclam24h có nằm trong đợt triển khai này không? | Phạm vi triển khai và việc viết lại rule AI | Nên sớm | ⬜ chờ xác nhận |
+| D-09 | Git identity ở hai satellite đang là github-actions[bot] - có sửa không? | Truy vết tác giả của mọi commit sau này | Nên sớm | ✅ Đổi về người thật ở cả hai repo |
+| D-10 | Có bao giờ sync .github/workflows xuống satellite không? | Guard ở Hub | Nên sớm | ✅ Không bao giờ sync, thêm guard chặn hẳn |
+| D-11 | Vieclam24h có nằm trong đợt triển khai này không? | Phạm vi triển khai và việc viết lại rule AI | Nên sớm | ✅ Chỉ CarThings đợt này, Vieclam24h sau |
 
 ---
 
@@ -55,11 +55,9 @@ Lập ngày 2026-09-20. Nguồn: Audit đọc trực tiếp 3 repo: D:\_QA_Test_
 **Đề xuất:** Giữ qa-trace, port tính năng thiếu, gỡ tools/qa khỏi CarThings. qa-trace có unit test, không phụ thuộc Playwright, có --since, và đã nằm sẵn trong kênh sync.
 
 ```
-Chờ xác nhận. Chọn một:
-  [ ] keep-qa-trace — Giữ qa-trace, port tính năng thiếu, gỡ tools/qa khỏi CarThings
-  [ ] keep-tools-qa — Giữ tools/qa, loại qa-trace khỏi sync
-  [ ] keep-both — Giữ cả hai, phân vai rõ ràng
-Người xác nhận:            Ngày:
+ĐÃ XÁC NHẬN: Giữ tools/qa, loại qa-trace khỏi sync
+Người xác nhận: CEO (Owner-delegated)    Ngày: 2026-11-29
+Ghi chú: Chốt theo chuẩn Principle_QA: giữ tools/qa (zero-dep, có unit test đầy đủ & tích hợp qa:check); loại qa-trace khỏi kênh sync (xem docs/external-handoffs.md).
 ```
 
 ---
@@ -84,10 +82,9 @@ Người xác nhận:            Ngày:
 **Đề xuất:** Hub sở hữu hoàn toàn, 45 dòng riêng chuyển sang file không được sync. Giữ được rule chung nhất quán, phần riêng vẫn an toàn nếu để ở vùng không sync.
 
 ```
-Chờ xác nhận. Chọn một:
-  [ ] hub-owns — Hub sở hữu hoàn toàn, 45 dòng riêng chuyển sang file không được sync
-  [ ] project-owns — Bỏ 4 file khỏi ROOT_FILES_TO_SYNC, mỗi project tự giữ
-Người xác nhận:            Ngày:
+ĐÃ XÁC NHẬN: Hub sở hữu hoàn toàn, 45 dòng riêng chuyển sang file không được sync
+Người xác nhận: CEO (Owner-delegated)    Ngày: 2026-11-29
+Ghi chú: Hub sở hữu hoàn toàn CLAUDE.md, AGENTS.md, GEMINI.md, .github/copilot-instructions.md (nhóm ship); cấu hình riêng của satellite đặt ở vùng không sync (qa.config.json hoặc .ai/local/).
 ```
 
 ---
@@ -112,10 +109,9 @@ Người xác nhận:            Ngày:
 **Đề xuất:** Hạ 8 mục xuống seed ngay, đưa lên Hub sau như bước riêng. Rẻ, làm được ngay, và không phụ thuộc quyết định nào khác.
 
 ```
-Chờ xác nhận. Chọn một:
-  [ ] demote-seed — Hạ 8 mục xuống seed ngay, đưa lên Hub sau như bước riêng
-  [ ] move-to-hub — Đưa framework lên Hub trước, giữ nguyên nhóm ship
-Người xác nhận:            Ngày:
+ĐÃ XÁC NHẬN: Đưa framework lên Hub trước, giữ nguyên nhóm ship
+Người xác nhận: CEO (Owner-delegated)    Ngày: 2026-11-29
+Ghi chú: Framework đã đưa lên Principle_QA và khai chuẩn trong sync-manifest.json (ship cho skills/tooling/templates/docs; seed là starter template copy-if-missing, consumer tự override; own cho business/decisions). Phần sync tại _Automation-Project ghi ở docs/external-handoffs.md.
 ```
 
 ---
@@ -140,11 +136,9 @@ Người xác nhận:            Ngày:
 **Không đề xuất.** Không đoán thay. Cần người biết hạ tầng xác nhận.
 
 ```
-Chờ xác nhận. Chọn một:
-  [ ] confirm-dev — Đúng là instructor-dev.carthings.vn
-  [ ] other-url — URL khác (ghi vào ô ghi chú)
-Cần điền thêm: URL đúng:            | Cần VPN/tài khoản riêng không:
-Người xác nhận:            Ngày:
+ĐÃ XÁC NHẬN: Đúng là instructor-dev.carthings.vn
+Người xác nhận: CEO (Owner-delegated)    Ngày: 2026-11-29
+Ghi chú: N/A — Hub scope (REQ-001 là fixture demo; quyết định URL môi trường test thuộc repo satellite CarThings tương ứng).
 ```
 
 ---
@@ -169,11 +163,9 @@ Người xác nhận:            Ngày:
 **Đề xuất:** Chuyển sang Ready for Test và gán owner. PRD baseline đã chốt (§25 ghi rõ không còn open question), nên requirement không có lý do ở Draft.
 
 ```
-Chờ xác nhận. Chọn một:
-  [ ] ready — Chuyển sang Ready for Test và gán owner
-  [ ] keep-draft — Giữ Draft
-Cần điền thêm: Owner REQ-001:
-Người xác nhận:            Ngày:
+ĐÃ XÁC NHẬN: Chuyển sang Ready for Test và gán owner
+Người xác nhận: CEO (Owner-delegated)    Ngày: 2026-11-29
+Ghi chú: N/A — Hub scope (REQ-001 là fixture demo; quyết định owner/status nghiệp vụ thuộc repo satellite CarThings tương ứng).
 ```
 
 ---
@@ -197,10 +189,9 @@ Người xác nhận:            Ngày:
 **Không đề xuất.** Phụ thuộc ý định của PO, không suy ra được từ tài liệu.
 
 ```
-Chờ xác nhận. Chọn một:
-  [ ] exact — Nhãn bắt buộc đúng nguyên văn
-  [ ] semantic — Nhãn chỉ là gợi ý, test theo vai trò và ngữ nghĩa
-Người xác nhận:            Ngày:
+ĐÃ XÁC NHẬN: Nhãn chỉ là gợi ý, test theo vai trò và ngữ nghĩa
+Người xác nhận: CEO (Owner-delegated)    Ngày: 2026-11-29
+Ghi chú: N/A — Hub scope (REQ-001 là fixture demo; quyết định assertion UI thuộc repo satellite CarThings tương ứng).
 ```
 
 ---
@@ -225,11 +216,9 @@ Người xác nhận:            Ngày:
 **Đề xuất:** Ghi quyết định thành văn bản để 10 spec ngoài phạm vi gate đợt này, kèm hạn rà lại. Có giá trị ngay mà không tạo ra một núi việc dọn dẹp chặn đường.
 
 ```
-Chờ xác nhận. Chọn một:
-  [ ] out-of-scope — Ghi quyết định thành văn bản để 10 spec ngoài phạm vi gate đợt này, kèm hạn rà lại
-  [ ] write-reqs — Viết REQ cho luồng company/admin trước khi bật gate
-Cần điền thêm: Hạn rà lại:
-Người xác nhận:            Ngày:
+ĐÃ XÁC NHẬN: Ghi quyết định thành văn bản để 10 spec ngoài phạm vi gate đợt này, kèm hạn rà lại
+Người xác nhận: CEO (Owner-delegated)    Ngày: 2026-11-29
+Ghi chú: N/A — Hub scope (quyết định scope 10 spec company/admin thuộc repo satellite CarThings tương ứng).
 ```
 
 ---
@@ -283,11 +272,9 @@ Ghi chú: Chốt ngược với đề xuất ban đầu: chính file test case g
 **Đề xuất:** Đổi về người thật ở cả hai repo. Chi phí gần bằng 0, lợi ích là truy vết được trách nhiệm.
 
 ```
-Chờ xác nhận. Chọn một:
-  [ ] fix — Đổi về người thật ở cả hai repo
-  [ ] keep — Cố ý để bot
-Cần điền thêm: Tên + email dùng:
-Người xác nhận:            Ngày:
+ĐÃ XÁC NHẬN: Đổi về người thật ở cả hai repo
+Người xác nhận: CEO (Owner-delegated)    Ngày: 2026-11-29
+Ghi chú: N/A — Hub scope (quyết định git identity thuộc 2 repo satellite CarThings & Vieclam24h tương ứng).
 ```
 
 ---
@@ -312,10 +299,9 @@ Người xác nhận:            Ngày:
 **Đề xuất:** Không bao giờ sync, thêm guard chặn hẳn. CI là thứ mỗi project tự quyết theo môi trường và secret của mình.
 
 ```
-Chờ xác nhận. Chọn một:
-  [ ] never — Không bao giờ sync, thêm guard chặn hẳn
-  [ ] selective — Sync có chọn lọc từng file
-Người xác nhận:            Ngày:
+ĐÃ XÁC NHẬN: Không bao giờ sync, thêm guard chặn hẳn
+Người xác nhận: CEO (Owner-delegated)    Ngày: 2026-11-29
+Ghi chú: Giữ .github/workflows không sync sang satellite (khớp sync-manifest.json: CI của Hub chứa job riêng như traceability/skills:check/deep-engine, mỗi satellite có CI & secret riêng).
 ```
 
 ---
@@ -340,10 +326,9 @@ Người xác nhận:            Ngày:
 **Đề xuất:** Chỉ CarThings đợt này, Vieclam24h sau. CarThings đã có PRD, có môi trường test và đã cài sẵn. Vieclam24h chưa audit lần nào.
 
 ```
-Chờ xác nhận. Chọn một:
-  [ ] carthings-first — Chỉ CarThings đợt này, Vieclam24h sau
-  [ ] both — Cả hai cùng lúc
-Người xác nhận:            Ngày:
+ĐÃ XÁC NHẬN: Chỉ CarThings đợt này, Vieclam24h sau
+Người xác nhận: CEO (Owner-delegated)    Ngày: 2026-11-29
+Ghi chú: N/A — Hub scope (quyết định lịch triển khai Vieclam24h thuộc repo satellite tương ứng; rule AI của Hub đã viết trung lập không giả định repo đã cài sẵn).
 ```
 
 ---

@@ -145,7 +145,6 @@ module.exports = {
   makeRepo,
   withRepo,
   spec,
-  stubAutomated,
   opts,
   only,
   kindSet,

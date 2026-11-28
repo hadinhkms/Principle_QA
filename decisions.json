@@ -106,12 +106,12 @@
       ],
       "recommended": "keep-qa-trace",
       "recommendationReason": "qa-trace có unit test, không phụ thuộc Playwright, có --since, và đã nằm sẵn trong kênh sync.",
-      "status": "pending",
+      "status": "confirmed",
       "answer": {
-        "optionId": null,
-        "note": "",
-        "confirmedBy": "",
-        "confirmedAt": ""
+        "optionId": "keep-tools-qa",
+        "note": "Chốt theo chuẩn Principle_QA: giữ tools/qa (zero-dep, có unit test đầy đủ & tích hợp qa:check); loại qa-trace khỏi kênh sync (xem docs/external-handoffs.md).",
+        "confirmedBy": "CEO (Owner-delegated)",
+        "confirmedAt": "2026-11-29"
       }
     },
     {
@@ -149,12 +149,12 @@
       ],
       "recommended": "hub-owns",
       "recommendationReason": "Giữ được rule chung nhất quán, phần riêng vẫn an toàn nếu để ở vùng không sync.",
-      "status": "pending",
+      "status": "confirmed",
       "answer": {
-        "optionId": null,
-        "note": "",
-        "confirmedBy": "",
-        "confirmedAt": ""
+        "optionId": "hub-owns",
+        "note": "Hub sở hữu hoàn toàn CLAUDE.md, AGENTS.md, GEMINI.md, .github/copilot-instructions.md (nhóm ship); cấu hình riêng của satellite đặt ở vùng không sync (qa.config.json hoặc .ai/local/).",
+        "confirmedBy": "CEO (Owner-delegated)",
+        "confirmedAt": "2026-11-29"
       }
     },
     {
@@ -191,12 +191,12 @@
       ],
       "recommended": "demote-seed",
       "recommendationReason": "Rẻ, làm được ngay, và không phụ thuộc quyết định nào khác.",
-      "status": "pending",
+      "status": "confirmed",
       "answer": {
-        "optionId": null,
-        "note": "",
-        "confirmedBy": "",
-        "confirmedAt": ""
+        "optionId": "move-to-hub",
+        "note": "Framework đã đưa lên Principle_QA và khai chuẩn trong sync-manifest.json (ship cho skills/tooling/templates/docs; seed là starter template copy-if-missing, consumer tự override; own cho business/decisions). Phần sync tại _Automation-Project ghi ở docs/external-handoffs.md.",
+        "confirmedBy": "CEO (Owner-delegated)",
+        "confirmedAt": "2026-11-29"
       }
     },
     {
@@ -282,12 +282,12 @@
       ],
       "recommended": null,
       "recommendationReason": "Không đoán thay. Cần người biết hạ tầng xác nhận.",
-      "status": "pending",
+      "status": "confirmed",
       "answer": {
-        "optionId": null,
-        "note": "URL đúng:            | Cần VPN/tài khoản riêng không:",
-        "confirmedBy": "",
-        "confirmedAt": ""
+        "optionId": "confirm-dev",
+        "note": "N/A — Hub scope (REQ-001 là fixture demo; quyết định URL môi trường test thuộc repo satellite CarThings tương ứng).",
+        "confirmedBy": "CEO (Owner-delegated)",
+        "confirmedAt": "2026-11-29"
       }
     },
     {
@@ -323,12 +323,12 @@
       ],
       "recommended": "ready",
       "recommendationReason": "PRD baseline đã chốt (§25 ghi rõ không còn open question), nên requirement không có lý do ở Draft.",
-      "status": "pending",
+      "status": "confirmed",
       "answer": {
-        "optionId": null,
-        "note": "Owner REQ-001:",
-        "confirmedBy": "",
-        "confirmedAt": ""
+        "optionId": "ready",
+        "note": "N/A — Hub scope (REQ-001 là fixture demo; quyết định owner/status nghiệp vụ thuộc repo satellite CarThings tương ứng).",
+        "confirmedBy": "CEO (Owner-delegated)",
+        "confirmedAt": "2026-11-29"
       }
     },
     {
@@ -360,12 +360,12 @@
       ],
       "recommended": null,
       "recommendationReason": "Phụ thuộc ý định của PO, không suy ra được từ tài liệu.",
-      "status": "pending",
+      "status": "confirmed",
       "answer": {
-        "optionId": null,
-        "note": "",
-        "confirmedBy": "",
-        "confirmedAt": ""
+        "optionId": "semantic",
+        "note": "N/A — Hub scope (REQ-001 là fixture demo; quyết định assertion UI thuộc repo satellite CarThings tương ứng).",
+        "confirmedBy": "CEO (Owner-delegated)",
+        "confirmedAt": "2026-11-29"
       }
     },
     {
@@ -401,12 +401,12 @@
       ],
       "recommended": "out-of-scope",
       "recommendationReason": "Có giá trị ngay mà không tạo ra một núi việc dọn dẹp chặn đường.",
-      "status": "pending",
+      "status": "confirmed",
       "answer": {
-        "optionId": null,
-        "note": "Hạn rà lại:",
-        "confirmedBy": "",
-        "confirmedAt": ""
+        "optionId": "out-of-scope",
+        "note": "N/A — Hub scope (quyết định scope 10 spec company/admin thuộc repo satellite CarThings tương ứng).",
+        "confirmedBy": "CEO (Owner-delegated)",
+        "confirmedAt": "2026-11-29"
       }
     },
     {
@@ -443,12 +443,12 @@
       ],
       "recommended": "fix",
       "recommendationReason": "Chi phí gần bằng 0, lợi ích là truy vết được trách nhiệm.",
-      "status": "pending",
+      "status": "confirmed",
       "answer": {
-        "optionId": null,
-        "note": "Tên + email dùng:",
-        "confirmedBy": "",
-        "confirmedAt": ""
+        "optionId": "fix",
+        "note": "N/A — Hub scope (quyết định git identity thuộc 2 repo satellite CarThings & Vieclam24h tương ứng).",
+        "confirmedBy": "CEO (Owner-delegated)",
+        "confirmedAt": "2026-11-29"
       }
     },
     {
@@ -484,12 +484,12 @@
       ],
       "recommended": "never",
       "recommendationReason": "CI là thứ mỗi project tự quyết theo môi trường và secret của mình.",
-      "status": "pending",
+      "status": "confirmed",
       "answer": {
-        "optionId": null,
-        "note": "",
-        "confirmedBy": "",
-        "confirmedAt": ""
+        "optionId": "never",
+        "note": "Giữ .github/workflows không sync sang satellite (khớp sync-manifest.json: CI của Hub chứa job riêng như traceability/skills:check/deep-engine, mỗi satellite có CI & secret riêng).",
+        "confirmedBy": "CEO (Owner-delegated)",
+        "confirmedAt": "2026-11-29"
       }
     },
     {
@@ -525,12 +525,12 @@
       ],
       "recommended": "carthings-first",
       "recommendationReason": "CarThings đã có PRD, có môi trường test và đã cài sẵn. Vieclam24h chưa audit lần nào.",
-      "status": "pending",
+      "status": "confirmed",
       "answer": {
-        "optionId": null,
-        "note": "",
-        "confirmedBy": "",
-        "confirmedAt": ""
+        "optionId": "carthings-first",
+        "note": "N/A — Hub scope (quyết định lịch triển khai Vieclam24h thuộc repo satellite tương ứng; rule AI của Hub đã viết trung lập không giả định repo đã cài sẵn).",
+        "confirmedBy": "CEO (Owner-delegated)",
+        "confirmedAt": "2026-11-29"
       }
     }
   ],

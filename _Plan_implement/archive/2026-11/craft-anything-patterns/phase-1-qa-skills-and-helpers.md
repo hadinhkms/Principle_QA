@@ -109,7 +109,7 @@
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
 - [x] `TC-01`–`TC-03` PASS qua Playwright test runner (`deep-engine.config.ts`, `HM-17`).
 - [x] `UAT-01` đạt `UAT ACCEPTED` (`HM-17 - UAT-01` thực thi end-to-end cô lập qua HAR stand-in, 0 external calls).
-- [x] Không vượt trần số dòng ở mọi file tạo/sửa (`qa:limits -- --strict`: 94/94 file an toàn; support files 69–132 dòng < 200; spec 183 dòng < 640).
+- [x] Không vượt trần số dòng ở mọi file tạo/sửa (`qa:limits -- --strict`: 94/94 file an toàn; support files 69–132 dòng < 200; spec 185 dòng < 640).
 
 ---
 
@@ -131,5 +131,5 @@
   - Lệnh: `npm run qa:check` → Exit `0` (`boundary --strict` OK, `drift --strict` 0 findings, `gaps --strict` 0 findings, `limits --strict` 94/94 files OK).
 - **Plan Validation & Line Budget:**
   - Lệnh: `python .master_process/master.py plan-check _Plan_implement/craft-anything-patterns/plan-overview.md` → Exit `0` (`PLAN-CHECK: PASS (1 phase(s) checked)`).
-  - Độ dài file tạo/sửa: `a11y-screenshot-pair.ts` (69), `ui-state-capture.ts` (74), `har-standin-server.ts` (132), `ui-a11y-dom.ts` (77), `visual-assert.ts` (117), `craft-patterns.spec.ts` (183), skills/references (12–224).
+  - Độ dài file tạo/sửa: `a11y-screenshot-pair.ts` (69), `ui-state-capture.ts` (74), `har-standin-server.ts` (132), `ui-a11y-dom.ts` (77), `visual-assert.ts` (117), `craft-patterns.spec.ts` (185), skills/references (12–224).
 - **UAT Verdict:** `UAT ACCEPTED` (`UAT-01` xác minh flow cô lập HAR stand-in + `captureInteractiveStates` + `captureA11yScreenshotPair`, 0 unmatched/external requests).

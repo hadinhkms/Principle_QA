@@ -102,7 +102,8 @@ function collectAutomationFiles(root, projectDir, policy, ignoreSpecs, gitCtx, e
   const normalizedExtras = [];
   for (const inc of Array.isArray(extraIncludes) ? extraIncludes : []) {
     const clean = String(inc || '').replace(/\\/g, '/').replace(/^\.\/+|\/+$/g, '');
-    if (!clean || clean.startsWith('..') || path.isAbsolute(inc)) {
+    const rel = clean ? path.relative(root, path.resolve(root, clean)).replace(/\\/g, '/') : '';
+    if (!clean || !rel || rel === '..' || rel.startsWith('../') || path.isAbsolute(rel) || path.isAbsolute(inc)) {
       throw new Error(`Đường dẫn --include không hợp lệ: "${inc}"`);
     }
     if (clean !== normalizedProject && !normalizedExtras.includes(clean)) {

@@ -30,9 +30,18 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (arg === '--json') flags.json = true;
     else if (arg === '--strict') flags.strict = true;
-    else if (arg.startsWith('--skills-dir=')) flags.skillsDir = arg.slice('--skills-dir='.length).trim();
-    else if (arg === '--skills-dir' && argv[i + 1]) {
-      flags.skillsDir = argv[i + 1].trim();
+    else if (arg.startsWith('--skills-dir=')) {
+      const val = arg.slice('--skills-dir='.length).trim();
+      if (!val || val.startsWith('-')) {
+        throw new Error('Cờ --skills-dir thiếu đường dẫn thư mục hợp lệ.');
+      }
+      flags.skillsDir = val;
+    } else if (arg === '--skills-dir') {
+      const next = argv[i + 1];
+      if (!next || next.startsWith('-') || !next.trim()) {
+        throw new Error('Cờ --skills-dir thiếu đường dẫn thư mục hợp lệ.');
+      }
+      flags.skillsDir = next.trim();
       i += 1;
     } else {
       throw new Error(`Cờ không hợp lệ cho skills:check: ${arg}`);

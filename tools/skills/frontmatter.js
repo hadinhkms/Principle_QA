@@ -20,14 +20,17 @@ function parseSkillFrontmatter(rawText) {
   if (!text.startsWith('---\n')) {
     return { present: false, data: {}, body: text, offset: 0 };
   }
-  const endIdx = text.indexOf('\n---', 3);
-  if (endIdx === -1) {
+  const restText = text.slice(3);
+  const closeMatch = /\n---[ \t]*(?:\n|$)/.exec(restText);
+  if (!closeMatch) {
     return { present: false, data: {}, body: text, offset: 0 };
   }
 
+  const endIdx = 3 + closeMatch.index;
+  const afterCloseIdx = endIdx + closeMatch[0].length;
   const rawFm = text.slice(4, endIdx);
-  const body = text.slice(endIdx + 4);
-  const offset = text.slice(0, endIdx + 4).split('\n').length - 1;
+  const body = text.slice(afterCloseIdx);
+  const offset = text.slice(0, afterCloseIdx).split('\n').length - 1;
   const lines = rawFm.split('\n');
   const data = {};
 

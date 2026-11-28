@@ -64,12 +64,26 @@ function checkMarkdownLinks(root, absFile, relFile, skillDirAbs, rawText) {
     }
 
     const refRe = /`((?:references|workflows|templates|scripts)\/[A-Za-z0-9._/-]+\.[A-Za-z0-9]+)`/g;
+    const isInsideRoot = (p) => {
+      const rel = path.relative(realRoot, p).replace(/\\/g, '/');
+      return rel !== '..' && !rel.startsWith('../') && !path.isAbsolute(rel);
+    };
     while ((m = refRe.exec(line)) !== null) {
       const refPath = m[1];
       if (/[<>*{}]/.test(refPath)) continue;
       const fromSkill = path.resolve(skillDirAbs, refPath);
       const fromFile = path.resolve(path.dirname(absFile), refPath);
       const fromRoot = refPath.startsWith('templates/') ? path.resolve(realRoot, refPath) : null;
+      if (!isInsideRoot(fromSkill) || !isInsideRoot(fromFile) || (fromRoot && !isInsideRoot(fromRoot))) {
+        findings.push({
+          severity: 'blocker',
+          kind: 'link-escapes-repo',
+          where: `${relFile}:${idx + 1}`,
+          message: `Đường dẫn tham chiếu "${refPath}" trỏ ra ngoài gốc repo.`,
+          action: 'Chỉ tham chiếu file nội bộ nằm trong phạm vi repository.',
+        });
+        continue;
+      }
       const exists =
         fs.existsSync(fromSkill) ||
         fs.existsSync(fromFile) ||

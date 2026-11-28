@@ -23,11 +23,13 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
 const SOURCE = path.join(__dirname, 'index.js');
+const RENDER_SOURCE = path.join(__dirname, 'render.js');
 
 function makeRepo(files) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'decisions-'));
   fs.mkdirSync(path.join(root, 'tools', 'decisions'), { recursive: true });
   fs.copyFileSync(SOURCE, path.join(root, 'tools', 'decisions', 'index.js'));
+  fs.copyFileSync(RENDER_SOURCE, path.join(root, 'tools', 'decisions', 'render.js'));
   for (const [rel, content] of Object.entries(files)) {
     const full = path.join(root, rel);
     fs.mkdirSync(path.dirname(full), { recursive: true });

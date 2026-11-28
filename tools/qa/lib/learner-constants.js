@@ -17,7 +17,6 @@ const JACCARD_THRESHOLD = 0.65;
 
 const SHARED_DEFECT_REL = '.agents/skills/qa-logic-gaps/references/defect-heuristics-catalog.md';
 const SHARED_ANTIPATTERN_REL = '.agents/skills/qa-logic-gaps/references/playwright-antipatterns-catalog.md';
-const SHARED_POLICY_REL = '.agents/skills/qa-logic-gaps/references/SELECTIVE-LEARNING-POLICY.md';
 
 const VALID_CATEGORIES = {
   DH: new Set([
@@ -182,7 +181,6 @@ module.exports = {
   JACCARD_THRESHOLD,
   SHARED_DEFECT_REL,
   SHARED_ANTIPATTERN_REL,
-  SHARED_POLICY_REL,
   VALID_CATEGORIES,
   REQUIRED_FIELDS,
   STATIC_RULE_MAPPING,

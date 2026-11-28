@@ -153,7 +153,6 @@ module.exports = {
   green,
   dim,
   bold,
-  stripAnsi,
   parseArgs,
   validateCommandFlags,
   emitCliError,
