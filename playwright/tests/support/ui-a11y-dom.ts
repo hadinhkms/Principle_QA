@@ -59,3 +59,19 @@ export async function evaluateInteractiveA11yInScope(
   }, maxElements);
 }
 
+export async function isActiveFocusInViewport(
+  page: Page,
+): Promise<{ hasFocus: boolean; inViewport: boolean; tag: string | null }> {
+  return page.evaluate(() => {
+    const active = document.activeElement as HTMLElement | null;
+    if (!active || active === document.body || active === document.documentElement) {
+      return { hasFocus: false, inViewport: true, tag: null };
+    }
+    const r = active.getBoundingClientRect();
+    const inViewport =
+      r.width > 0 && r.height > 0 && r.top >= 0 && r.left >= 0 &&
+      r.bottom <= window.innerHeight && r.right <= window.innerWidth;
+    return { hasFocus: true, inViewport, tag: active.tagName.toLowerCase() };
+  });
+}
+

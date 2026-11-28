@@ -221,3 +221,4 @@ After verifying bug fixes, strengthening weak assertions, or confirming technica
      - `PA-01` carries `coverage: partial` because: (a) a navigation-focused TC may legitimately only assert URL, and (b) adding a trivial `expect(locator).toBeVisible()` silences the static rule without proving business data correctness.
      - Therefore, **never retire `PA-01`** merely because the static rule exists.
    - Retiring or merging any project entry (`status: "retired"`) requires explicit review and a tombstone record in `graduations[]` (`entryId`, `retiredAt`, `retiredBy`, `reason`, `replacement`).
+   - For fragile-constant avoidance and red-before-green regression discipline, consult `references/relational-assertions-guide.md`.

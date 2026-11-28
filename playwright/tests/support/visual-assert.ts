@@ -20,6 +20,7 @@ export interface ApprovedScreenshotOptions {
   synthetic?: boolean;
 }
 
+export { captureA11yScreenshotPair, type A11yPairResult } from './a11y-screenshot-pair';
 export const VISUAL_REVIEW_ARTIFACT = 'visual-review.json';
 const SHOT = VISUAL_EXPECT.toHaveScreenshot;
 /** Trần diện tích mask so với target: che nhiều hơn là không còn kiểm gì đáng kể. */

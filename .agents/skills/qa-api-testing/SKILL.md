@@ -157,3 +157,4 @@ After creating or updating requirements, test cases, or API specs, run the verif
    npm test
    ```
    *(Must result in 0 `blocker` and 0 `major` findings, all created/edited files strictly within code-size budgets, clean Hub/Project boundary, and 100% passing unit tests. In external repos without `tools/qa`, use the repository's documented audit tool if available. If an organization-specific audit script is configured, resolve its actual location from the environment or project configuration rather than assuming a fixed drive path. If no audit tool is available, report that limitation and verify changed-file limits manually.)*
+   - For isolated HAR replay mocking, see `references/standin-mock-pattern.md` and `playwright/tests/support/har-standin-server.ts`.
