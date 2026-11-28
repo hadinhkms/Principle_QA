@@ -82,7 +82,7 @@ test.describe('Phase 2 - UI/UX Geometry & Accessibility Engine (HM-03, HM-04, HM
     try {
       await expectPairwiseNoOverlap(
         [page.getByTestId('btn-a'), page.getByTestId('btn-b')],
-        { timeout: 350 },
+        { timeout: 1_200 },
       );
     } catch (err) {
       collisionError = String(err);
@@ -93,7 +93,7 @@ test.describe('Phase 2 - UI/UX Geometry & Accessibility Engine (HM-03, HM-04, HM
     try {
       await expectPairwiseNoOverlap(
         [page.getByTestId('btn-a'), page.getByTestId('btn-hidden')],
-        { timeout: 350 },
+        { timeout: 1_200 },
       );
     } catch (err) {
       hiddenElementError = String(err);
@@ -164,7 +164,7 @@ test.describe('Phase 2 - UI/UX Geometry & Accessibility Engine (HM-03, HM-04, HM
     try {
       await expectNotOccluded(page.getByTestId('occluded-btn'), {
         scrollIntoView: false,
-        timeout: 350,
+        timeout: 1_200,
       });
     } catch (err) {
       occludedByHeaderError = String(err);
@@ -175,7 +175,7 @@ test.describe('Phase 2 - UI/UX Geometry & Accessibility Engine (HM-03, HM-04, HM
     try {
       await expectNotOccluded(page.getByTestId('clipped-btn'), {
         scrollIntoView: false,
-        timeout: 350,
+        timeout: 1_200,
       });
     } catch (err) {
       occludedByAncestorError = String(err);
@@ -188,7 +188,7 @@ test.describe('Phase 2 - UI/UX Geometry & Accessibility Engine (HM-03, HM-04, HM
         page.getByTestId('clipped-btn'),
         page.getByTestId('clip-ancestor'),
         1,
-        { timeout: 350 },
+        { timeout: 1_200 },
       );
     } catch (err) {
       containmentError = String(err);
@@ -219,7 +219,7 @@ test.describe('Phase 2 - UI/UX Geometry & Accessibility Engine (HM-03, HM-04, HM
 
     let a11yError = '';
     try {
-      await expectInteractiveA11y(page.getByTestId('bad-a11y-zone'), { timeout: 350 });
+      await expectInteractiveA11y(page.getByTestId('bad-a11y-zone'), { timeout: 1_200 });
     } catch (err) {
       a11yError = String(err);
     }

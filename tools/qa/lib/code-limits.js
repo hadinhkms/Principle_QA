@@ -143,6 +143,7 @@ function checkCodeLimits(root, options = {}) {
     policy,
     cfg.ignoreSpecs || [],
     gitCtx,
+    options.include || [],
   );
 
   const targetFiles = discovered.filter((relPath) => {

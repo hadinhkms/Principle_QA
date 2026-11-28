@@ -45,18 +45,9 @@ function isIgnoredByPrefix(relPath, ignorePrefixes) {
   return ignorePrefixes.some((p) => relPath === p || relPath.startsWith(`${p}/`));
 }
 
-function collectAutomationFiles(root, projectDir, policy, ignoreSpecs, gitCtx) {
-  const excludedSet = new Set(policy.excludedFolders);
-  const extSet = new Set(policy.extensions.map((e) => e.toLowerCase()));
-  const normalizedProject =
-    (projectDir || 'playwright').replace(/\\/g, '/').replace(/^\.\/+|\/+$/g, '') || '.';
-  const startDir = normalizedProject === '.' ? root : path.join(root, normalizedProject);
-  const files = [];
-  const skippedByIgnoreSpecs = [];
-
-  if (!fs.existsSync(startDir)) {
-    return { files, skippedByIgnoreSpecs, scanRoot: normalizedProject };
-  }
+function walkScopeDir({ root, scopeRel, excludedSet, extSet, ignoreSpecs, gitCtx, filesSet, skippedByIgnoreSpecs }) {
+  const startDir = scopeRel === '.' ? root : path.join(root, scopeRel);
+  if (!fs.existsSync(startDir)) return;
 
   const walk = (absDir, depth) => {
     let entries;
@@ -72,7 +63,7 @@ function collectAutomationFiles(root, projectDir, policy, ignoreSpecs, gitCtx) {
       if (entry.isDirectory()) {
         if (gitCtx.ignored.has(relPosix) && !gitCtx.tracked.has(relPosix)) continue;
         if (excludedSet.has(entry.name) && !isJunkAutomationPath(relPosix)) continue;
-        if (normalizedProject === '.' && depth === 0 && !ROOT_AUTOMATION_DIRS.has(entry.name)) {
+        if (scopeRel === '.' && depth === 0 && !ROOT_AUTOMATION_DIRS.has(entry.name)) {
           continue;
         }
         walk(absChild, depth + 1);
@@ -86,7 +77,7 @@ function collectAutomationFiles(root, projectDir, policy, ignoreSpecs, gitCtx) {
       ) {
         continue;
       }
-      if (normalizedProject === '.' && depth === 0 && !ROOT_AUTOMATION_FILE_RE.test(entry.name)) {
+      if (scopeRel === '.' && depth === 0 && !ROOT_AUTOMATION_FILE_RE.test(entry.name)) {
         continue;
       }
       if (isIgnoredByPrefix(relPosix, ignoreSpecs)) {
@@ -95,13 +86,52 @@ function collectAutomationFiles(root, projectDir, policy, ignoreSpecs, gitCtx) {
       }
       const ext = path.extname(entry.name).toLowerCase();
       if (extSet.has(ext) || isJunkAutomationPath(relPosix)) {
-        files.push(relPosix);
+        filesSet.add(relPosix);
       }
     }
   };
 
   walk(startDir, 0);
-  return { files: files.sort(), skippedByIgnoreSpecs, scanRoot: normalizedProject };
+}
+
+function collectAutomationFiles(root, projectDir, policy, ignoreSpecs, gitCtx, extraIncludes = []) {
+  const excludedSet = new Set(policy.excludedFolders);
+  const extSet = new Set(policy.extensions.map((e) => e.toLowerCase()));
+  const normalizedProject =
+    (projectDir || 'playwright').replace(/\\/g, '/').replace(/^\.\/+|\/+$/g, '') || '.';
+  const normalizedExtras = [];
+  for (const inc of Array.isArray(extraIncludes) ? extraIncludes : []) {
+    const clean = String(inc || '').replace(/\\/g, '/').replace(/^\.\/+|\/+$/g, '');
+    if (!clean || clean.startsWith('..') || path.isAbsolute(inc)) {
+      throw new Error(`Đường dẫn --include không hợp lệ: "${inc}"`);
+    }
+    if (clean !== normalizedProject && !normalizedExtras.includes(clean)) {
+      normalizedExtras.push(clean);
+    }
+  }
+
+  const scopes = [normalizedProject, ...normalizedExtras];
+  const filesSet = new Set();
+  const skippedByIgnoreSpecs = [];
+
+  for (const scopeRel of scopes) {
+    walkScopeDir({
+      root,
+      scopeRel,
+      excludedSet,
+      extSet,
+      ignoreSpecs,
+      gitCtx,
+      filesSet,
+      skippedByIgnoreSpecs,
+    });
+  }
+
+  return {
+    files: [...filesSet].sort(),
+    skippedByIgnoreSpecs,
+    scanRoot: scopes.join(', '),
+  };
 }
 
 module.exports = {
@@ -109,4 +139,3 @@ module.exports = {
   measureContent,
   collectAutomationFiles,
 };
-

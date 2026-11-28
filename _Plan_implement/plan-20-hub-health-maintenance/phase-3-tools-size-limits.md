@@ -1,6 +1,6 @@
 # Phase 3 — Tooling của Hub tuân thủ Rule 15
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `PENDING` (chờ chốt Rule 15 cho `tools/` trước khi bật `--strict`)  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (tách 11 file + `--include=tools` xong, `audit 0 violations`; chỉ còn `GAP-20-2` chờ Owner chốt bật `--strict` mặc định cho `tools/`)  
 > **Tác giả Nghiệp vụ:** @qa-owner · **Tác giả Kỹ thuật:** @tl · **Research:** Không áp dụng (L2)  
 > **Cấp độ:** L2 · **Ưu tiên:** P2 · **Phụ thuộc:** Phase 0 · **Đụng file chung với:** Phase 4
 
@@ -93,19 +93,45 @@
 ---
 
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
-- [ ] Chốt quyết định Rule 15 cho `tools/` vào `decisions.json` (hoặc ghi ngoại lệ trong `copilot-instructions.md`).
-- [ ] Mở rộng `qa:limits` hỗ trợ `--include=tools` (báo cáo trước, `--strict` sau).
-- [ ] Đăng ký `.size-exemptions.json` tạm có `reason` và ngày hết hạn trong lúc tách.
-- [ ] Tách xong `learner.js`, `sources.js`, `commands.js`, `qa/index.js`, `scaffold/*`, `boundary/index.js` và 4 file `*.test.js` > 800 dòng.
-- [ ] Gỡ toàn bộ exemption, bật `--strict` cho `tools/` trong `qa:check` & CI; `npm test` 100% pass, không đổi output `--json`.
+- [ ] Chốt quyết định Rule 15 cho `tools/` vào `decisions.json` (hoặc ghi ngoại lệ trong `copilot-instructions.md`) — `GAP-20-2` chờ Owner.
+- [x] Mở rộng `qa:limits` hỗ trợ `--include=tools` (opt-in, không bật `--strict` mặc định trên `tools/` trước khi Owner chốt `GAP-20-2`).
+- [x] Hoàn tất tách trực tiếp không cần `.size-exemptions.json` tồn đọng (`exempted=0`).
+- [x] Tách xong toàn bộ 11 file vượt trần (`learner.js`, `sources.js`, `commands.js`, `qa/index.js`, `scaffold/*`, `boundary/index.js` và 4 file `*.test.js` > 800 dòng) + tách phòng ngừa `tools/boundary/index.test.js` ra khỏi vùng vàng 80%.
+- [ ] Bật `--strict` cho `tools/` trong `qa:check` & CI sau khi Owner chốt `GAP-20-2` (hiện `node tools/qa/limits.js --include=tools --strict` đã PASS exit 0; `npm test` 288/288 PASS; 5/5 output `--json` khớp 100%).
 
 ---
 
 ## H. Nhật Ký Thay Đổi Kế Hoạch (PDR)
 | PDR ID | Loại | Nội Dung Plan Gốc | Đề Xuất Thực Tế | Ảnh Hưởng | Trạng Thái |
 |---|:---:|---|---|---|:---:|
+| `PDR-20-P3-01` | Minor | Dùng `.size-exemptions.json` tạm rồi tách dần | Tách sạch toàn bộ 11 file (+ `tools/boundary/index.test.js` vùng vàng) trong một đợt Wave 2 -> `exempted=0`, `violations=0` ngay lập tức | Giảm nợ kỹ thuật, không phải quản lý exemption hết hạn | `APPLIED` |
 
 ---
 
 ## I. Bằng Chứng Thực Nghiệm (Evidence Block)
-_(Chưa thực thi — Backlog Stage 2; baseline 2026-11-29 xác nhận 11 file `tools/` vi phạm modularity trên `master.py doctor`)_
+- **Ngày thực thi:** 2026-11-29 (Stage 2, Wave 2 — branch `hadinhkms/pqa-plan-std`).
+- **Bảng trước / sau 11 file vượt trần (+ `tools/boundary/index.test.js` vùng vàng):**
+  | File | Trước (dòng) | Sau (dòng) | Giới hạn |
+  |---|---:|---:|---:|
+  | `tools/boundary/index.js` | 372 | 171 | 250 |
+  | `tools/scaffold/template.js` | 340 | 16 | 250 |
+  | `tools/scaffold/index.js` | 683 | 128 | 250 |
+  | `tools/qa/index.js` | 609 | 146 | 250 |
+  | `tools/qa/index.test.js` | 895 | 242 | 800 |
+  | `tools/qa/lib/commands.js` | 1093 | 22 | 250 |
+  | `tools/qa/lib/commands.test.js` | 1422 | 477 | 800 |
+  | `tools/qa/lib/sources.js` | 1678 | 34 | 250 |
+  | `tools/qa/lib/sources.test.js` | 1324 | 460 | 800 |
+  | `tools/qa/lib/learner.js` | 2744 | 62 | 250 |
+  | `tools/qa/lib/learner.test.js` | 1256 | 492 | 800 |
+  | `tools/boundary/index.test.js` _(vùng vàng)_ | 759 | 403 | 800 |
+- **Số module/test/fixture mới sinh ra:** 67 file mới trong `tools/boundary/`, `tools/scaffold/`, `tools/qa/`, `tools/qa/lib/` (100% dưới vùng vàng 80%: mọi module ≤ 198 dòng, mọi test ≤ 579 dòng).
+- **Cờ opt-in `--include=tools`:** Đã bổ sung vào `tools/qa/limits.js`, `tools/qa/lib/code-limits.js`, `tools/qa/lib/code-limits-scan.js` kèm unit test trong `tools/qa/limits.test.js`; mặc định `qa:limits` / `qa:check` vẫn chỉ quét `playwright/` (94 file) chờ Owner chốt `GAP-20-2`.
+- **Kiểm chứng thực thi:**
+  - `python .master_process/master.py audit .` → `MODULARITY: scanned=192 violations=0 exempted=0` (Exit 0)
+  - `python .master_process/master.py doctor --project-path . --ci` → `DOCTOR: PASS` (Exit 0)
+  - `node tools/qa/limits.js --include=tools --strict` → `quét 192 file trong "playwright, tools"` (Exit 0, 0 blocker/major)
+  - `npm run qa:check` → Exit 0 (`boundary + drift + gaps + limits`)
+  - `npm test` → `288/288 PASS` (0 fail)
+  - So sánh `--json` trước/sau (`coverage`, `gaps`, `drift`, `summary`, `boundary`) → **5/5 IDENTICAL**
+- **Phần còn lại chờ Owner:** `GAP-20-2` — chốt chính sách áp dụng Rule 15 `--strict` mặc định cho `tools/` trong `decisions.json` & CI.

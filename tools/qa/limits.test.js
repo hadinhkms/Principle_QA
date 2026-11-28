@@ -158,3 +158,38 @@ test('checkCodeLimits: tôn trọng .size-exemptions.json đúng sha256 và vô 
   }
 });
 
+test('checkCodeLimits & runCli: cờ opt-in --include=tools quét thêm tools/, mặc định không quét tools/', () => {
+  const dir = makeTmpRepo({
+    'playwright/tests/auth/login.spec.ts': makeLines(80),
+    'tools/qa/lib/oversized-module.js': makeLines(260),
+    'tools/qa/lib/clean-module.js': makeLines(120),
+  });
+  try {
+    // Mặc định chỉ quét playwright/ -> không báo lỗi file trong tools/
+    const defaultRes = checkCodeLimits(dir);
+    assert.equal(defaultRes.scannedCount, 1);
+    assert.equal(defaultRes.findings.length, 0);
+    assert.equal(runCli(['--strict'], dir), 0);
+
+    // Khi truyền --include=tools -> quét cả playwright/ và tools/, bắt đúng file >250 dòng
+    const withTools = checkCodeLimits(dir, { include: ['tools'] });
+    assert.equal(withTools.scannedCount, 3);
+    assert.equal(withTools.scanRoot, 'playwright, tools');
+    assert.equal(withTools.findings.length, 1);
+    assert.equal(withTools.findings[0].where, 'tools/qa/lib/oversized-module.js');
+    assert.equal(withTools.findings[0].kind, 'vuot-tran-so-dong');
+    assert.equal(runCli(['--include=tools', '--strict'], dir), 1);
+
+    // Sửa file về dưới ngưỡng -> --include=tools --strict trả về exit 0
+    fs.writeFileSync(path.join(dir, 'tools/qa/lib/oversized-module.js'), makeLines(140), 'utf8');
+    assert.equal(runCli(['--include=tools', '--strict'], dir), 0);
+
+    // Chặn giá trị rỗng hoặc path traversal
+    assert.equal(runCli(['--include='], dir), 2);
+    assert.equal(runCli(['--include=../outside'], dir), 2);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+

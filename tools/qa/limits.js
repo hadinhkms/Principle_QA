@@ -9,6 +9,7 @@
  *   node tools/qa/limits --staged         chỉ kiểm tra file đang staged
  *   node tools/qa/limits --json           xuất JSON sạch cho CI / AI Agent đọc
  *   node tools/qa/limits --project-dir=X  ghi đè thư mục Playwright
+ *   node tools/qa/limits --include=tools  quét bổ sung thư mục ngoài <projectDir> (opt-in)
  *   node tools/qa/limits --base=REF       ghi đè mốc Git base cho kiểm tra vùng vàng 80%
  */
 
@@ -26,6 +27,23 @@ const bold = (s) => c('1', s);
 
 const SEVERITY_RANK = { blocker: 3, major: 2, minor: 1 };
 
+function appendIncludeDirs(target, rawValue) {
+  const parts = String(rawValue || '')
+    .split(',')
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (parts.length === 0) {
+    throw new Error('Cờ --include thiếu đường dẫn thư mục hợp lệ (ví dụ: --include=tools).');
+  }
+  for (const part of parts) {
+    const normalized = part.replace(/\\/g, '/').replace(/^\.\/+|\/+$/g, '');
+    if (!normalized || normalized.startsWith('..') || path.isAbsolute(part)) {
+      throw new Error(`Đường dẫn --include không hợp lệ (phải là đường dẫn tương đối trong repo): "${part}"`);
+    }
+    if (!target.includes(normalized)) target.push(normalized);
+  }
+}
+
 function parseLimitsArgs(argv) {
   const flags = {
     json: false,
@@ -34,6 +52,7 @@ function parseLimitsArgs(argv) {
     stagedOnly: false,
     projectDir: null,
     baseRef: null,
+    include: [],
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -48,6 +67,14 @@ function parseLimitsArgs(argv) {
     } else if (arg.startsWith('--base=')) flags.baseRef = arg.slice('--base='.length).trim();
     else if (arg === '--base' && argv[i + 1]) {
       flags.baseRef = argv[i + 1].trim();
+      i += 1;
+    } else if (arg.startsWith('--include=')) {
+      appendIncludeDirs(flags.include, arg.slice('--include='.length));
+    } else if (arg === '--include') {
+      if (!argv[i + 1] || argv[i + 1].startsWith('-')) {
+        throw new Error('Cờ --include thiếu đường dẫn thư mục (ví dụ: --include=tools).');
+      }
+      appendIncludeDirs(flags.include, argv[i + 1]);
       i += 1;
     } else {
       throw new Error(`Cờ không hợp lệ cho qa:limits: ${arg}`);
@@ -133,4 +160,3 @@ if (require.main === module) {
 }
 
 module.exports = { parseLimitsArgs, runCli };
-

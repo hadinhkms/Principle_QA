@@ -16,8 +16,8 @@
 | 0 | [phase-0-git-hygiene.md](phase-0-git-hygiene.md) | — | @qa-owner / @tl | `IN_PROGRESS` (cục bộ xong; chờ push/PR) |
 | 1 | [phase-1-deps-and-ci.md](phase-1-deps-and-ci.md) | Phase 0 | @qa-owner / @tl | `IN_PROGRESS` (Đợt 1a & spike 1b xong; chờ CI GitHub) |
 | 2 | [phase-2-decisions-and-docs.md](phase-2-decisions-and-docs.md) | — | @qa-owner / @tl | `IN_PROGRESS` (docs/nhãn tự chủ xong; `decisions.json` chờ Owner) |
-| 3 | [phase-3-tools-size-limits.md](phase-3-tools-size-limits.md) | Phase 0 | @qa-owner / @tl | `PENDING` (Stage 2 Wave 2; chờ chốt Rule 15 `--strict` cho `tools/`) |
-| 4 | [phase-4-unit-test-speed.md](phase-4-unit-test-speed.md) | Phase 3 (`learner.js`) | @qa-owner / @tl | `PENDING` (Stage 2 Wave 2) |
+| 3 | [phase-3-tools-size-limits.md](phase-3-tools-size-limits.md) | Phase 0 | @qa-owner / @tl | `IN_PROGRESS` (tách 11 file + `--include=tools` xong, `audit 0 violations`; chờ Owner `GAP-20-2` bật `--strict` mặc định) |
+| 4 | [phase-4-unit-test-speed.md](phase-4-unit-test-speed.md) | Phase 3 (`learner.js`) | @qa-owner / @tl | `DONE` (`npm test` 288/288 PASS trong `12.53s`; HM-04 `--repeat-each=3` 15/15 PASS) |
 | 5 | [phase-5-rule-consistency.md](phase-5-rule-consistency.md) | — | @qa-owner / @tl | `IN_PROGRESS` (Đợt 1–3 xong; Đợt 4 chờ Owner) |
 
 ```text
