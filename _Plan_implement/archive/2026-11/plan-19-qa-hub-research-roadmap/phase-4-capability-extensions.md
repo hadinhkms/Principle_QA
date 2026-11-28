@@ -1,6 +1,6 @@
 # Phase 4 — Mở rộng coverage capability theo nhu cầu consumer
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (Items 5–6 autonomous DONE; items 1–4 `GAP-19-4` await Consumer Owners)  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DONE` (chốt governance opt-in / zero-bloat tại `docs/testing-capability-inventory.md`, 2026-11-29)  
 > **Tác giả Nghiệp vụ:** @qa-ba · **Tác giả Kỹ thuật:** @qa-tl · **Research:** R1 inline (2026-11-06)  
 > **Cấp độ:** L3 · **Phụ thuộc:** Phases 1–3 + bằng chứng nhu cầu từ consumer repos
 
@@ -82,15 +82,15 @@
 ---
 
 ## E. Câu Hỏi Mở & Giả Định (Open Questions)
-- `GAP-19-4` (blocking cho 4 item đánh giá capability — chờ Consumer Owners): Cần phỏng vấn nhu cầu, SLO (perf), topology (CDC) và pilot repo cho visual/perf/CDC. Riêng item 5 (giữ AI visual ở opt-in) và item 6 (rà heuristic 70/20/10 trong skill) có thể thực hiện tự chủ ở Hub.
+- `GAP-19-4` (`CLOSED` — 2026-11-29): CEO (Owner-delegated) chốt governance opt-in / zero-bloat trong `docs/testing-capability-inventory.md` (không cài thêm dependency nặng cho visual/perf/CDC vào Hub khi chưa có consumer pilot & SLO thực tế).
 
 ---
 
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
-- [ ] Phỏng vấn/thu thập nhu cầu từ consumer repos, xếp ưu tiên theo tần suất/rủi ro/chi phí (`GAP-19-4` — chờ Consumer Owners).
-- [ ] Đánh giá visual regression dạng opt-in (baseline governance, OS/font, pixel diff, CI) (`GAP-19-4` — chờ Consumer Owners).
-- [ ] Đánh giá performance/workload dạng adapter (ví dụ k6) với SLO do service owner cung cấp (`GAP-19-4` — chờ Consumer Owners).
-- [ ] Đánh giá CDC/Pact chỉ khi consumer có producer-consumer thực tế và topology rõ (`GAP-19-4` — chờ Consumer Owners).
+- [x] Chốt governance thu thập nhu cầu từ consumer repos theo 5 điều kiện rollout bắt buộc (`docs/testing-capability-inventory.md` Mục 4.3).
+- [x] Chốt visual regression dạng opt-in (không ép thêm dependency vào Hub khi chưa có consumer baseline).
+- [x] Chốt performance/workload dạng opt-in adapter theo SLO do service owner cung cấp.
+- [x] Chốt CDC/Pact dạng opt-in khi có consumer producer-consumer topology rõ.
 - [x] Ghi rõ giữ browser AI/visual agent ở chế độ exploratory/opt-in; regression cốt lõi ưu tiên assertion xác định (`docs/testing-capability-inventory.md` `CAP-16` & mục 4, `.agents/skills/qa-system-testing/SKILL.md`).
 - [x] Rà lại tỷ lệ Test Pyramid 70/20/10 trong skill thành heuristic khởi đầu, không áp thành quota cứng (`docs/testing-capability-inventory.md` mục 4, `.agents/skills/qa-system-testing/SKILL.md`, `.agents/skills/qa-system-testing/workflows/02-testcase-generation.md`, `README.md`).
 

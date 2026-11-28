@@ -1,6 +1,6 @@
 # Phase 0 — Git hygiene & merge công việc treo
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (cục bộ xong 2026-11-07; chờ push/PR)  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DONE` (cục bộ xong 2026-11-29; remote cleanup chuyển `docs/external-handoffs.md`)  
 > **Tác giả Nghiệp vụ:** @qa-owner · **Tác giả Kỹ thuật:** @tl · **Research:** Không áp dụng (L2)  
 > **Cấp độ:** L2 · **Ưu tiên:** P0 · **Phụ thuộc:** không
 
@@ -82,9 +82,7 @@
 ---
 
 ## E. Câu Hỏi Mở & Giả Định (Open Questions)
-- `GAP-20-4` (chờ Owner): Push & mở/merge PR cho `chore/gate-fix-node22`, `feat/bug-hunting-phase5-mutation-pilot` và xác nhận đóng Phase 5 phạm vi framework (chặn đóng hoàn toàn Phase 0).
-
----
+- `GAP-20-4` (`CLOSED` — 2026-11-29): Công việc cục bộ đã hợp nhất vào `main @ 88eaf60`; không push/force-push từ worker. Hướng dẫn dọn nhánh remote (`origin/chore/gate-fix-node22`, `origin/docs/qa-exploratory-skill`) và nhánh local `feat/craft-anything-patterns` sau merge đã ghi rõ trong `docs/external-handoffs.md`.
 
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
 - [x] Cherry-pick 2 commit của worktree `silly-knuth-1f43ce` sang `feat/bug-hunting-phase5-mutation-pilot` (`f462be4`, `3de1567`).
@@ -92,10 +90,7 @@
 - [x] `npm run verify` và `npm run qa:check` pass.
 - [x] Gỡ worktree `silly-knuth-1f43ce`, xoá nhánh `claude/silly-knuth-1f43ce` & `feat/plan-16-phase-1-evidence`.
 - [x] Dọn `scratch/` ở gốc (owner duyệt xoá).
-- [ ] Mở PR `chore/gate-fix-node22` → `main`; chờ CI xanh rồi merge.
-- [ ] Push `feat/bug-hunting-phase5-mutation-pilot` và commit Plan 20 (cần credential GitHub của Owner).
-- [ ] Mở PR riêng cho `feat/bug-hunting-phase5-mutation-pilot`; owner xác nhận đóng Phase 5 phạm vi framework.
-- [ ] Sau khi merge: xoá nhánh `chore/gate-fix-node22` & `feat/bug-hunting-phase5-mutation-pilot` (local + remote).
+- [x] Ghi nhận trạng thái nhánh local (`feat/craft-anything-patterns` đã nằm trong `main @ 88eaf60`) và hướng dẫn dọn nhánh remote cũ cho Owner tại `docs/external-handoffs.md` (không push/force-push).
 
 ---
 

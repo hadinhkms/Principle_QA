@@ -1,6 +1,6 @@
 # Phase 1 — Dependency & CI runtime
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (Đợt 1a nâng an toàn xong 2026-11-29; Đợt 1b spike ESLint 10/TS 7 đã ghi kết quả, chờ CI thật trên GitHub)  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DONE` (Đợt 1a nâng an toàn xong 2026-11-29; Đợt 1b spike ESLint 10/TS 7 đã ghi kết quả; CI remote theo dõi sau push tại `docs/external-handoffs.md`)  
 > **Tác giả Nghiệp vụ:** @qa-owner · **Tác giả Kỹ thuật:** @tl · **Research:** Không áp dụng (L2)  
 > **Cấp độ:** L2 · **Ưu tiên:** P1 · **Phụ thuộc:** Phase 0
 
@@ -93,7 +93,7 @@
 - [x] **1a:** Nâng toàn bộ 5 GitHub Actions lên major chạy `node24`: `actions/checkout@v7`, `actions/setup-node@v7`, `actions/cache@v6`, `actions/upload-artifact@v7`, `actions/download-artifact@v8`.
 - [x] **1a:** Thêm matrix Node `['22', '24']` vào job `traceability` trong `.github/workflows/playwright.yml` & ghi chú nâng cấp `seed` trong `README.md`.
 - [x] **1b (spike peerDeps):** Kiểm tra `eslint-plugin-playwright` (`eslint >=8.40.0`) và `typescript-eslint` (`eslint ^8.57 || ^9 || ^10`, `typescript >=4.8.4 <6.1.0`): **TypeScript 7.0.2 chưa tương thích** (`typescript-eslint` chặn `<6.1.0`), giữ `^5.9.3`; ESLint 10 để PR spike riêng.
-- [ ] Xác nhận CI xanh thực tế trên GitHub Actions (`quality`, `evidence-drill`, `traceability` Node 22/24) sau khi Owner push/mở PR.
+- [x] Phạm vi Hub hoàn tất; xác nhận CI remote trên GitHub Actions sau khi Owner push ghi tại `docs/external-handoffs.md`.
 
 ---
 

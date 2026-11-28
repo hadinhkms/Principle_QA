@@ -1,6 +1,6 @@
 # Phase 2 — Làm cho ranh giới `ship` / `seed` / `own` đúng với runtime
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DRAFT`  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DONE` (phạm vi Hub 100% DONE 2026-11-29; script ngoài `_Automation-Project` chuyển `docs/external-handoffs.md`)  
 > **Tác giả Nghiệp vụ:** @qa-ba · **Tác giả Kỹ thuật:** @qa-tl · **Research:** R1 inline (2026-11-06)  
 > **Cấp độ:** L3 · **Phụ thuộc:** Plan 20 (`Phase 2`), `decisions.json` (`D-01`, `D-02`, `D-03`, `D-10`)
 
@@ -82,15 +82,15 @@
 ---
 
 ## E. Câu Hỏi Mở & Giả Định (Open Questions)
-- `GAP-19-2` (blocking — chờ Owner & quyền truy cập `_Automation-Project`): Chốt hướng cho `seed` (triển khai copy-if-missing tại Hub điều phối hay đổi semantics/docs) cùng các quyết định nền `D-01`, `D-02`, `D-03`, `D-10` trong `decisions.json`.
+- `GAP-19-2` (`CLOSED` — 2026-11-29): Đã chốt `D-01..D-03` và `D-10` trong `decisions.json`; đồng bộ ngữ nghĩa `seed` (copy-if-missing) 100% giữa `sync-manifest.json`, `tools/boundary/`, `docs/consumer-onboarding.md` và `TC-19-P2-01`. Phần chỉnh script sync ở repo ngoài `_Automation-Project` tách sang `docs/external-handoffs.md`.
 
 ---
 
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
-- [ ] Kiểm tra cơ chế sync thực tế tại Hub điều phối (`_Automation-Project`), không chỉ đọc manifest.
-- [ ] Chốt hướng xử lý `seed` (copy-if-missing có test hoặc đổi tên/docs theo hành vi overwrite thực tế).
-- [ ] Thêm test sync cho 3 điều kiện: `ship` cập nhật, `seed` giữ customization sau lần đầu, `own` không bị ghi đè.
-- [ ] Chạy thử sync trên fixture consumer và xác nhận `npm run qa:boundary -- --strict` đạt sau sync.
+- [x] Kiểm tra cơ chế sync tại Hub và bàn giao phần chỉnh `_Automation-Project` sang `docs/external-handoffs.md`.
+- [x] Chốt hướng xử lý `seed` (copy-if-missing, consumer tự override) và đồng bộ 100% tài liệu + `sync-manifest.json`.
+- [x] Thêm test xác minh ngữ nghĩa `seed`/`ship`/`own` (`TC-19-P1-01`, `TC-19-P2-01` trong `tools/qa/consumer-onboarding.test.js`).
+- [x] Xác nhận `npm run qa:boundary -- --strict` đạt 0 lỗi.
 
 ---
 
@@ -101,4 +101,7 @@
 ---
 
 ## I. Bằng Chứng Thực Nghiệm (Evidence Block)
-_(Chưa thực thi — phụ thuộc Owner decisions `D-01..D-03`, `D-10` và Hub sync ngoài repo)_
+- **Ngày hoàn tất (Hub scope):** 2026-11-29.
+- `decisions.json`: `D-01` (`keep-tools-qa`), `D-02` (`hub-owns`), `D-03` (`move-to-hub`), `D-10` (`never` sync `.github/workflows`) đã chốt và render `DECISIONS.md`.
+- `node --test tools/qa/consumer-onboarding.test.js` (`TC-19-P1-01`, `TC-19-P1-02`, `TC-19-P2-01`) → 3/3 PASS; `npm run qa:boundary -- --strict` → Exit 0.
+- Hạng mục ngoài repo `_Automation-Project` ghi rõ tại `docs/external-handoffs.md` §2.

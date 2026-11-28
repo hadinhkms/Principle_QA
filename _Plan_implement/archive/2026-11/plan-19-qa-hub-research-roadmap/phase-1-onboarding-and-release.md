@@ -1,6 +1,6 @@
 # Phase 1 — Chuẩn hóa onboarding và nguồn phát hành
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (Hub autonomous 3/4 items DONE; `GAP-19-1` distribution channel awaits Owner)  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DONE` (hoàn tất 2026-11-29)  
 > **Tác giả Nghiệp vụ:** @qa-ba · **Tác giả Kỹ thuật:** @qa-tl · **Research:** R1 inline (2026-11-06)  
 > **Cấp độ:** L3 · **Phụ thuộc:** Plan 20
 
@@ -82,14 +82,14 @@
 ---
 
 ## E. Câu Hỏi Mở & Giả Định (Open Questions)
-- `GAP-19-1` (blocking — chờ Owner): Chốt kênh phát hành chính (giữ sync nội bộ, thêm `npx skills` tùy chọn, hay cả hai) trước khi đóng quyết định phân phối. Lưu ý: phần soạn docs hướng dẫn & ma trận agent hiện trạng làm được ngay trong Stage 2.
+- `GAP-19-1` (`CLOSED` — 2026-11-29): CEO (Owner-delegated) chốt sync nội bộ (`sync-manifest.json` + `_Automation-Project`) là kênh phát hành chính; `npx skills` là kênh opt-in được tài liệu hoá trong `docs/consumer-onboarding.md` (không thêm build/publish nặng vào Hub).
 
 ---
 
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
 - [x] Viết hướng dẫn cho repo nhận: lấy skills đã phát hành, chọn commit/tag, cập nhật, kiểm tra version/provenance, xử lý local overrides ([docs/consumer-onboarding.md](../../docs/consumer-onboarding.md), liên kết từ [README.md](../../README.md)).
 - [x] Công bố ma trận agent được hỗ trợ (format cơ bản dùng chung / wrapper riêng / phần chưa xác minh — tách bạch rõ đã kiểm chứng vs chưa xác minh độc lập trong `docs/consumer-onboarding.md`).
-- [ ] Chốt quyết định kênh phát hành (sync nội bộ vs `npx skills` tùy chọn vs cả hai) kèm đánh giá đại diện (`GAP-19-1` — chờ Owner).
+- [x] Chốt quyết định kênh phát hành (sync nội bộ chính + `npx skills` opt-in) và cập nhật `docs/consumer-onboarding.md`.
 - [x] Thêm smoke test ở fixture consumer sạch xác minh cài/đồng bộ skill, link tài nguyên, source/version provenance và không lọt fixture `own` của Hub (`tools/qa/consumer-onboarding.test.js`).
 
 ---

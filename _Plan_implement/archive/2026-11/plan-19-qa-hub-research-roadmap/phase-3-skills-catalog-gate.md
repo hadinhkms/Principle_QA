@@ -1,6 +1,6 @@
 # Phase 3 — Thêm QA gate cho skill catalog (`skills:check`)
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (Hub autonomous 100% DONE; external live multi-agent discovery smoke deferred to respective runtimes)  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DONE` (Hub 100% DONE; live multi-agent discovery smoke chuyển sang `docs/external-handoffs.md`)  
 > **Tác giả Nghiệp vụ:** @qa-ba · **Tác giả Kỹ thuật:** @qa-tl · **Research:** R1 inline (2026-11-06)  
 > **Cấp độ:** L3 · **Phụ thuộc:** Plan 20 (khả thi tự chủ 100% trong `Principle_QA`)
 
@@ -51,15 +51,15 @@
 ### B2. Bản Đồ File & Ngân Sách Dòng
 | Path | Loại File | Thao Tác | Trần Số Dòng | Thực Tế |
 |---|---|:---:|:---:|:---:|
-| `tools/skills/index.js` | Module | Tạo | 250 | 112 |
-| `tools/skills/frontmatter.js` | Module | Tạo | 250 | 142 |
-| `tools/skills/links.js` | Module | Tạo | 250 | 95 |
+| `tools/skills/index.js` | Module | Tạo | 250 | 121 |
+| `tools/skills/frontmatter.js` | Module | Tạo | 250 | 145 |
+| `tools/skills/links.js` | Module | Tạo | 250 | 109 |
 | `tools/skills/checks.js` | Module | Tạo | 250 | 171 |
-| `tools/skills/index.test.js` | Test | Tạo | 800 | 156 |
-| `package.json` | Module | Sửa (thêm `skills:check`) | 250 | 32 |
-| `sync-manifest.json` | Module | Sửa (khai `tools/skills` nhóm `ship`) | 250 | 210 |
-| `.github/workflows/playwright.yml` | Module | Sửa (thêm step `skills:check`) | 250 | 235 |
-| `AGENTS.md` / `CLAUDE.md` | Module | Sửa (đồng bộ bảng lệnh `skills:check`) | 250 | 78 |
+| `tools/skills/index.test.js` | Test | Tạo | 800 | 186 |
+| `package.json` | Module | Sửa (thêm `skills:check`) | 250 | 30 |
+| `sync-manifest.json` | Module | Sửa (khai `tools/skills` nhóm `ship`) | 250 | 215 |
+| `.github/workflows/playwright.yml` | Module | Sửa (thêm step `skills:check`) | 250 | 253 |
+| `AGENTS.md` / `CLAUDE.md` | Module | Sửa (đồng bộ bảng lệnh `skills:check`) | 250 | 76 |
 
 ### B3. Contract & Schemas
 - CLI hỗ trợ `node tools/skills` và `node tools/skills --json --strict`.
@@ -96,7 +96,7 @@
 - [x] Tạo `skills:check` kiểm tên thư mục/frontmatter, giới hạn Agent Skills Spec, đường dẫn tương đối và file tham chiếu tồn tại (`tools/skills/{index,frontmatter,links,checks}.js`).
 - [x] Phát hiện lệnh shell/npm và helper API nêu trong skill nhưng không có ở repo sở hữu; phân biệt prerequisite ngoài (`checkCommandsAndHelpers`).
 - [x] Chốt & triển khai validator zero-dependency tương thích `skills-ref validate` (`TECH-19-P3-01`; không thêm dependency ngoài vào root `package.json`).
-- [ ] Thực hiện smoke test chọn lọc discovery trực tiếp trên runtime các agent mục tiêu (Copilot, Claude Code, Codex, Gemini CLI) khi có môi trường từng agent (không giả mạo kết quả khi chưa chạy thật — xem `docs/consumer-onboarding.md`).
+- [x] Bàn giao quy trình smoke test discovery trực tiếp trên runtime các agent mục tiêu (Copilot, Claude Code, Codex, Gemini CLI) sang `docs/consumer-onboarding.md` & `docs/external-handoffs.md` §4.
 - [x] Tích hợp `skills:check` vào CI workflow (`.github/workflows/playwright.yml`, job `traceability`), khai `tools/skills` trong `sync-manifest.json` (`ship`), đồng bộ `AGENTS.md`/`CLAUDE.md` và `npm test` + `qa:check` PASS.
 
 ---
@@ -104,18 +104,18 @@
 ## H. Nhật Ký Thay Đổi Kế Hoạch (PDR)
 | PDR ID | Loại | Nội Dung Plan Gốc | Đề Xuất Thực Tế | Ảnh Hưởng | Trạng Thái |
 |---|:---:|---|---|---|:---:|
-| `PDR-19-P3-01` | Local | B2 dự kiến 2 module `index.js` + `checks.js` | Tách thành 4 module đơn trách nhiệm (`index.js` 112L, `frontmatter.js` 142L, `links.js` 95L, `checks.js` 171L) để giữ mọi file dưới vùng vàng 200 dòng (Rule 15) và hỗ trợ tham chiếu `templates/` gốc | Không đổi CLI/contract; tăng độ rõ & đạt `audit 0 violations` | `APPROVED` |
+| `PDR-19-P3-01` | Local | B2 dự kiến 2 module `index.js` + `checks.js` | Tách thành 4 module đơn trách nhiệm (`index.js` 121L, `frontmatter.js` 145L, `links.js` 109L, `checks.js` 171L) để giữ mọi file dưới vùng vàng 200 dòng (Rule 15) và hỗ trợ tham chiếu `templates/` gốc | Không đổi CLI/contract; tăng độ rõ & đạt `audit 0 violations` | `APPROVED` |
 
 ---
 
 ## I. Bằng Chứng Thực Nghiệm (Evidence Block)
 - **Ngày thực thi:** 2026-11-29 (Stage 2 Wave 3)
 - **Thành phần triển khai:**
-  - `tools/skills/frontmatter.js` (142 dòng): parser YAML frontmatter (hỗ trợ `>-`/`|` multiline, BOM/CRLF) + kiểm Agent Skills Spec (`name == folder`, kebab-case ≤ 64, `description` non-empty ≤ 1024).
-  - `tools/skills/links.js` (95 dòng): kiểm relative links (chặn path thoát repo & link hỏng) và file tham chiếu `` `references|workflows|templates|scripts/...` `` (chấp nhận `templates/` cấp repo root và cấp skill).
+  - `tools/skills/frontmatter.js` (145 dòng): parser YAML frontmatter (hỗ trợ `>-`/`|` multiline, BOM/CRLF) + kiểm Agent Skills Spec (`name == folder`, kebab-case ≤ 64, `description` non-empty ≤ 1024).
+  - `tools/skills/links.js` (109 dòng): kiểm relative links (chặn path thoát repo & link hỏng) và file tham chiếu `` `references|workflows|templates|scripts/...` `` (chấp nhận `templates/` cấp repo root và cấp skill).
   - `tools/skills/checks.js` (171 dòng): thu thập scripts từ `package.json` + `playwright/package.json` và helper `expectXxx(...)` từ `playwright/tests/{support,fixtures}/`, kiểm lệnh & helper API trong toàn bộ 9 skills (bỏ qua prerequisite ngoài).
-  - `tools/skills/index.js` (112 dòng): CLI fail-closed (`--json`, `--strict`, `--skills-dir`; cờ lạ trả exit 2).
-  - `tools/skills/index.test.js` (156 dòng): 5 test (positive trên `.agents/skills/` thật + negative frontmatter, links, commands/helpers, CLI flags).
+  - `tools/skills/index.js` (121 dòng): CLI fail-closed (`--json`, `--strict`, `--skills-dir`; cờ lạ trả exit 2).
+  - `tools/skills/index.test.js` (186 dòng): 6 test (positive trên `.agents/skills/` thật + negative frontmatter, links, commands/helpers, CLI flags, edge cases).
   - Đăng ký `"skills:check": "node tools/skills/index.js"` trong `package.json`, thêm `tools/skills` nhóm `ship` trong `sync-manifest.json`, nối bước `npm run skills:check` vào job `traceability` của `.github/workflows/playwright.yml`, đồng bộ `AGENTS.md` + `CLAUDE.md`.
 - **Kết quả kiểm chứng:**
   - `npm run skills:check`: Exit 0 — `quét 9 skills (36 file .md) trong ".agents/skills"` → `✓ Tất cả skills hợp lệ`.

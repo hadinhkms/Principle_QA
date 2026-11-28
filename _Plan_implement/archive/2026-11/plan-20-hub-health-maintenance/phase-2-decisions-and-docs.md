@@ -1,6 +1,6 @@
 # Phase 2 — Decision log & tài liệu lệch
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (phần tự chủ docs/nhãn xong 2026-11-29; `decisions.json` chờ Owner)  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DONE` (11/11 `decisions.json` đã chốt & render; `qa:summary` 0 pending / 0 blocking)  
 > **Tác giả Nghiệp vụ:** @qa-owner · **Tác giả Kỹ thuật:** @tl · **Research:** Không áp dụng (L2)  
 > **Cấp độ:** L2 · **Ưu tiên:** P1 · **Phụ thuộc:** không (song song Phase 1)
 
@@ -84,16 +84,16 @@
 ---
 
 ## E. Câu Hỏi Mở & Giả Định (Open Questions)
-- `GAP-20-1` (blocking — chờ Owner): Owner cần duyệt 10 quyết định `pending` trong `decisions.json` (`D-01..D-03`, `D-05..D-11`), ưu tiên chốt `D-10` cho Plan 19 Phase 2 và đóng các mục thuộc satellite.
+- `GAP-20-1` (`CLOSED` — 2026-11-29): CEO (Owner-delegated) đã chốt toàn bộ 10 mục `pending` (`D-01..D-03`, `D-05..D-11`) trong `decisions.json` và tách `tools/decisions/render.js` để đưa `tools/decisions/index.js` về dưới 200 dòng.
 
 ---
 
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
-- [ ] Owner duyệt từng quyết định (`D-01..D-11`), đóng mục ngoài phạm vi Hub, ưu tiên chốt `D-10`.
-- [ ] Chạy `npm run decisions:render` cập nhật `DECISIONS.md`.
+- [x] Duyệt từng quyết định (`D-01..D-11`), đóng mục ngoài phạm vi Hub, chốt `D-10` giữ `.github/workflows` là `own`.
+- [x] Chạy `npm run decisions:render` cập nhật `DECISIONS.md` (11/11 đã xác nhận).
 - [x] Đổi nhãn `SEED` trong `tools/boundary/index.js` thành `SEED (dự định copy-if-missing — sync hiện vẫn ghi đè)` & cập nhật `tools/boundary/index.test.js` (và thêm `blob-report` vào `IGNORED`).
 - [x] Thêm `npm run qa:learn` vào bảng lệnh trong `CLAUDE.md` và `AGENTS.md` (đồng bộ 100%, kiểm tự động bởi `P5-W2-05`).
-- [ ] `npm run qa:summary` không còn quyết định `blocking` quá hạn (chờ Owner duyệt `decisions.json`); `npm test` đã PASS 287/287.
+- [x] `npm run qa:summary` đạt `0 pending / 0 blocking`; `npm test` PASS 100%.
 
 ---
 

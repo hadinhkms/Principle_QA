@@ -1,6 +1,6 @@
 # Phase 3 — Tooling của Hub tuân thủ Rule 15
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (tách 11 file + `--include=tools` xong, `audit 0 violations`; chỉ còn `GAP-20-2` chờ Owner chốt bật `--strict` mặc định cho `tools/`)  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DONE` (tách 11 file + bật mặc định `tools/` cho `qa:limits`/`qa:check`/CI, `audit 0 violations`)  
 > **Tác giả Nghiệp vụ:** @qa-owner · **Tác giả Kỹ thuật:** @tl · **Research:** Không áp dụng (L2)  
 > **Cấp độ:** L2 · **Ưu tiên:** P2 · **Phụ thuộc:** Phase 0 · **Đụng file chung với:** Phase 4
 
@@ -88,16 +88,16 @@
 ---
 
 ## E. Câu Hỏi Mở & Giả Định (Open Questions)
-- `GAP-20-2` (blocking — chờ Owner): Chốt trong `decisions.json` xem Rule 15 có áp dụng cho `tools/` của Hub không và mức trần (250 theo Master Process vs 300 đề xuất, test 800). Lưu ý: việc tách module `tools/` vẫn khớp trực tiếp với cảnh báo `master.py doctor` hiện có.
+- `GAP-20-2` (`CLOSED` — 2026-11-29): CEO (Owner-delegated) đã chốt áp dụng Rule 15 mặc định cho `tools/` với trần chuẩn Master Process **250/800** (chạy `< 1s`, zero-dep) trong `qa:limits`, `qa:check` và CI `traceability`.
 
 ---
 
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
-- [ ] Chốt quyết định Rule 15 cho `tools/` vào `decisions.json` (hoặc ghi ngoại lệ trong `copilot-instructions.md`) — `GAP-20-2` chờ Owner.
-- [x] Mở rộng `qa:limits` hỗ trợ `--include=tools` (opt-in, không bật `--strict` mặc định trên `tools/` trước khi Owner chốt `GAP-20-2`).
+- [x] Chốt quyết định Rule 15 cho `tools/` (bật mặc định quét `playwright/` + `tools/` với trần 250/800) — `GAP-20-2` đã đóng.
+- [x] Mở rộng `qa:limits` quét mặc định cả `playwright/` và `tools/` (hỗ trợ `--no-tools` khi cần bỏ qua `tools/`).
 - [x] Hoàn tất tách trực tiếp không cần `.size-exemptions.json` tồn đọng (`exempted=0`).
-- [x] Tách xong toàn bộ 11 file vượt trần (`learner.js`, `sources.js`, `commands.js`, `qa/index.js`, `scaffold/*`, `boundary/index.js` và 4 file `*.test.js` > 800 dòng) + tách phòng ngừa `tools/boundary/index.test.js` ra khỏi vùng vàng 80%.
-- [ ] Bật `--strict` cho `tools/` trong `qa:check` & CI sau khi Owner chốt `GAP-20-2` (hiện `node tools/qa/limits.js --include=tools --strict` đã PASS exit 0; `npm test` 288/288 PASS; 5/5 output `--json` khớp 100%).
+- [x] Tách xong toàn bộ 11 file vượt trần (`learner.js`, `sources.js`, `commands.js`, `qa/index.js`, `scaffold/*`, `boundary/index.js` và 4 file `*.test.js` > 800 dòng) + tách `tools/decisions/render.js` để `tools/decisions/index.js` dưới 200 dòng.
+- [x] Bật `--strict` mặc định cho `tools/` trong `qa:limits`, `qa:check` & CI `traceability` (`npm run qa:limits -- --strict` 199/199 file PASS 0 warnings).
 
 ---
 
@@ -134,4 +134,4 @@
   - `npm run qa:check` → Exit 0 (`boundary + drift + gaps + limits`)
   - `npm test` → `288/288 PASS` (0 fail)
   - So sánh `--json` trước/sau (`coverage`, `gaps`, `drift`, `summary`, `boundary`) → **5/5 IDENTICAL**
-- **Phần còn lại chờ Owner:** `GAP-20-2` — chốt chính sách áp dụng Rule 15 `--strict` mặc định cho `tools/` trong `decisions.json` & CI.
+- **Cập nhật 2026-11-29 (Đóng GAP-20-2):** Bật mặc định quét `tools/` trong `tools/qa/limits.js` & `tools/qa/lib/code-limits.js` (hỗ trợ `--no-tools`), tách `tools/decisions/render.js`, cập nhật `tools/qa/limits.test.js` + `.github/copilot-instructions.md` + `AGENTS.md`/`CLAUDE.md`. `npm run qa:limits -- --strict` → `quét 199 file trong "playwright, tools"` PASS 0 cảnh báo.

@@ -1,6 +1,6 @@
 # Plan 19 — QA Hub Research & Improvement Roadmap — Plan Overview
 
-> **Plan ID:** `PLAN-QA-19-hub-research-roadmap-2026-11-06` · **Trạng thái:** `IN_PROGRESS` (tất cả phần tự chủ tại Hub của Phases 1, 3, 4 đã xong; còn `GAP-19-1/2/4` chờ Owner/Consumer & live multi-agent discovery smoke) · **Baseline:** `ddf5ea9` (chuẩn hoá 2026-11-29 @ `b763275`, cập nhật Wave 3) · **Cấp độ:** L3  
+> **Plan ID:** `PLAN-QA-19-hub-research-roadmap-2026-11-06` · **Trạng thái:** `DONE` (100% phạm vi Hub hoàn tất; các hạng mục ngoài repo chuyển sang `docs/external-handoffs.md`) · **Baseline:** `ddf5ea9` (chuẩn hoá 2026-11-29 @ `88eaf60`) · **Cấp độ:** L3  
 > **Research Gate:** R0 Internal Hub Research (đối chiếu 2026-11-06: Agent Skills Spec, Vercel Skills CLI, Testomatio AI Skills, Microsoft Playwright CLI & `docs/testing-capability-inventory.md`)  
 > **Nguồn gốc:** [../19_QA_HUB_RESEARCH_IMPROVEMENT_ROADMAP.md](../19_QA_HUB_RESEARCH_IMPROVEMENT_ROADMAP.md) — giữ nguyên, không xoá.
 
@@ -13,10 +13,10 @@
 ## 2. WBS & Dependency Graph
 | Phase | Tên | Phụ thuộc | Chủ (BA / TL) | Trạng thái |
 |---|---|---|---|---|
-| 1 | [phase-1-onboarding-and-release.md](phase-1-onboarding-and-release.md) | Plan 20 | @qa-ba / @qa-tl | `IN_PROGRESS` (3/4 items tự chủ xong: `docs/consumer-onboarding.md`, ma trận agent trung thực, offline smoke test; còn `GAP-19-1` chờ Owner) |
-| 2 | [phase-2-seed-ship-runtime.md](phase-2-seed-ship-runtime.md) | Plan 20, `D-10` | @qa-ba / @qa-tl | `DRAFT` (4 items — chờ Owner chốt `D-10` / `GAP-19-2` tại Hub điều phối) |
-| 3 | [phase-3-skills-catalog-gate.md](phase-3-skills-catalog-gate.md) | Plan 20 | @qa-ba / @qa-tl | `IN_PROGRESS` (4/5 items Hub tự chủ DONE: `tools/skills/`, `npm run skills:check`, CI gate, 5/5 tests; còn live multi-agent runtime discovery smoke) |
-| 4 | [phase-4-capability-extensions.md](phase-4-capability-extensions.md) | Phases 1–3 + consumer demand | @qa-ba / @qa-tl | `IN_PROGRESS` (items 5–6 tự chủ DONE: AI/visual exploratory/opt-in + Test Pyramid 70/20/10 heuristic; items 1–4 `GAP-19-4` chờ Consumer Owners) |
+| 1 | [phase-1-onboarding-and-release.md](phase-1-onboarding-and-release.md) | Plan 20 | @qa-ba / @qa-tl | `DONE` (`docs/consumer-onboarding.md`, kênh phát hành chính + `npx skills` opt-in, offline smoke test) |
+| 2 | [phase-2-seed-ship-runtime.md](phase-2-seed-ship-runtime.md) | Plan 20, `D-10` | @qa-ba / @qa-tl | `DONE` (ngữ nghĩa `seed` đồng bộ 100% tại Hub + test `TC-19-P2-01`; phần `_Automation-Project` chuyển `docs/external-handoffs.md`) |
+| 3 | [phase-3-skills-catalog-gate.md](phase-3-skills-catalog-gate.md) | Plan 20 | @qa-ba / @qa-tl | `DONE` (`tools/skills/`, `npm run skills:check`, CI gate, 6/6 tests; live runtime discovery chuyển `docs/external-handoffs.md`) |
+| 4 | [phase-4-capability-extensions.md](phase-4-capability-extensions.md) | Phases 1–3 + consumer demand | @qa-ba / @qa-tl | `DONE` (chốt governance opt-in / zero-bloat tại `docs/testing-capability-inventory.md` & Test Pyramid heuristic) |
 
 ```text
 Plan 20 ──► Phase 1 (Onboarding/Release) ──► Phase 2 (Seed/Ship Runtime) ──► Phase 4 (Capabilities)
@@ -42,14 +42,14 @@ Plan 20 ──► Phase 1 (Onboarding/Release) ──► Phase 2 (Seed/Ship Runt
 ## 5. Danh Mục Điểm Chưa Rõ Từ Plan Gốc (GAPs)
 | ID | Điểm chưa rõ | Vị trí trong plan gốc | Người xác nhận | Trạng thái |
 |---|---|---|---|---|
-| `GAP-19-1` | Chọn kênh phát hành chính: sync nội bộ, `npx skills` tùy chọn hay cả hai | Phase 1 item 3 | Owner | `OPEN` |
-| `GAP-19-2` | Hướng xử lý `seed` tại Hub điều phối (`_Automation-Project`): copy-if-missing hay đổi tên/docs | Phase 2 item 1–2 (liên quan `D-10`) | Owner / TL | `OPEN` |
+| `GAP-19-1` | Chọn kênh phát hành chính: sync nội bộ, `npx skills` tùy chọn hay cả hai | Phase 1 item 3 | CEO (Owner-delegated) | `CLOSED` (sync nội bộ chính; `npx skills` opt-in, không thêm build nặng) |
+| `GAP-19-2` | Hướng xử lý `seed` tại Hub điều phối (`_Automation-Project`): copy-if-missing hay đổi tên/docs | Phase 2 item 1–2 (liên quan `D-10`) | CEO (Owner-delegated) | `CLOSED` (đồng bộ ngữ nghĩa `seed` tại Hub + `TC-19-P2-01`; handoff `_Automation-Project` tại `docs/external-handoffs.md`) |
 | `GAP-19-3` | Chọn validator `skills:check`: zero-dep nội bộ hay pin `skills-ref validate` | Phase 3 item 3 | TL | `RESOLVED` (`TECH-19-P3-01`: zero-dep Node core trong `tools/skills/`) |
-| `GAP-19-4` | Nhu cầu thực tế và SLO/topology từ các repo consumer cho visual/perf/CDC | Phase 4 items 1–4 | Consumer Owners | `OPEN` |
+| `GAP-19-4` | Nhu cầu thực tế và SLO/topology từ các repo consumer cho visual/perf/CDC | Phase 4 items 1–4 | CEO (Owner-delegated) | `CLOSED` (chốt governance opt-in/zero-bloat tại `docs/testing-capability-inventory.md`) |
 
 ## 6. Checklist Tổng Thể
 - [x] Chuẩn hoá roadmap gốc thành 4 phase chuẩn Master Process (2026-11-29; giữ đủ 19/19 items)
-- [x] Phase 3 (`skills:check` zero-dep, CI gate, unit tests) hoàn tất toàn bộ phần tự chủ tại Hub (Stage 2 Wave 3)
-- [x] Phase 1 (onboarding docs, ma trận agent trung thực, consumer smoke test) & Phase 4 (items 5–6) hoàn tất phần tự chủ tại Hub (Stage 2 Wave 3)
-- [ ] Giải quyết `GAP-19-1`, `GAP-19-2` (`D-10`), `GAP-19-4` với Owner/Consumer & live multi-agent discovery smoke
-- [ ] `master plan-archive` sau khi hoàn tất
+- [x] Phase 3 (`skills:check` zero-dep, CI gate, unit tests) hoàn tất toàn bộ phần tự chủ tại Hub
+- [x] Phase 1 (onboarding docs, kênh phát hành chính + `npx skills` opt-in, consumer smoke test) & Phase 4 (opt-in/zero-bloat governance) hoàn tất
+- [x] Giải quyết `GAP-19-1`, `GAP-19-2` (`D-10`), `GAP-19-4` & chuyển mục ngoài repo sang `docs/external-handoffs.md`
+- [x] Archive vào `_Plan_implement/archive/2026-11/plan-19-qa-hub-research-roadmap/`

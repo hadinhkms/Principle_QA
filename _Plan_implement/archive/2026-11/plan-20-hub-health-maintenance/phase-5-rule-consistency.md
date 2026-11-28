@@ -1,6 +1,6 @@
 # Phase 5 — Nhất quán giữa rule, skill, template và tool
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (Đợt 1, Đợt 2 & Đợt 3 xong 2026-11-29; Đợt 4 chờ Owner)  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DONE` (Đợt 1–4 hoàn tất 2026-11-29)  
 > **Tác giả Nghiệp vụ:** @qa-owner · **Tác giả Kỹ thuật:** @tl · **Research:** Không áp dụng (L2)  
 > **Cấp độ:** L2 · **Ưu tiên:** P1 · **Phụ thuộc:** không (Đợt 4 chờ Owner chốt quyết định)
 
@@ -84,7 +84,14 @@
 ---
 
 ## E. Câu Hỏi Mở & Giả Định (Open Questions)
-- `GAP-20-3` (blocking cho Đợt 4 — chờ Owner qua `npm run decisions`): 7 câu hỏi chính sách: quarantine vs gate, `test.skip`, thứ tự selector, số lần tái hiện bug (2 vs 3), giá trị XSS `Not applicable`, bộ trạng thái `qa-ui-review`, mã `Q-01` vs `Q-001`. Đợt 2–3 tự chủ không bị chặn.
+- `GAP-20-3` (`CLOSED` — 2026-11-29): CEO (Owner-delegated) đã chốt toàn bộ 7 xung đột chính sách Đợt 4:
+  1. **Quarantine vs Gate:** Quarantine tối đa **7 ngày** (bắt buộc gắn mã issue + owner) cho test flaky ngoài tầm kiểm soát, **cấm** quarantine test security/blocker, vẫn báo rõ trong summary.
+  2. **`test.skip`:** Cấm `test.skip` không lý do/không mã issue; chỉ dùng `test.fixme(condition, 'ISS-xxx: lý do')` hoặc điều kiện môi trường rõ ràng.
+  3. **Thứ tự selector:** `getByRole` → `getByLabel` / `getByPlaceholder` → `getByText` → `getByTestId` (`data-testid`), tránh CSS/XPath mong manh.
+  4. **Số lần tái hiện bug:** **2 lần liên tiếp** (`--repeat-each=2`) cho bug deterministic, **3 lần** (`--repeat-each=3`) cho bug intermittent/flaky.
+  5. **Giá trị XSS:** Thống nhất dùng `Exempt` (bắt buộc kèm lý do rõ ràng, đã kiểm tự động bởi `tools/qa/lib/commands.js`).
+  6. **Bộ trạng thái `qa-ui-review`:** Thống nhất 1 bộ chuẩn `Pass` / `Risk` / `Fail` / `Not verified` / `N/A`.
+  7. **Định dạng mã câu hỏi:** Thống nhất 3 chữ số **`Q-001`** (`Q-xxx`, khớp `REQ-001`, `TC-001`, `AC-001`, `ISS-001`).
 
 ---
 
@@ -102,8 +109,8 @@
 - [x] **Đợt 3 (xong 2026-11-29):** CI job `traceability` chạy thêm `node tools/qa/limits --strict`.
 - [x] **Đợt 3:** Thêm `.githooks/pre-commit` (opt-in qua `git config core.hooksPath .githooks`, khai `seed` trong `sync-manifest.json`) chạy `node tools/qa/limits --staged --strict`; bỏ câu tuyên bố sai "pre-commit chặn cứng mặc định" ở docs/skills.
 - [x] **Đợt 3:** `tools/qa/lib/commands.js` bắt buộc XSS cho `Page exposure: Public/Customer` và bắt buộc `Exempt` có `(reason: ...)` (kiểm chứng bởi `P5-W3-01`).
-- [ ] **Đợt 4 (chờ Owner):** Chốt 7 quyết định chính sách qua `npm run decisions` và cập nhật docs tương ứng.
-- [ ] **Đợt 4:** Phạm vi Rule 15 cho `tools/` → nối sang Phase 3.
+- [x] **Đợt 4 (xong 2026-11-29):** Chốt 7 quyết định chính sách và đồng bộ toàn bộ `.github/copilot-instructions.md`, `docs/`, `.agents/skills/` kèm guardrail `P5-W4-01`.
+- [x] **Đợt 4:** Phạm vi Rule 15 cho `tools/` đã bật mặc định ở Phase 3.
 
 ---
 
@@ -119,4 +126,4 @@
   - `node --test tools/qa/docs-consistency.test.js` → Exit `0` (6/6 pass, 247ms).
   - Kiểm chứng đột biến âm (hoán đổi 2 cột đầu `templates/test-case-template.md`) → `MUTATION_EXIT=1` (`P5-W2-01` & `P5-W2-02` FAIL đúng như kỳ vọng), đã khôi phục sạch.
   - `npm test` → Exit `0` (**287/287 pass**, 28.4s); `npm run qa:check` → Exit `0`; `playwright verify` → Exit `0`; `deep-engine` → **63/63 pass** (3.0m).
-- **Đợt 4:** Chưa thực thi (thuộc Nhóm C chờ Owner).
+- **Đợt 4 (2026-11-29):** Chốt 7 quyết định chính sách, đồng bộ `.github/copilot-instructions.md`, `docs/flaky-test-policy.md`, `docs/automation-strategy.md`, `.agents/skills/*`, thêm guardrail `P5-W4-01` trong `tools/qa/docs-consistency.test.js` (`7/7 PASS`).
