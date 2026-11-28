@@ -197,13 +197,21 @@ Chi tiết và **giới hạn** ở [tools/qa/README.md](tools/qa/README.md).
 - **Nightly (01:00 ICT)** → chạy đầy đủ trên chromium + firefox + webkit.
 - **Thủ công** → `workflow_dispatch`, nhập tag muốn chạy.
 
-Job `traceability` chạy `npm test` cho bộ `tools/`, kiểm tra tính cập nhật của ma trận `traceability.md`, và chạy `qa:check` để chặn merge nếu ranh giới bị phá hoặc traceability có gap nghiêm trọng. Job này hoàn toàn zero-dependency và không cần môi trường app.
+Job `traceability` chạy trên ma trận Node `22` & `24` LTS: thực thi `npm test` cho bộ `tools/`, kiểm tra tính cập nhật của ma trận `traceability.md`, và chạy đầy đủ `qa:check` (`boundary`, `drift`, `gaps`, `limits --strict`) để chặn merge nếu ranh giới bị phá, traceability có gap nghiêm trọng hoặc vượt giới hạn dòng Rule 15. Job này không cần môi trường app.
 
 Job `e2e` cần biến môi trường `BASE_URL` trỏ tới môi trường thật (staging/test) đang chạy, do `playwright.config.ts` không cấu hình `webServer` cục bộ. Job sẽ fail nếu `BASE_URL` chưa được cung cấp.
 
 Report của các shard được gộp lại và upload dưới dạng artifact `playwright-html-report`.
 
 Cấu hình cần đặt trong repository settings: biến `BASE_URL`, `API_BASE_URL`; secret `TEST_USER_EMAIL`, `TEST_USER_PASSWORD`, `TEST_VIEWER_EMAIL`, `TEST_VIEWER_PASSWORD`, `API_TOKEN`.
+
+### Ghi chú nâng cấp `seed` cho repo nhận (2026-11-29 — Plan 20 Phase 1a / Phase 5)
+
+Vì `playwright/package.json`, `.github/workflows/playwright.yml` và `.githooks/pre-commit` thuộc nhóm `seed` (không tự ghi đè xuống repo vệ tinh), các repo sản phẩm cần tự áp dụng định kỳ:
+
+- Nâng `devDependencies` trong `playwright/package.json`: `@playwright/test` `^1.65.1`, `@types/node` `^22.20.7` (khớp `engines: node >=22`), `typescript` `^5.9.3` (giữ 5.x vì `typescript-eslint` hiện yêu cầu `typescript <6.1.0`).
+- Nâng GitHub Actions sang bản Node 24 (`actions/checkout@v7`, `actions/setup-node@v7`, `actions/cache@v6`, `actions/upload-artifact@v7`, `actions/download-artifact@v8`), thêm ma trận Node `['22', '24']` và `node tools/qa/limits --strict` vào job `traceability`.
+- Tùy chọn bật hook kiểm tra giới hạn dòng trước khi commit: `git config core.hooksPath .githooks`.
 
 ## Bảo mật
 

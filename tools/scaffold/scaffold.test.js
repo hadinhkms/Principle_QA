@@ -222,11 +222,23 @@ test('TC-14-P4-05: SKILL.md, copilot-instructions.md vÃ  reference catalogs chá»
   assert.match(copilotMd, /Capabilities/);
   assert.match(copilotMd, /expectResponsiveIntegrity/);
 
-  const parsedDh = parseCatalogMarkdown(heuristicsMd, 'DH', 'bug-hunting-heuristics.md');
-  const parsedPa = parseCatalogMarkdown(antipatternMd, 'PA', 'anti-pattern-catalog.md');
-  assert.equal(parsedDh.length, 6);
-  assert.equal(parsedPa.length, 4);
-  assert.equal(parsedDh[0].metadata.staticRule, 'missing-idempotency-guard');
-  assert.equal(parsedDh[4].metadata.staticRule, 'missing-xss-coverage');
-  assert.equal(parsedPa[3].metadata.staticRule, 'weak-existence-assertion');
+  const canonicalDhMd = fs.readFileSync(
+    path.join(repoRoot, '.agents/skills/qa-logic-gaps/references/defect-heuristics-catalog.md'),
+    'utf8',
+  );
+  const canonicalPaMd = fs.readFileSync(
+    path.join(repoRoot, '.agents/skills/qa-logic-gaps/references/playwright-antipatterns-catalog.md'),
+    'utf8',
+  );
+  const parsedDh = parseCatalogMarkdown(canonicalDhMd, 'DH', 'defect-heuristics-catalog.md');
+  const parsedPa = parseCatalogMarkdown(canonicalPaMd, 'PA', 'playwright-antipatterns-catalog.md');
+  assert.ok(parsedDh.length >= 11);
+  assert.ok(parsedPa.length >= 7);
+
+  // Spec-level guides use distinct prefixes (SDH / SPA) to avoid colliding with canonical DH / PA IDs.
+  assert.equal((heuristicsMd.match(/^### \[SDH-\d{2}\]/gm) || []).length, 6);
+  assert.equal((antipatternMd.match(/^### \[SPA-\d{2}\]/gm) || []).length, 4);
+  assert.match(heuristicsMd, /staticRule:\s*missing-idempotency-guard/);
+  assert.match(heuristicsMd, /staticRule:\s*missing-xss-coverage/);
+  assert.match(antipatternMd, /staticRule:\s*weak-existence-assertion/);
 });

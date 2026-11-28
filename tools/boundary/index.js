@@ -29,7 +29,7 @@ const CATEGORIES = ['ship', 'seed', 'own'];
 
 /** Thư mục/file không thuộc phạm vi phân loại. */
 const IGNORED = new Set([
-  'node_modules', '.git', 'playwright-report', 'test-results', '.auth',
+  'node_modules', '.git', 'playwright-report', 'test-results', 'blob-report', '.auth',
   'sync-manifest.json', 'package.json', 'package-lock.json', '.env',
   '.ai', 'ai', 'scratch', 'tmp', '.claude',
 ]);
@@ -314,7 +314,11 @@ function printHuman(manifest, problems, hub) {
     bold(`\nRanh giới Hub <-> Project  ·  ship ${counts.ship} · seed ${counts.seed} · own ${counts.own}\n`),
   );
   for (const cat of CATEGORIES) {
-    const label = { ship: 'SHIP (Hub ghi đè)', seed: 'SEED (chỉ copy khi thiếu)', own: 'OWN (business, Hub không đụng)' }[cat];
+    const label = {
+      ship: 'SHIP (Hub ghi đè)',
+      seed: 'SEED (dự định copy-if-missing — sync hiện vẫn ghi đè)',
+      own: 'OWN (business, Hub không đụng)',
+    }[cat];
     console.log(bold(label));
     for (const item of manifest[cat] || []) {
       console.log(`  ${norm(item.path).padEnd(38)} ${dim(item.reason || '')}`);

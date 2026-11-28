@@ -419,7 +419,7 @@ test('bản in cho người: đủ ba nhóm, số lượng, và nhãn mức đ�
   }, (root) => {
     const { stdout } = run(root);
     assert.ok(stdout.includes('SHIP'));
-    assert.ok(stdout.includes('SEED'));
+    assert.ok(stdout.includes('SEED (dự định copy-if-missing — sync hiện vẫn ghi đè)'));
     assert.ok(stdout.includes('OWN'));
     assert.ok(stdout.includes('ship 2'), 'dòng tóm tắt phải đếm theo manifest');
     assert.ok(stdout.includes('BLOCKER'));

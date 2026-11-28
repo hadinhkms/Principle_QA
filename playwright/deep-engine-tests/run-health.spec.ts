@@ -68,16 +68,18 @@ test.describe('Run health reporter (bug-hunting Phase 4)', () => {
     expect(health).toMatchObject({ total: 1, firstAttemptPass: 0, flaky: 0, failed: 1, empty: false });
   });
 
-  test('HM-15 - empty sharded selection exits 0 in every shard but is reported as empty after merge', () => {
+  test('HM-15 - empty sharded selection with --pass-with-no-tests exits 0 per shard but is reported as empty after merge', () => {
     const dir = prepare('empty');
     for (const shard of ['1/2', '2/2']) {
       const blob = `blobs/report-${shard[0]}.zip`;
+      // Playwright 1.65+ trả exit 1 khi shard không khớp test; truyền --pass-with-no-tests để
+      // kiểm chứng chốt chặn `empty: true` sau merge-reports khi cấu hình bỏ qua shard rỗng.
       const exitCode = playwright(
         dir,
-        ['test', '-c', 'nested.config.ts', '--grep', '@nomatch', `--shard=${shard}`, '--reporter=blob'],
+        ['test', '-c', 'nested.config.ts', '--grep', '@nomatch', `--shard=${shard}`, '--pass-with-no-tests', '--reporter=blob'],
         { PLAYWRIGHT_BLOB_OUTPUT_FILE: blob },
       );
-      expect(exitCode, `shard ${shard}: đây chính là lỗ hổng false-green CI phải tự chặn`).toBe(0);
+      expect(exitCode, `shard ${shard}: --pass-with-no-tests trả 0 nhưng merge-reports phải báo empty`).toBe(0);
     }
     const mergeExit = playwright(dir, ['merge-reports', `--reporter=${REPORTER}`, './blobs']);
     const health = readHealth(path.join(dir, 'test-results', 'run-health.json'));

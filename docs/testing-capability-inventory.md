@@ -46,6 +46,5 @@
    - `playwright/tests/support/`: Dự án kế thừa bản khởi tạo (`seed`), được phép mở rộng helper riêng.
    - `playwright/tests/{pages, data, auth, a11y}`: Nghiệp vụ riêng của từng sản phẩm (`own`), Hub không ghi đè.
 3. **Quy tắc không phình mã (Rule 15)**:
-   - File module hạ tầng trong `playwright/tests/support` giữ trần $\le 250$ dòng, vùng vàng $\ge 200$ dòng.
-   - Khi Plan 16 bổ sung `evidence-contract` hoặc adapter mới, bắt buộc tách file độc lập dưới 200 dòng (vùng vàng role `module`).
+   - Mọi file module hạ tầng trong `playwright/tests/support` (bao gồm `evidence-contract` và các adapter mở rộng) tuân thủ trần dòng & vùng vàng 80% định nghĩa tại [.github/copilot-instructions.md](../.github/copilot-instructions.md) (mục 15), kiểm chứng qua `npm run qa:limits -- --strict`.
 

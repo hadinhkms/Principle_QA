@@ -1,5 +1,5 @@
 import { test, expect } from '../tests/fixtures/test-fixtures';
-import { evaluateExport, validateEvidenceManifest } from '../tests/support/evidence-manifest';
+import { deriveAttemptId, evaluateExport, validateEvidenceManifest } from '../tests/support/evidence-manifest';
 import { REDACTED, redactText } from '../tests/support/evidence-redaction';
 
 test.describe('@REQ-16-P6 Security controls and evidence redaction (TC-16-P6-1..3)', () => {
@@ -28,7 +28,7 @@ test.describe('@REQ-16-P6 Security controls and evidence redaction (TC-16-P6-1..
         trace: { req: ['REQ-16-P6'], ac: ['AC-16-P6-1'], tc: ['TC-16-P6-1'] },
       },
       attempt: {
-        attemptId: 'RUN-SEC-001~TC-16-P6-1~r0~p0',
+        attemptId: deriveAttemptId({ project: 'qa-workspace', testId: 'TC-16-P6-1', retryIndex: 0, repeatIndex: 0 }),
         retryIndex: 0,
         repeatIndex: 0,
         workerIndex: 0,
@@ -80,7 +80,7 @@ test.describe('@REQ-16-P6 Security controls and evidence redaction (TC-16-P6-1..
   });
 
   test('HM-11 - TC-16-P6-2 - AC-16-P6-2: unauthorized mutation is rejected without changing persisted state @p1 @security', async ({ page }) => {
-    await page.setContent(`
+    const html = `<!doctype html><html><body>
       <script>
         const app = { state: { amount: 100, owner: 'customer-001' } };
         window.__app = app;
@@ -93,7 +93,11 @@ test.describe('@REQ-16-P6 Security controls and evidence redaction (TC-16-P6-1..
           return { status: 200, state: { ...app.state } };
         };
       </script>
-    `);
+    </body></html>`;
+    await page.route('https://app.local/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'text/html', body: html }),
+    );
+    await page.goto('https://app.local/');
 
     const before = await page.evaluate(() => ({
       amount: Number((window as typeof window & { __app?: { state: { amount: number; owner: string } } }).__app?.state.amount),

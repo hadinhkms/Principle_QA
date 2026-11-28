@@ -28,8 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -50,7 +50,7 @@ jobs:
         run: npm run test:deep-engine -- --workers=2
       - name: Upload helper failure evidence
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: deep-engine-failure-evidence
           path: playwright/test-results/deep-engine/
@@ -58,7 +58,7 @@ jobs:
       # Evidence bundle (receipt + JUnit + manifests) upload cả khi fail/cancel; tên theo attempt.
       - name: Upload evidence bundle
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: evidence-deep-engine-${{ github.run_attempt }}
           path: playwright/test-results/evidence/
@@ -73,15 +73,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
           cache-dependency-path: playwright/package-lock.json
       - run: npm ci
       # Pattern (không cố định run_attempt): re-run riêng job drill vẫn thấy bundle của attempt trước.
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: evidence-deep-engine-*
           path: playwright/test-results/evidence-drill
@@ -95,17 +95,21 @@ jobs:
   # Gate traceability: requirement <-> test case <-> script phải khớp nhau.
   # Chạy được mà không cần môi trường app.
   traceability:
-    name: Traceability gate
+    name: Traceability gate (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['22', '24']
     defaults:
       run:
         working-directory: .
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: ${{ matrix.node-version }}
           cache: npm
           cache-dependency-path: playwright/package-lock.json
       - name: Unit test cho tools (100% PASS)
@@ -119,8 +123,8 @@ jobs:
         run: node tools/boundary
       - name: Coverage report
         run: node tools/qa coverage
-      - name: Fail nếu traceability mục hoặc có gap nghiêm trọng
-        run: node tools/boundary --strict && node tools/qa drift --strict && node tools/qa gaps --strict
+      - name: Fail nếu traceability mục, có gap nghiêm trọng hoặc vượt giới hạn dòng
+        run: node tools/boundary --strict && node tools/qa drift --strict && node tools/qa gaps --strict && node tools/qa/limits --strict
 
   e2e:
     name: E2E (shard ${{ matrix.shard }}/2)
@@ -132,11 +136,11 @@ jobs:
       matrix:
         shard: [1, 2]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # PR checkout là merge commit; depth 2 có parent đầu (= base) để tính file đổi.
           fetch-depth: 2
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -145,7 +149,7 @@ jobs:
 
       - name: Cache Playwright browsers
         id: browser-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: pw-browsers-${{ runner.os }}-${{ hashFiles('playwright/package-lock.json') }}
@@ -191,7 +195,7 @@ jobs:
 
       - name: Upload blob report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: blob-report-${{ matrix.shard }}
           path: playwright/blob-report
@@ -204,15 +208,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
           cache-dependency-path: playwright/package-lock.json
       - run: npm ci
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: playwright/all-blob-reports
           pattern: blob-report-*
@@ -224,7 +228,7 @@ jobs:
 
       - name: Upload HTML report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-html-report
           path: playwright/playwright-report
@@ -232,7 +236,7 @@ jobs:
 
       - name: Upload run health
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: run-health
           path: playwright/test-results/run-health.json

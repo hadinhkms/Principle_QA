@@ -530,19 +530,38 @@ function gaps(root, options) {
       }
     }
 
-    if (req.xssApplicability && req.xssApplicability.status === 'Applicable') {
+    const isPublicOrCustomer = req.pageExposure === 'Public' || req.pageExposure === 'Customer';
+    const xssStatus = req.xssApplicability ? req.xssApplicability.status : null;
+    const xssReason = req.xssApplicability ? req.xssApplicability.reason : null;
+    const xssExemptWithoutReason =
+      (xssStatus === 'Exempt' || xssStatus === 'Not applicable') && !xssReason;
+
+    if (xssExemptWithoutReason) {
+      findings.push({
+        severity: deepSeverity,
+        kind: 'missing-xss-coverage',
+        where: req.file,
+        message: `${req.id} khai XSS applicability = ${xssStatus} nhưng thiếu lý do (reason: ...).`,
+        action:
+          'Bổ sung lý do tường minh theo mẫu Exempt (reason: ...) hoặc viết kịch bản @security gọi expectSafeXssRender.',
+      });
+    } else if (xssStatus === 'Applicable' || (isPublicOrCustomer && !xssStatus)) {
       const hasXssGuard = reqActiveTests.some((t) => {
         const matchers = (t.assertionProfile && t.assertionProfile.matchers) || [];
         return matchers.includes('helper:expectSafeXssRender');
       });
       if (!hasXssGuard) {
+        const reasonLabel =
+          xssStatus === 'Applicable'
+            ? 'khai XSS applicability = Applicable'
+            : `có Page exposure = ${req.pageExposure}`;
         findings.push({
           severity: deepSeverity,
           kind: 'missing-xss-coverage',
           where: req.file,
-          message: `${req.id} khai XSS applicability = Applicable nhưng chưa có test nào gọi expectSafeXssRender.`,
+          message: `${req.id} ${reasonLabel} nhưng chưa có test nào gọi expectSafeXssRender.`,
           action:
-            'Bổ sung kịch bản @security gọi expectSafeXssRender từ support/deep-guards hoặc khai Not applicable (reason: ...) nếu không áp dụng.',
+            'Bổ sung kịch bản @security gọi expectSafeXssRender từ support/deep-guards hoặc khai Exempt (reason: ...) nếu không áp dụng.',
         });
       }
     }

@@ -14,11 +14,11 @@
 | Phase | Tên | Phụ thuộc | Chủ (BA / TL) | Trạng thái |
 |---|---|---|---|---|
 | 0 | [phase-0-git-hygiene.md](phase-0-git-hygiene.md) | — | @qa-owner / @tl | `IN_PROGRESS` (cục bộ xong; chờ push/PR) |
-| 1 | [phase-1-deps-and-ci.md](phase-1-deps-and-ci.md) | Phase 0 | @qa-owner / @tl | `PENDING` (Stage 2) |
-| 2 | [phase-2-decisions-and-docs.md](phase-2-decisions-and-docs.md) | — | @qa-owner / @tl | `PENDING` (docs tự chủ; decisions chờ Owner) |
-| 3 | [phase-3-tools-size-limits.md](phase-3-tools-size-limits.md) | Phase 0 | @qa-owner / @tl | `PENDING` (chờ chốt Rule 15 cho `tools/`) |
-| 4 | [phase-4-unit-test-speed.md](phase-4-unit-test-speed.md) | Phase 3 (`learner.js`) | @qa-owner / @tl | `PENDING` (Stage 2) |
-| 5 | [phase-5-rule-consistency.md](phase-5-rule-consistency.md) | — | @qa-owner / @tl | `IN_PROGRESS` (Đợt 1 xong; Đợt 2–3 Stage 2; Đợt 4 chờ Owner) |
+| 1 | [phase-1-deps-and-ci.md](phase-1-deps-and-ci.md) | Phase 0 | @qa-owner / @tl | `IN_PROGRESS` (Đợt 1a & spike 1b xong; chờ CI GitHub) |
+| 2 | [phase-2-decisions-and-docs.md](phase-2-decisions-and-docs.md) | — | @qa-owner / @tl | `IN_PROGRESS` (docs/nhãn tự chủ xong; `decisions.json` chờ Owner) |
+| 3 | [phase-3-tools-size-limits.md](phase-3-tools-size-limits.md) | Phase 0 | @qa-owner / @tl | `PENDING` (Stage 2 Wave 2; chờ chốt Rule 15 `--strict` cho `tools/`) |
+| 4 | [phase-4-unit-test-speed.md](phase-4-unit-test-speed.md) | Phase 3 (`learner.js`) | @qa-owner / @tl | `PENDING` (Stage 2 Wave 2) |
+| 5 | [phase-5-rule-consistency.md](phase-5-rule-consistency.md) | — | @qa-owner / @tl | `IN_PROGRESS` (Đợt 1–3 xong; Đợt 4 chờ Owner) |
 
 ```text
 Phase 0 ──► Phase 1 ──► (Plan 19)

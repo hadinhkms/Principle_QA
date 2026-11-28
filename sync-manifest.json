@@ -123,6 +123,10 @@
       "reason": "Project đổi trigger/secret/shard theo nhu cầu"
     },
     {
+      "path": ".githooks",
+      "reason": "Hook mẫu opt-in (git config core.hooksPath .githooks) chạy qa:limits --staged --strict"
+    },
+    {
       "path": ".gitignore",
       "reason": "Project có thể thêm mục riêng"
     },

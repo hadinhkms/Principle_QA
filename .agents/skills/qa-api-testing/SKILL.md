@@ -124,11 +124,9 @@ Follow the patterns in [references/playwright-api-patterns.md](references/playwr
    - Nightly CI runs with `fullyParallel: true` and sharding. Never share mutable entity IDs or accounts that lock/mutate across tests.
    - Generate unique test data per worker/test (`crypto.randomUUID()`, `Date.now()`) and clean up created resources in `try / finally` or `test.afterEach` using idempotent `api.delete*(id)` helpers.
 
-5. **Code Size Budget & Proactive Modular Splitting (Workspace Rule 15 — Zero Pre-Commit Overflow)**:
-   - Pre-commit hooks enforce both hard line ceilings and the **80% warning zone** (blocking any newly created file or file with added tests/functions once it reaches $\ge 80\%$):
-     - **API Spec files (`*.spec.ts`, `*.test.ts` — role `test`)**: Hard ceiling $\le 800$ lines | **80% warning zone $\ge 640$ lines**. Keep each new or expanded spec **$< 640$ lines**. For full 8-dimension API suites, proactively split into focused specs (`<resource>.contract.spec.ts`, `<resource>.auth-bola.spec.ts`, `<resource>.validation-concurrency.spec.ts`), keeping `{ tag: '@REQ-xxx' }` on `test.describe` and `TC-xxx - AC-yyy` titles so `tools/qa` joins 100% of coverage.
-     - **`ApiClient`, Domain API Wrappers, Fixtures, Support & Data inside `tests/` (role `module`)**: Hard ceiling $\le 250$ lines | **80% warning zone $\ge 200$ lines** $\to$ keep each file **$< 200$ lines** (split `ApiClient` by domain resource; move large JSON schemas/payloads into `.json` files or focused `tests/data/*.ts` modules). Files outside `tests/` have stricter ceilings (`service` $\le 200$ / warning $160$; `utils`/`helpers` $\le 150$ / warning $120$).
-     - Keep single lines $\le 500$ chars (use `'x'.repeat(n)` for boundary payloads), average non-empty line length $\le 100$ chars, and never commit `*.ai-test.*` or `*.scratch.*` filenames.
+5. **Code Size Budget & Proactive Modular Splitting (Workspace Rule 15)**:
+   - Follow the canonical hard line ceilings, 80% warning thresholds, line-length limits, and forbidden draft filenames defined in `.github/copilot-instructions.md` (Rule 15 — enforced via `npm run qa:limits -- --strict`, CI job `traceability`, and optional `.githooks/pre-commit`).
+   - Proactively split large API suites into focused specs (`<resource>.contract.spec.ts`, `<resource>.auth-bola.spec.ts`, `<resource>.validation-concurrency.spec.ts` carrying `{ tag: '@REQ-xxx' }` and `TC-xxx - AC-yyy` titles) and split `ApiClient` by domain resource (moving large payloads into `.json` or `tests/data/*.ts`) before reaching the 80% threshold.
 
 ---
 

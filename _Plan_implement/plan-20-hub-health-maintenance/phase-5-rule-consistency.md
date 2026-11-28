@@ -1,6 +1,6 @@
 # Phase 5 — Nhất quán giữa rule, skill, template và tool
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (Đợt 1 xong 2026-11-07; Đợt 2–3 Stage 2; Đợt 4 chờ Owner)  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (Đợt 1, Đợt 2 & Đợt 3 xong 2026-11-29; Đợt 4 chờ Owner)  
 > **Tác giả Nghiệp vụ:** @qa-owner · **Tác giả Kỹ thuật:** @tl · **Research:** Không áp dụng (L2)  
 > **Cấp độ:** L2 · **Ưu tiên:** P1 · **Phụ thuộc:** không (Đợt 4 chờ Owner chốt quyết định)
 
@@ -97,11 +97,11 @@
 - [x] **Đợt 1:** Thống nhất vùng vàng 640/200/160/120 theo `code-limits.js:46`.
 - [x] **Đợt 1:** Đồng bộ docs lệnh (`qa:check`, `verify`, gate PR, `qa:boundary -- --strict`, `--grep-invert @wip`).
 - [x] **Đợt 1:** Sửa các lỗi nhỏ (path test case template, `REQ-16-P6`, anchor Rule 14, `networkidle`, `README.md:84`, pre-commit).
-- [ ] **Đợt 2:** Unit test guardrail đồng bộ template/skill/DH-PA duy nhất/chữ ký `expectXxx(`; xử lý 2 cặp mã DH/PA (`scaffold.test.js:225`).
-- [ ] **Đợt 2:** Bỏ con số lặp ở `CLAUDE.md`, `AGENTS.md`, skill → link tới Rule 15.
-- [ ] **Đợt 3:** CI job `traceability` chạy thêm `node tools/qa/limits --strict`.
-- [ ] **Đợt 3:** Thiết lập `.githooks/pre-commit` + `core.hooksPath` chạy `qa:limits --staged`, hoặc xoá hẳn câu "pre-commit chặn cứng".
-- [ ] **Đợt 3:** `Page exposure: Public/Customer` bắt buộc XSS; `Exempt` phải có lý do.
+- [x] **Đợt 2 (xong 2026-11-29):** Tạo `tools/qa/docs-consistency.test.js` (6 test: header template == cột parser, bảng ví dụ parse được, mã `DH`/`PA` duy nhất toàn `.agents/skills/`, mọi lời gọi `expectXxx(` khớp export & arity thật, đồng bộ `CLAUDE.md`/`AGENTS.md`); đổi tiền tố 2 file hướng dẫn sang `SDH`/`SPA` & cập nhật `tools/scaffold/scaffold.test.js`.
+- [x] **Đợt 2:** Bỏ con số lặp Rule 15 ở `CLAUDE.md`, `AGENTS.md`, `docs/automation-strategy.md`, `docs/testing-capability-inventory.md` và 4 skills → link về nguồn chuẩn `.github/copilot-instructions.md` mục 15.
+- [x] **Đợt 3 (xong 2026-11-29):** CI job `traceability` chạy thêm `node tools/qa/limits --strict`.
+- [x] **Đợt 3:** Thêm `.githooks/pre-commit` (opt-in qua `git config core.hooksPath .githooks`, khai `seed` trong `sync-manifest.json`) chạy `node tools/qa/limits --staged --strict`; bỏ câu tuyên bố sai "pre-commit chặn cứng mặc định" ở docs/skills.
+- [x] **Đợt 3:** `tools/qa/lib/commands.js` bắt buộc XSS cho `Page exposure: Public/Customer` và bắt buộc `Exempt` có `(reason: ...)` (kiểm chứng bởi `P5-W3-01`).
 - [ ] **Đợt 4 (chờ Owner):** Chốt 7 quyết định chính sách qua `npm run decisions` và cập nhật docs tương ứng.
 - [ ] **Đợt 4:** Phạm vi Rule 15 cho `tools/` → nối sang Phase 3.
 
@@ -115,4 +115,8 @@
 
 ## I. Bằng Chứng Thực Nghiệm (Evidence Block)
 - **Đợt 1 (2026-11-07, commit `1a5a600`):** `npm test` 281/281 pass; `npm run qa:check` pass; `playwright: npm run verify` pass (61 tests).
-- **Đợt 2–4:** Chưa thực thi (Đợt 2–3 đưa vào Backlog Stage 2; Đợt 4 thuộc Nhóm C chờ Owner).
+- **Đợt 2 & Đợt 3 (2026-11-29, Stage 2 Wave 1, nhánh `hadinhkms/pqa-plan-std`, base `aa5c956`):**
+  - `node --test tools/qa/docs-consistency.test.js` → Exit `0` (6/6 pass, 247ms).
+  - Kiểm chứng đột biến âm (hoán đổi 2 cột đầu `templates/test-case-template.md`) → `MUTATION_EXIT=1` (`P5-W2-01` & `P5-W2-02` FAIL đúng như kỳ vọng), đã khôi phục sạch.
+  - `npm test` → Exit `0` (**287/287 pass**, 28.4s); `npm run qa:check` → Exit `0`; `playwright verify` → Exit `0`; `deep-engine` → **63/63 pass** (3.0m).
+- **Đợt 4:** Chưa thực thi (thuộc Nhóm C chờ Owner).

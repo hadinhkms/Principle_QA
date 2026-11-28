@@ -1,6 +1,6 @@
 # Phase 1 — Dependency & CI runtime
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `PENDING`  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (Đợt 1a nâng an toàn xong 2026-11-29; Đợt 1b spike ESLint 10/TS 7 đã ghi kết quả, chờ CI thật trên GitHub)  
 > **Tác giả Nghiệp vụ:** @qa-owner · **Tác giả Kỹ thuật:** @tl · **Research:** Không áp dụng (L2)  
 > **Cấp độ:** L2 · **Ưu tiên:** P1 · **Phụ thuộc:** Phase 0
 
@@ -87,22 +87,28 @@
 ---
 
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
-- [ ] **1a:** `@playwright/test` → 1.65.x; cập nhật browser cache key nếu có pin version.
-- [ ] **1a:** `@types/node` → `^22` (khớp Node runtime thấp nhất được hỗ trợ).
-- [ ] **1a:** Đổi `"typescript": "^5.0.0"` thành range sát bản đang dùng (`^5.9.3`).
-- [ ] **1a:** Kiểm tra bản major hiện hành của từng GitHub Action và nâng (cân nhắc pin SHA).
-- [ ] **1a:** Cân nhắc thêm Node 24 (LTS) vào job `traceability` dạng matrix.
-- [ ] **1b (spike):** Đánh giá ESLint 10 (`eslint-plugin-playwright` + `typescript-eslint`).
-- [ ] **1b (spike):** Đánh giá TypeScript 7; nếu chưa tương thích ghi quyết định giữ 5.x vào `decisions.json`.
-- [ ] `npm outdated` chỉ còn major đã có quyết định rõ; CI xanh `quality`, `evidence-drill`, `traceability`; 0 deprecation warning.
+- [x] **1a:** `@playwright/test` → `^1.65.1` (`package-lock.json` cập nhật tự động làm mới browser cache key `hashFiles('playwright/package-lock.json')`).
+- [x] **1a:** `@types/node` → `^22.20.7` (khớp `engines: node >=22` và CI Node 22).
+- [x] **1a:** Đổi `"typescript": "^5.0.0"` thành `"^5.9.3"` sát bản đang dùng.
+- [x] **1a:** Nâng toàn bộ 5 GitHub Actions lên major chạy `node24`: `actions/checkout@v7`, `actions/setup-node@v7`, `actions/cache@v6`, `actions/upload-artifact@v7`, `actions/download-artifact@v8`.
+- [x] **1a:** Thêm matrix Node `['22', '24']` vào job `traceability` trong `.github/workflows/playwright.yml` & ghi chú nâng cấp `seed` trong `README.md`.
+- [x] **1b (spike peerDeps):** Kiểm tra `eslint-plugin-playwright` (`eslint >=8.40.0`) và `typescript-eslint` (`eslint ^8.57 || ^9 || ^10`, `typescript >=4.8.4 <6.1.0`): **TypeScript 7.0.2 chưa tương thích** (`typescript-eslint` chặn `<6.1.0`), giữ `^5.9.3`; ESLint 10 để PR spike riêng.
+- [ ] Xác nhận CI xanh thực tế trên GitHub Actions (`quality`, `evidence-drill`, `traceability` Node 22/24) sau khi Owner push/mở PR.
 
 ---
 
 ## H. Nhật Ký Thay Đổi Kế Hoạch (PDR)
 | PDR ID | Loại | Nội Dung Plan Gốc | Đề Xuất Thực Tế | Ảnh Hưởng | Trạng Thái |
 |---|:---:|---|---|---|:---:|
+| `PDR-20-P1-01` | TECH | `run-health.spec.ts` giả định `--shard=1/2 --grep @nomatch` thoát `0` | Playwright `1.65.1` thoát `1` (`No tests found`) mặc định khi shard rỗng; bổ sung `--pass-with-no-tests` trong `HM-15` để tiếp tục kiểm chứng chốt chặn `empty: true` sau `merge-reports` | `playwright/deep-engine-tests/run-health.spec.ts` | `APPROVED` |
+| `PDR-20-P1-02` | TECH | Sửa 2 lỗi pre-existing trên `main` tại `evidence-security.spec.ts` (`HM-11 TC-16-P6-1` dùng `deriveAttemptId`, `TC-16-P6-2` dùng `page.route` tránh `SecurityError` `sessionStorage` trên `about:blank`) để full `deep-engine` pass 100% | Sửa trực tiếp trong Wave 1 | `playwright/deep-engine-tests/evidence-security.spec.ts` | `APPROVED` |
 
 ---
 
 ## I. Bằng Chứng Thực Nghiệm (Evidence Block)
-_(Chưa thực thi — nằm trong Backlog Stage 2)_
+- **Ngày thực thi:** 2026-11-29 (Stage 2 Wave 1, nhánh `hadinhkms/pqa-plan-std`, base `aa5c956`).
+- `npm test` → Exit `0` (**287/287 pass**, 28.4s).
+- `npm run qa:check` → Exit `0` (`boundary --strict` OK, `drift --strict` 0 findings, `gaps --strict` 0 findings, `limits --strict` 94/94 files OK).
+- `cd playwright && npm run verify` → Exit `0` (`tsc --noEmit` OK, `eslint --max-warnings=0` OK, `limits --strict` 94/94 OK, `test:list` 61 tests in 5 files).
+- `cd playwright && npx playwright test -c deep-engine.config.ts --workers=2` → Exit `0` (**63/63 passed**, 3.0m, `run-receipt.json verdict=COMPLETE`).
+- `cd playwright && npm outdated` → chỉ còn các major cố ý giữ (`@types/node` 26.6.11, `typescript` 7.0.2, `eslint` 10.16.0) và patch nhỏ nội range.

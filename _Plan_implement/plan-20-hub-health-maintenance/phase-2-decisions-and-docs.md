@@ -1,6 +1,6 @@
 # Phase 2 — Decision log & tài liệu lệch
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `PENDING` (docs/nhãn tự chủ; `decisions.json` chờ Owner)  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `IN_PROGRESS` (phần tự chủ docs/nhãn xong 2026-11-29; `decisions.json` chờ Owner)  
 > **Tác giả Nghiệp vụ:** @qa-owner · **Tác giả Kỹ thuật:** @tl · **Research:** Không áp dụng (L2)  
 > **Cấp độ:** L2 · **Ưu tiên:** P1 · **Phụ thuộc:** không (song song Phase 1)
 
@@ -91,9 +91,9 @@
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
 - [ ] Owner duyệt từng quyết định (`D-01..D-11`), đóng mục ngoài phạm vi Hub, ưu tiên chốt `D-10`.
 - [ ] Chạy `npm run decisions:render` cập nhật `DECISIONS.md`.
-- [ ] Đổi nhãn `SEED` trong `tools/boundary/index.js` thành nội dung trung thực & cập nhật `tools/boundary/index.test.js`.
-- [ ] Thêm `npm run qa:learn` vào bảng lệnh trong `CLAUDE.md` và `AGENTS.md`.
-- [ ] `npm run qa:summary` không còn quyết định `blocking` quá hạn; `npm test` pass.
+- [x] Đổi nhãn `SEED` trong `tools/boundary/index.js` thành `SEED (dự định copy-if-missing — sync hiện vẫn ghi đè)` & cập nhật `tools/boundary/index.test.js` (và thêm `blob-report` vào `IGNORED`).
+- [x] Thêm `npm run qa:learn` vào bảng lệnh trong `CLAUDE.md` và `AGENTS.md` (đồng bộ 100%, kiểm tự động bởi `P5-W2-05`).
+- [ ] `npm run qa:summary` không còn quyết định `blocking` quá hạn (chờ Owner duyệt `decisions.json`); `npm test` đã PASS 287/287.
 
 ---
 
@@ -104,4 +104,7 @@
 ---
 
 ## I. Bằng Chứng Thực Nghiệm (Evidence Block)
-_(Chưa thực thi — phần tự chủ đưa vào Backlog Stage 2; phần `decisions.json` thuộc Nhóm C chờ Owner)_
+- **Phần tự chủ hoàn tất 2026-11-29 (Stage 2 Wave 1, nhánh `hadinhkms/pqa-plan-std`, base `aa5c956`):**
+  - `npm run qa:check` → Exit `0`; output hiển thị trung thực `SEED (dự định copy-if-missing — sync hiện vẫn ghi đè)`.
+  - `npm test` → Exit `0` (**287/287 pass**), gồm `tools/boundary/index.test.js` và `P5-W2-05` kiểm đồng bộ `CLAUDE.md` ↔ `AGENTS.md`.
+  - `decisions.json` không bị chỉnh sửa (giữ nguyên cho Owner quyết định).

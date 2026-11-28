@@ -1,0 +1,5 @@
+#!/bin/sh
+# Opt-in pre-commit hook: bật bằng `git config core.hooksPath .githooks`
+# Kiểm tra giới hạn kích thước code (Rule 15) trên các file automation đang staged.
+set -e
+node tools/qa/limits --staged --strict

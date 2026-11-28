@@ -22,7 +22,8 @@ Chạy ở **thư mục gốc**:
 | `npm run qa:drift` | Phát hiện liên kết truy vết bị mục/lệch |
 | `npm run qa:limits` | Kiểm tra trần số dòng, vùng vàng 80%, độ dài dòng & file nháp trước khi commit |
 | `npm run qa:boundary` | Kiểm tra ranh giới đồng bộ Hub <-> Project |
-| `npm run qa:check` | Gate cuối: boundary + drift + gaps + limits (CI job `traceability` hiện chỉ chạy boundary + drift + gaps) |
+| `npm run qa:check` | Gate cuối: boundary + drift + gaps + limits (đồng bộ với CI job `traceability`) |
+| `npm run qa:learn` | Thu thập bài học từ diff/decisions vào tri thức cục bộ (`--apply` / `--dry-run`) |
 | `npm run decisions` | Quản lý và render nhật ký quyết định kỹ thuật |
 
 Chạy trong **`playwright/`**:
@@ -35,7 +36,7 @@ Chạy trong **`playwright/`**:
 
 ## Ràng buộc dễ quên
 
-- **Giới hạn dòng code & vùng vàng 80% trước khi commit (Rule 15)**: `*.spec.ts`/`*.test.ts` trần 800 dòng (vùng vàng $\ge 640$ — tạo mới/thêm test phải giữ $< 640$); Page Object, Fixture, Support, Data, `ApiClient` trong `tests/`, `*.setup.ts`, `*.config.ts` thuộc role `module` trần **250 dòng** (vùng vàng $\ge 200$ — tạo mới/thêm hàm giữ $< 200$); Service/API ngoài `tests/` trần 200 (vàng 160); Helper/Utils ngoài `tests/` trần 150 (vàng 120); dòng đơn $\le 500$ ký tự, trung bình dòng $\le 100$ ký tự, cấm tên `.ai-test.`/`.scratch.`. Luôn chạy `npm run qa:limits -- --strict` (hoặc `npm run verify` / `npm run qa:check`) và tự tách file ngay nếu chạm ngưỡng.
+- **Giới hạn dòng code & vùng vàng 80% trước khi commit (Rule 15)**: Tuân thủ trần dòng, vùng vàng 80%, độ dài dòng và quy tắc tách file tại **[.github/copilot-instructions.md](.github/copilot-instructions.md)** (mục 15 — nguồn chuẩn duy nhất). Luôn chạy `npm run qa:limits -- --strict` (hoặc `npm run verify` / `npm run qa:check`) và tự tách file ngay nếu chạm ngưỡng; có thể bật hook cục bộ bằng `git config core.hooksPath .githooks`.
 - Spec phải có tag `@REQ-xxx` ở `test.describe` và title `TC-xxx - AC-yyy <mô tả>`,
   nếu không `tools/qa` không thấy test đó và traceability sẽ báo gap.
 - Gate PR chạy `@smoke|@p0` cộng toàn bộ test của các REQ mà PR đụng tới (`tools/ci/pr-impact.js`),
