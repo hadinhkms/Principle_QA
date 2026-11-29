@@ -96,7 +96,7 @@ export class ApiClient {
         `[api] Seed user thất bại: ${response.status()} ${response.statusText()} - ${await response.text()}`,
       );
     }
-    const body = (await response.json()) as { id: string };
+    const body: { id: string } = await response.json();
     return body.id;
   }
 

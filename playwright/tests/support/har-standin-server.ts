@@ -1,6 +1,5 @@
 import * as fs from 'node:fs';
 import * as http from 'node:http';
-import type { AddressInfo } from 'node:net';
 
 const SENSITIVE_HEADERS = new Set(['authorization', 'cookie', 'set-cookie', 'x-api-key', 'proxy-authorization']);
 
@@ -37,27 +36,28 @@ function redactHeaders(raw: Record<string, string | string[] | undefined>): Reco
   return out;
 }
 
+interface RawHarEntry {
+  request?: { method?: string; url?: string };
+  response?: {
+    status?: number;
+    headers?: Array<{ name?: string; value?: string }>;
+    content?: { text?: string; encoding?: string; mimeType?: string };
+  };
+}
+
 function parseHarEntries(harPath: string): HarRouteEntry[] {
   const rawText = fs.readFileSync(harPath, 'utf-8').replace(/^\uFEFF/, '');
-  let parsed: unknown;
+  let parsed: { log?: { entries?: unknown } };
   try {
     parsed = JSON.parse(rawText);
   } catch (err) {
-    throw new Error(`HAR_INVALID_JSON: ${(err as Error).message}`);
+    throw new Error(`HAR_INVALID_JSON: ${err instanceof Error ? err.message : String(err)}`);
   }
-  const entries = (parsed as { log?: { entries?: unknown } })?.log?.entries;
+  const entries = parsed?.log?.entries;
   if (!Array.isArray(entries)) {
     throw new Error('HAR_INVALID_SCHEMA: missing log.entries array');
   }
-  return entries.map((item, idx) => {
-    const e = item as {
-      request?: { method?: string; url?: string };
-      response?: {
-        status?: number;
-        headers?: Array<{ name?: string; value?: string }>;
-        content?: { text?: string; encoding?: string; mimeType?: string };
-      };
-    };
+  return entries.map((e: RawHarEntry, idx) => {
     const method = String(e.request?.method ?? '').toUpperCase();
     const rawUrl = String(e.request?.url ?? '');
     if (!method || !rawUrl) {
@@ -122,7 +122,10 @@ export async function startHarStandinServer(harPath: string): Promise<StandinHan
     server.once('error', reject);
     server.listen(0, '127.0.0.1', () => resolve());
   });
-  const addr = server.address() as AddressInfo;
+  const addr = server.address();
+  if (!addr || typeof addr === 'string') {
+    throw new Error('HAR_STANDIN_BIND_ERROR: expected TCP server address');
+  }
   return {
     baseUrl: `http://127.0.0.1:${addr.port}`,
     recordedRequests: () => recorded.slice(),

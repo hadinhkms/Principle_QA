@@ -132,19 +132,19 @@ export function perfRecords(v: PerfRun): { records: PerfRunRecord[]; problems: s
       const json = <T>(name: string): T => {
         const bytes = readArtifact(v, m, name);
         if (!bytes) throw new Error(`ARTIFACT_MISSING: ${name}`);
-        return JSON.parse(bytes.toString('utf8')) as T;
+        return JSON.parse(bytes.toString('utf8'));
       };
       const profile = json<PerfProfile>('perf-profile.json');
       const raw = readArtifact(v, m, 'perf-samples.ndjson');
       if (!raw) throw new Error('ARTIFACT_MISSING: perf-samples.ndjson');
-      const samples = raw.toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as PerfSample);
+      const samples = raw.toString('utf8').split('\n').filter(Boolean).map((l): PerfSample => JSON.parse(l));
       const telemetry = json<PerfTelemetry & { env: PerfRunRecord['env'] }>('perf-telemetry.json');
       const claimed = json<PerfResult>('perf-result.json');
       const result = evaluateRun(profile, samples, telemetry);
       if (JSON.stringify(result) !== JSON.stringify(claimed)) problems.push(`RESULT_MISMATCH: ${m.attempt.attemptId} summary differs from raw samples`);
       records.push({ runId: m.identity.runId, attemptId: m.attempt.attemptId, workloadHash: result.workloadHash, seed: profile.dataset.seed, env: telemetry.env, result, telemetry });
     } catch (err) {
-      problems.push(`${m.attempt.attemptId}: ${(err as Error).message}`);
+      problems.push(`${m.attempt.attemptId}: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
   return { records, problems };

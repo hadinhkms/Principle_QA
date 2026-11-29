@@ -76,8 +76,8 @@ export function runNested(dir: string, args: string[], extraEnv: Record<string, 
   });
   const runRoot = path.join(dir, 'evidence', runId, 'unsharded');
   const receiptPath = path.join(runRoot, RECEIPT_FILE);
-  const receipt = fs.existsSync(receiptPath)
-    ? (JSON.parse(fs.readFileSync(receiptPath, 'utf8')) as RunReceipt)
+  const receipt: RunReceipt | null = fs.existsSync(receiptPath)
+    ? JSON.parse(fs.readFileSync(receiptPath, 'utf8'))
     : null;
   const output = `${result.error ? `SPAWN_ERROR: ${result.error.message}\n` : ''}${result.stdout}\n${result.stderr}`;
   return { dir, runRoot, exitCode: result.status, output, receipt };
@@ -91,7 +91,8 @@ export function readManifests(run: NestedRun): EvidenceManifest[] {
 
 /** Liệt kê mọi file trong run root (dạng path tương đối POSIX). */
 export function listFiles(root: string): string[] {
-  return (fs.readdirSync(root, { recursive: true, withFileTypes: true }) as fs.Dirent[])
+  return fs
+    .readdirSync(root, { recursive: true, withFileTypes: true })
     .filter((d) => d.isFile())
     .map((d) => posix(path.relative(root, path.join(d.parentPath ?? d.path, d.name))));
 }

@@ -43,7 +43,7 @@ function violation<T>(predicate: Predicate<T>, value: T): string | null {
   try {
     return predicate(value) === false ? 'predicate returned false' : null;
   } catch (err) {
-    return (err as Error).message?.split('\n')[0] ?? String(err);
+    return err instanceof Error ? err.message.split('\n')[0] : String(err);
   }
 }
 
@@ -81,12 +81,16 @@ export function checkProperty<T>(name: string, arb: Arbitrary<T>, predicate: Pre
 }
 
 /** Tái hiện từ report: sinh lại input của `runIndex`, đi theo `path` shrink, chạy predicate một lần. */
-export function replayProperty<T>(arb: Arbitrary<T>, predicate: Predicate<T>, replay: { seed: number; runIndex: number; path: number[] }) {
+export function replayProperty<T>(
+  arb: Arbitrary<T>,
+  predicate: Predicate<T>,
+  replay: { seed: number; runIndex: number; path: number[] },
+): { value: T; error: string | null; problems: string[] } {
   let value = generateAt(arb, replay.seed, replay.runIndex);
   for (const [step, idx] of replay.path.entries()) {
     const candidates = arb.shrink(value);
-    if (idx >= candidates.length) return { value, error: null as string | null, problems: [`REPLAY_PATH_INVALID: step ${step} index ${idx}`] };
+    if (idx >= candidates.length) return { value, error: null, problems: [`REPLAY_PATH_INVALID: step ${step} index ${idx}`] };
     value = candidates[idx];
   }
-  return { value, error: violation(predicate, value), problems: [] as string[] };
+  return { value, error: violation(predicate, value), problems: [] };
 }

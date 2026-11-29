@@ -43,13 +43,13 @@ export function readApprovals(baselineFile: string): { manifest: ApprovalManifes
   const file = approvalPathFor(baselineFile);
   if (!fs.existsSync(file)) return { manifest: null, problems: [] };
   try {
-    const manifest = JSON.parse(fs.readFileSync(file, 'utf8')) as ApprovalManifest;
+    const manifest: ApprovalManifest = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (manifest.schemaVersion !== APPROVAL_SCHEMA || typeof manifest.baselines !== 'object') {
       return { manifest: null, problems: [`APPROVAL_UNSUPPORTED: ${String(manifest.schemaVersion)}`] };
     }
     return { manifest, problems: [] };
   } catch (err) {
-    return { manifest: null, problems: [`APPROVAL_UNREADABLE: ${(err as Error).message}`] };
+    return { manifest: null, problems: [`APPROVAL_UNREADABLE: ${err instanceof Error ? err.message : String(err)}`] };
   }
 }
 

@@ -1,5 +1,4 @@
 import * as http from 'node:http';
-import type { AddressInfo } from 'node:net';
 
 /**
  * Ứng dụng tham chiếu tổng hợp cho reproduction-pipeline (PLAN-16 Phase 2). Dữ liệu giả lập,
@@ -64,9 +63,12 @@ export async function startReferenceApp(build: string) {
     },
     'POST /orders': async (b) => {
       const state = need(b.stateId);
-      const items = b.items as { price: number; qty: number }[];
+      const items = Array.isArray(b.items) ? b.items : [];
       const buggy = defects.total?.(state.seed) ?? false;
-      const total = items.reduce((sum, i) => sum + i.price * (buggy ? 1 : i.qty), 0);
+      const total = items.reduce(
+        (sum: number, i: { price: number; qty: number }) => sum + i.price * (buggy ? 1 : i.qty),
+        0,
+      );
       state.orders.push({ total });
       return { total };
     },
@@ -107,8 +109,12 @@ export async function startReferenceApp(build: string) {
       const out = await route(body, rid, Number(req.headers['x-test-barrier'] ?? 1));
       res.writeHead(200, { 'content-type': 'application/json', 'x-request-id': rid }).end(JSON.stringify(out));
     } catch (err) {
-      const status = (err as { status?: number }).status ?? 500;
-      res.writeHead(status, { 'x-request-id': rid }).end(JSON.stringify({ error: (err as Error).message }));
+      const status =
+        typeof err === 'object' && err !== null && 'status' in err && typeof err.status === 'number'
+          ? err.status
+          : 500;
+      const message = err instanceof Error ? err.message : String(err);
+      res.writeHead(status, { 'x-request-id': rid }).end(JSON.stringify({ error: message }));
     } finally {
       inFlight -= 1;
       log(rid, 'request-end', { inFlight });
@@ -116,7 +122,9 @@ export async function startReferenceApp(build: string) {
   }
   const server = http.createServer((req, res) => void handle(req, res));
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const { port } = server.address() as AddressInfo;
+  const addr = server.address();
+  if (!addr || typeof addr === 'string') throw new Error('Expected TCP server address');
+  const { port } = addr;
   return {
     url: `http://127.0.0.1:${port}`,
     build,

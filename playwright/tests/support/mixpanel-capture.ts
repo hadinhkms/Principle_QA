@@ -85,7 +85,11 @@ export function startMixpanelCapture(page: Page, options?: { hosts?: string[] })
         profiles.push(record);
         continue;
       }
-      const properties = (record.properties ?? {}) as MixpanelRecord;
+      const rawProps = record.properties;
+      const properties: MixpanelRecord =
+        typeof rawProps === 'object' && rawProps !== null && !Array.isArray(rawProps)
+          ? { ...rawProps }
+          : {};
       events.push({ event: String(record.event ?? ''), properties, url: req.url() });
     }
   };

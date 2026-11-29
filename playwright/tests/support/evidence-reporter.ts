@@ -120,7 +120,7 @@ export default class EvidenceReporter implements Reporter {
     try {
       junit = this.copyJunit(runRoot);
     } catch (err) {
-      process.stderr.write(`[evidence] JUnit copy failed: ${(err as Error).message}\n`);
+      process.stderr.write(`[evidence] JUnit copy failed: ${err instanceof Error ? err.message : String(err)}\n`);
     }
     const source = this.ctx.source;
     const base = { runId: this.ctx.runId, source, attempts: this.attempts };

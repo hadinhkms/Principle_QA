@@ -62,14 +62,9 @@ test.describe('REQ-001 - Sign in HTTP security', { tag: '@REQ-001' }, () => {
     'TC-021 - AC-002 wrong password and unknown email get indistinguishable login API responses',
     { tag: ['@p1', '@security'] },
     async ({ loginPage, page }) => {
-      // AC-007 khoá email ở lần sai thứ 6 trong 15 phút. TC-002 + TC-021 cùng thử sai tài khoản viewer
-      // ở mọi project -> nightly (3 project) đã đủ 6 lần dù app đúng. Probe tầng HTTP không phụ thuộc
-      // trình duyệt nên chỉ chạy 1 project. So theo TÊN project: mobile-chrome cũng có browserName
-      // 'chromium'. Còn lại: nightly 3+1, local 4+1, PR/push 1+1; retry vẫn có thể vượt 5.
-      test.skip(
-        test.info().project.name !== 'chromium',
-        'HTTP-level probe; limits failed attempts on the viewer account (AC-007)',
-      );
+      // AC-007 khoá email ở lần sai thứ 6 trong 15 phút. Spec này được giới hạn chạy trên project
+      // `chromium` trong playwright.config.ts (NON_CHROMIUM_IGNORE) để tổng lượt thử sai trên
+      // tài khoản viewer không vượt ngưỡng khoá ở nightly đa trình duyệt.
       // Tài khoản viewer, như TC-002: không cộng lần thử sai vào tài khoản của auth.setup.ts.
       const user = viewerUser();
       const { wrongPassword: password, unknownEmail } = invalidCredentials;

@@ -42,7 +42,7 @@ export interface ReproRun {
 export function readAttemptJson<T>(runRoot: string, manifest: EvidenceManifest, name: string): T | null {
   const artifact = manifest.artifacts.find((a) => a.name === name && a.status === 'ACTIVE');
   if (!artifact) return null;
-  return JSON.parse(fs.readFileSync(resolveInsideRoot(runRoot, artifact.path), 'utf8')) as T;
+  return JSON.parse(fs.readFileSync(resolveInsideRoot(runRoot, artifact.path), 'utf8'));
 }
 
 function single<T>(values: T[], label: string, problems: string[]): T | null {

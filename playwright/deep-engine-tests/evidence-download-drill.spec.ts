@@ -14,7 +14,8 @@ const expectedRevision = process.env.EVIDENCE_EXPECTED_REVISION;
 const requireTrusted = process.env.EVIDENCE_REQUIRE_TRUSTED === '1';
 
 function findReceiptRoots(root: string): string[] {
-  return (fs.readdirSync(root, { recursive: true }) as string[])
+  return fs
+    .readdirSync(root, { recursive: true, encoding: 'utf8' })
     .filter((rel) => path.basename(rel) === RECEIPT_FILE)
     .map((rel) => path.dirname(path.join(root, rel)));
 }

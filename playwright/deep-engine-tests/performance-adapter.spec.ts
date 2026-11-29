@@ -75,6 +75,7 @@ test.describe('@REQ-16-P4 Phase 4 - Performance & load (TC-16-P4-1..3)', () => {
       ['latency with >=', withSlo([...BASE_PROFILE.slo, { metric: 'p99_ms', op: '>=', value: 0, source: 'S' }]), 'can never fail'],
       ['infinite threshold', withSlo([...BASE_PROFILE.slo, { metric: 'p99_ms', op: '<=', value: Infinity, source: 'S' }]), 'INVALID_SLO'],
       ['maxErrorRate NaN', { ...BASE_PROFILE, stop: { ...BASE_PROFILE.stop, maxErrorRate: NaN } }, 'INVALID_STOP'],
+      // SAFETY: Intentional invalid arrival mode to test runtime profile validator rejection
       ['closed model', { ...BASE_PROFILE, arrival: { ...BASE_PROFILE.arrival, mode: 'closed' as never } }, 'INVALID_ARRIVAL'],
       ['route escapes host', { ...BASE_PROFILE, target: { alias: 'x', route: '@evil.example/orders' } }, 'INVALID_TARGET'],
       ['fractional maxInFlight', { ...BASE_PROFILE, arrival: { ...BASE_PROFILE.arrival, maxInFlight: 2.5 } }, 'INVALID_ARRIVAL'],
@@ -219,7 +220,7 @@ test.describe('@REQ-16-P4 Phase 4 - Performance & load (TC-16-P4-1..3)', () => {
     expect(compareRuns(baseline.records, same.records, { relTolerance: -1 }).problems.join()).toContain('INVALID_OPTIONS');
     // Hash workload không phụ thuộc thứ tự key hay alias.
     const { stop, ...rest } = BASE_PROFILE;
-    const reordered = JSON.parse(JSON.stringify({ stop, ...rest, target: { route: '/orders', alias: 'other' } })) as PerfProfile;
+    const reordered: PerfProfile = JSON.parse(JSON.stringify({ stop, ...rest, target: { route: '/orders', alias: 'other' } }));
     expect(workloadHash(reordered)).toBe(workloadHash(BASE_PROFILE));
 
     // UAT (d): replay chỉ từ receipt (argv + env đã ghi) → cùng kết cục, cùng hash profile; profile bị sửa thì lộ ra.

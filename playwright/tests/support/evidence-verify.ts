@@ -35,7 +35,7 @@ function junitProblems(runRoot: string, receipt: RunReceipt): string[] {
     const junit = fs.readFileSync(resolveInsideRoot(runRoot, receipt.junit.path));
     return sha256(junit) === receipt.junit.sha256 ? [] : [`HASH_MISMATCH: ${receipt.junit.path}`];
   } catch (err) {
-    return [`JUNIT_UNREADABLE: ${(err as Error).message}`];
+    return [`JUNIT_UNREADABLE: ${err instanceof Error ? err.message : String(err)}`];
   }
 }
 
@@ -64,9 +64,9 @@ export function verifyEvidenceBundle(runRoot: string, options: VerifyOptions = {
   });
   let receipt: RunReceipt;
   try {
-    receipt = JSON.parse(fs.readFileSync(resolveInsideRoot(runRoot, RECEIPT_FILE), 'utf8')) as RunReceipt;
+    receipt = JSON.parse(fs.readFileSync(resolveInsideRoot(runRoot, RECEIPT_FILE), 'utf8'));
   } catch (err) {
-    return fail(`RECEIPT_UNREADABLE: ${(err as Error).message}`);
+    return fail(`RECEIPT_UNREADABLE: ${err instanceof Error ? err.message : String(err)}`);
   }
   if (receipt.schemaVersion !== RECEIPT_SCHEMA_VERSION || !Array.isArray(receipt.attempts)) {
     return fail(`UNSUPPORTED_RECEIPT: ${String(receipt.schemaVersion)}`);

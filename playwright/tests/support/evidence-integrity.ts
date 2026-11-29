@@ -72,7 +72,7 @@ export function verifyArtifactsOnDisk(
     try {
       abs = resolveInsideRoot(root, art.path);
     } catch (err) {
-      const msg = (err as Error).message;
+      const msg = err instanceof Error ? err.message : String(err);
       const kind = msg.startsWith('SYMLINK') ? 'SYMLINK_REJECTED' : 'UNSAFE_PATH';
       problems.push({ path: String(art.path), kind, detail: msg });
       continue;
@@ -93,7 +93,7 @@ export function verifyArtifactsOnDisk(
         problems.push({ path: art.path, kind: 'HASH_MISMATCH', detail: 'sha256 differs from manifest' });
       }
     } catch (err) {
-      problems.push({ path: art.path, kind: 'READ_ERROR', detail: (err as Error).message });
+      problems.push({ path: art.path, kind: 'READ_ERROR', detail: err instanceof Error ? err.message : String(err) });
     }
   }
   return { problems, unavailable };

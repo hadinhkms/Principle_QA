@@ -177,7 +177,7 @@ test.describe('@REQ-16-P2 Phase 2 - Bug reproduction & fix verification (TC-16-P
 
     // Người kiểm chứng: thư mục mới, tenant synthetic của họ, env chỉ gồm tên recipe khai báo.
     const reviewerDir = prepareReproDir('reviewer');
-    const handed = JSON.parse(fs.readFileSync(handoff, 'utf8')) as ReproRecipe;
+    const handed: ReproRecipe = JSON.parse(fs.readFileSync(handoff, 'utf8'));
     const options = { head: gitHead(), readSpec: specReader(reviewerDir) };
     expect(validateRecipe(handed, options)).toEqual([]);
     expect(replayEnv(handed, {}).problems).toEqual(['MISSING_ENV: APP_BUILD_ID', 'MISSING_ENV: REF_APP_TENANT', 'MISSING_ENV: REPRO_ACTOR']);
@@ -197,6 +197,7 @@ test.describe('@REQ-16-P2 Phase 2 - Bug reproduction & fix verification (TC-16-P
       ['shell metachar in grep', (r) => (r.command.grep = 'TC-REF; rm -rf /'), /UNSAFE_ARG/],
       ['absolute spec path', (r) => (r.command.spec = 'C:/Windows/evil.spec.ts'), /UNSAFE_PATH/],
       ['parent traversal', (r) => (r.command.spec = '../outside.spec.ts'), /UNSAFE_PATH/],
+      // SAFETY: Intentional invalid tool value to verify runtime recipe validator rejects unknown tools
       ['arbitrary tool', (r) => (r.command.tool = 'bash' as never), /UNKNOWN_TOOL/],
       ['env value embedded', (r) => (r.envNames = ['REF_APP_TENANT=tenant-author']), /ENV_VALUE_EMBEDDED/],
       ['stored login session', (r) => r.steps.push('reuse .auth/user.json storageState'), /SESSION_STATE/],
@@ -205,6 +206,7 @@ test.describe('@REQ-16-P2 Phase 2 - Bug reproduction & fix verification (TC-16-P
       ['no authoritative expected', (r) => (r.expected = { source: null, sha256: null }), /SPEC_GAP/],
       ['stale qa revision', (r) => (r.source.qaRevision = '0'.repeat(40)), /STALE_RECIPE/],
       ['edited spec', (r) => (r.command.specSha256 = 'f'.repeat(64)), /SPEC_CHANGED/],
+      // SAFETY: Intentional invalid schemaVersion to verify runtime recipe validator rejects old schemas
       ['unknown schema', (r) => ((r as { schemaVersion: string }).schemaVersion = 'repro-recipe/0'), /UNSUPPORTED_RECIPE/],
     ];
     for (const [label, mutate, pattern] of probes) {

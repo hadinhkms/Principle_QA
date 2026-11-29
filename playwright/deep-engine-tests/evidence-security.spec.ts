@@ -2,6 +2,13 @@ import { test, expect } from '../tests/fixtures/test-fixtures';
 import { deriveAttemptId, evaluateExport, validateEvidenceManifest } from '../tests/support/evidence-manifest';
 import { REDACTED, redactText } from '../tests/support/evidence-redaction';
 
+declare global {
+  interface Window {
+    __app?: { state: { amount: number; owner: string } };
+    mutateIfAuthorized?: () => Promise<{ status: number; state: { amount: number; owner: string } }>;
+  }
+}
+
 test.describe('@REQ-16-P6 Security controls and evidence redaction (TC-16-P6-1..3)', () => {
   test('HM-11 - TC-16-P6-1 - AC-16-P6-1: healthy control validates session metadata, redaction, and evidence manifest @p0 @security', async () => {
     const secretCanary = 'session-canary-7f8d';
@@ -100,17 +107,17 @@ test.describe('@REQ-16-P6 Security controls and evidence redaction (TC-16-P6-1..
     await page.goto('https://app.local/');
 
     const before = await page.evaluate(() => ({
-      amount: Number((window as typeof window & { __app?: { state: { amount: number; owner: string } } }).__app?.state.amount),
-      owner: (window as typeof window & { __app?: { state: { amount: number; owner: string } } }).__app?.state.owner,
+      amount: Number(window.__app?.state.amount),
+      owner: window.__app?.state.owner,
     }));
-    const response = await page.evaluate(async () => (window as typeof window & { mutateIfAuthorized?: () => Promise<{ status: number; state: { amount: number; owner: string } }> }).mutateIfAuthorized?.());
+    const response = await page.evaluate(async () => window.mutateIfAuthorized?.());
 
     expect(response?.status).toBe(401);
     expect(response?.state).toEqual(before);
 
     const after = await page.evaluate(() => ({
-      amount: Number((window as typeof window & { __app?: { state: { amount: number; owner: string } } }).__app?.state.amount),
-      owner: (window as typeof window & { __app?: { state: { amount: number; owner: string } } }).__app?.state.owner,
+      amount: Number(window.__app?.state.amount),
+      owner: window.__app?.state.owner,
     }));
     expect(after).toEqual(before);
     expect(after.amount).toBe(100);
@@ -149,8 +156,8 @@ test.describe('@REQ-16-P6 Security controls and evidence redaction (TC-16-P6-1..
       execution: {
         argv: ['playwright', 'test', 'evidence-security.spec.ts'],
         cwd: process.cwd(),
-        startedAt: new Date(Date.now() - 60_000).toISOString(),
-        finishedAt: new Date().toISOString(),
+        startedAt: '2026-11-02T11:59:00.000Z',
+        finishedAt: '2026-11-02T12:00:00.000Z',
         tzOffsetMinutes: 0,
       },
       outcome: {

@@ -89,7 +89,7 @@ export function deriveAttemptId(input: {
 }
 
 const isStr = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
-const isIndex = (v: unknown): boolean => Number.isInteger(v) && (v as number) >= 0;
+const isIndex = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0;
 
 function checkSourceAndWorktree(m: EvidenceManifest, errors: string[]): void {
   if (!m.source || !SHA1_FULL.test(m.source.qaRevision ?? '')) {
@@ -142,6 +142,7 @@ export function validateEvidenceManifest(input: unknown): ValidationResult {
   if (!input || typeof input !== 'object') {
     return { valid: false, errors: ['Manifest must be a non-null object'] };
   }
+  // SAFETY: Narrowing validated non-null object to inspect EvidenceManifest fields below
   const m = input as EvidenceManifest;
   const errors: string[] = [];
   if (m.schemaVersion !== EVIDENCE_SCHEMA_VERSION) {

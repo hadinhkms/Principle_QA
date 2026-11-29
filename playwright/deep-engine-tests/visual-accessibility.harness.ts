@@ -107,7 +107,7 @@ export function reviewFor(v: VisualRun, match: string) {
     const a = manifest.artifacts.find((x) => x.name === name);
     return a ? fs.readFileSync(path.join(v.run.runRoot, a.path)) : null;
   };
-  const review = JSON.parse(read(VISUAL_REVIEW_ARTIFACT)?.toString('utf8') ?? 'null') as VisualReview | null;
+  const review: VisualReview | null = JSON.parse(read(VISUAL_REVIEW_ARTIFACT)?.toString('utf8') ?? 'null');
   return { manifest, review, read };
 }
 

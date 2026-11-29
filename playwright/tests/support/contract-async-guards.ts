@@ -15,18 +15,22 @@ export type ContractShape = {
   properties: Record<string, ContractField>;
 };
 
-function valueType(value: unknown): JsonFieldType {
+function valueType(value: unknown): string {
   if (Array.isArray(value)) return 'array';
   if (value === null) return 'object';
-  return typeof value as JsonFieldType;
+  return typeof value;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
 export function expectContractSchema(payload: unknown, schema: ContractShape, label = 'payload'): void {
-  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+  if (!isRecord(payload)) {
     throw new Error(`${label} must be an object`);
   }
 
-  const record = payload as Record<string, unknown>;
+  const record = payload;
   for (const field of schema.required) {
     if (!(field in record)) {
       throw new Error(`${label} missing required field: ${field}`);
@@ -36,7 +40,7 @@ export function expectContractSchema(payload: unknown, schema: ContractShape, la
   for (const [key, field] of Object.entries(schema.properties)) {
     const value = record[key];
     if (value === undefined) continue;
-    if (field.enum && !field.enum.includes(value as never)) {
+    if (field.enum && !field.enum.some((allowed) => allowed === value)) {
       throw new Error(`${label}.${key} has unsupported value '${String(value)}'`);
     }
     if (field.type === 'array') {

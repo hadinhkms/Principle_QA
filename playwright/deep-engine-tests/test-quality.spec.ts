@@ -6,7 +6,8 @@ import { sha256 } from '../tests/support/evidence-integrity';
 import { redactText } from '../tests/support/evidence-redaction';
 import { applyMutant, generateMutants, type Mutant } from '../tests/support/mutation-engine';
 import { evaluateMutation, type MutationOutcome } from '../tests/support/mutation-score';
-import { checkProperty, replayProperty } from '../tests/support/prop-check';
+import { checkProperty, replayProperty, type Predicate } from '../tests/support/prop-check';
+import type { Arbitrary } from '../tests/support/prop-arbitrary';
 import { runNested } from './evidence-pipeline.harness';
 import { mutationAttempts, nestedIndex, prepareMutation, preparePropertyDir, propertyReports, runMutation, runProperties } from './test-quality.harness';
 import { percentileProperty, redactionProperty } from './test-quality.properties';
@@ -49,31 +50,29 @@ test.describe('@REQ-16-P5 Phase 5 - Property-based & test quality (TC-16-P5-1..3
     for (const real of ['real percentile', 'real redaction']) {
       expect(reports.get(real), real).toMatchObject({ status: 'PASSED', runsExecuted: 300, failure: null });
     }
-    const cases = [
-      ['broken percentile', percentileProperty.arb, percentileProperty.predicate(brokenPercentile), [[0, 0, 0, 0, 0, 0, -1, 0, 0], 12]],
-      ['broken redaction', redactionProperty.arb, redactionProperty.predicate(naiveRedact), ['', 'password', ':', '000000']],
-    ] as const;
-    for (const [label, arb, predicate, expected] of cases) {
+    const verifyBroken = <T>(label: string, arb: Arbitrary<T>, predicate: Predicate<T>, expected: T): void => {
       const r = reports.get(label)!;
       expect(r.status, label).toBe('FAILED');
       expect(r.failure!.counterexample, label).toEqual(expected);
       expect(r.failure!.path, label).toHaveLength(r.failure!.shrinkSteps);
       // Nhỏ nhất theo shrinker: không candidate nào của counterexample còn vi phạm.
-      const failing = (arb.shrink(r.failure!.counterexample as never) as unknown[]).filter((c) => {
+      const failing = arb.shrink(expected).filter((c) => {
         try {
-          return (predicate as (v: unknown) => boolean)(c) === false;
+          return predicate(c) === false;
         } catch {
           return true;
         }
       });
       expect(failing, `${label}: counterexample is locally minimal`).toEqual([]);
       // Replay chỉ từ seed + runIndex + path (không chạy lại N lần) → cùng input, cùng lỗi.
-      const replay = replayProperty(arb as never, predicate as never, { seed: r.seed, runIndex: r.failure!.runIndex, path: r.failure!.path });
+      const replay = replayProperty(arb, predicate, { seed: r.seed, runIndex: r.failure!.runIndex, path: r.failure!.path });
       expect(replay.problems, label).toEqual([]);
-      expect(replay.value, label).toEqual(r.failure!.counterexample);
+      expect<unknown>(replay.value, label).toEqual(r.failure!.counterexample);
       // Report trong evidence đã qua redaction (secret cạnh key bị che) → so sau cùng phép redact.
       expect(redactText(replay.error ?? ''), label).toBe(r.failure!.error);
-    }
+    };
+    verifyBroken('broken percentile', percentileProperty.arb, percentileProperty.predicate(brokenPercentile), [[0, 0, 0, 0, 0, 0, -1, 0, 0], 12]);
+    verifyBroken('broken redaction', redactionProperty.arb, redactionProperty.predicate(naiveRedact), ['', 'password', ':', '000000']);
     // Replay cả run từ receipt (argv + PROP_SEED đã ghi) → report giống hệt.
     const exec = run.receipt!.execution;
     expect(exec.recordedEnv).toEqual({ PROP_SEED: String(SEED) });

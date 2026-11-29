@@ -10,10 +10,20 @@ dotenv.config({ path: path.resolve(__dirname, '.env'), override: false, quiet: t
 initEvidenceRun(__dirname);
 
 const isCI = !!process.env.CI;
+const BASE_TEST_IGNORE = [
+  '**/ai/**',
+  '**/*.ai.spec.ts',
+  '**/*.ai.test.ts',
+  '**/scratch/**',
+  '**/temp/**',
+  '**/draft/**',
+];
+// HTTP-level security probe (TC-021): chỉ chạy trên chromium để không vượt ngưỡng khoá 6 lần sai (AC-007).
+const NON_CHROMIUM_IGNORE = [...BASE_TEST_IGNORE, '**/auth/login.security.spec.ts'];
 
 export default defineConfig({
   testDir: './tests',
-  testIgnore: ['**/ai/**', '**/*.ai.spec.ts', '**/*.ai.test.ts', '**/scratch/**', '**/temp/**', '**/draft/**'],
+  testIgnore: BASE_TEST_IGNORE,
   outputDir: './test-results',
 
   fullyParallel: true,
@@ -54,16 +64,19 @@ export default defineConfig({
     },
     {
       name: 'firefox',
+      testIgnore: NON_CHROMIUM_IGNORE,
       use: { ...devices['Desktop Firefox'], storageState: STORAGE_STATE },
       dependencies: ['setup'],
     },
     {
       name: 'webkit',
+      testIgnore: NON_CHROMIUM_IGNORE,
       use: { ...devices['Desktop Safari'], storageState: STORAGE_STATE },
       dependencies: ['setup'],
     },
     {
       name: 'mobile-chrome',
+      testIgnore: NON_CHROMIUM_IGNORE,
       use: { ...devices['Pixel 7'], storageState: STORAGE_STATE },
       dependencies: ['setup'],
     },

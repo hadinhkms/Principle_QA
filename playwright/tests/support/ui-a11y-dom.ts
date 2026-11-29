@@ -63,7 +63,7 @@ export async function isActiveFocusInViewport(
   page: Page,
 ): Promise<{ hasFocus: boolean; inViewport: boolean; tag: string | null }> {
   return page.evaluate(() => {
-    const active = document.activeElement as HTMLElement | null;
+    const active = document.activeElement;
     if (!active || active === document.body || active === document.documentElement) {
       return { hasFocus: false, inViewport: true, tag: null };
     }

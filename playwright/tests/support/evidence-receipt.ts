@@ -114,9 +114,9 @@ export function checkIndexedEvidence(
         problems.push(`MANIFEST_TAMPERED: ${entry.manifest.path}`);
         continue;
       }
-      manifest = JSON.parse(bytes.toString('utf8')) as EvidenceManifest;
+      manifest = JSON.parse(bytes.toString('utf8'));
     } catch (err) {
-      problems.push(`MANIFEST_UNREADABLE: ${entry.manifest.path}: ${(err as Error).message}`);
+      problems.push(`MANIFEST_UNREADABLE: ${entry.manifest.path}: ${err instanceof Error ? err.message : String(err)}`);
       continue;
     }
     const validation = validateEvidenceManifest(manifest);

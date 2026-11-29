@@ -17,13 +17,17 @@ export interface Mutant {
   diff: { before: string; after: string };
 }
 
+const REL_SWAPS: Record<string, string> = { ' <= ': ' < ', ' < ': ' <= ', ' >= ': ' > ', ' > ': ' >= ' };
+const ARITH_SWAPS: Record<string, string> = { ' + ': ' - ', ' - ': ' + ', ' * ': ' / ', ' / ': ' * ' };
+const MATH_SWAPS: Record<string, string> = { 'Math.ceil': 'Math.floor', 'Math.floor': 'Math.ceil', 'Math.min': 'Math.max', 'Math.max': 'Math.min' };
+
 const SWAPS: [string, RegExp, (m: string) => string][] = [
-  ['relational', / (<=|>=|<|>) /g, (m) => ({ ' <= ': ' < ', ' < ': ' <= ', ' >= ': ' > ', ' > ': ' >= ' })[m] as string],
+  ['relational', / (<=|>=|<|>) /g, (m) => REL_SWAPS[m] ?? m],
   ['equality', / (===|!==) /g, (m) => (m === ' === ' ? ' !== ' : ' === ')],
   ['logical', / (&&|\|\|) /g, (m) => (m === ' && ' ? ' || ' : ' && ')],
-  ['arithmetic', / ([+\-*/]) /g, (m) => ({ ' + ': ' - ', ' - ': ' + ', ' * ': ' / ', ' / ': ' * ' })[m] as string],
+  ['arithmetic', / ([+\-*/]) /g, (m) => ARITH_SWAPS[m] ?? m],
   ['boolean', /\b(true|false)\b/g, (m) => (m === 'true' ? 'false' : 'true')],
-  ['math', /\bMath\.(ceil|floor|min|max)\b/g, (m) => ({ 'Math.ceil': 'Math.floor', 'Math.floor': 'Math.ceil', 'Math.min': 'Math.max', 'Math.max': 'Math.min' })[m] as string],
+  ['math', /\bMath\.(ceil|floor|min|max)\b/g, (m) => MATH_SWAPS[m] ?? m],
   ['update', /\+\+|--/g, (m) => (m === '++' ? '--' : '++')],
   ['off-by-one', /(?<![\w.])(0|1|2)(?![\w.])/g, (m) => String(Number(m) + 1)],
 ];

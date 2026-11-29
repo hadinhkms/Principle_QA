@@ -62,8 +62,10 @@ export function percentile(values: readonly number[], p: number): number | null 
   return sorted[Math.min(sorted.length - 1, Math.max(0, Math.ceil((p / 100) * sorted.length) - 1))];
 }
 
+const BUSY_KEYS: readonly (keyof typeof BUSY)[] = ['loopLagP99Ms', 'sendLagP95Ms', 'sendLagMaxMs'];
+
 export function busyProblems(t: PerfTelemetry): string[] {
-  return (Object.keys(BUSY) as (keyof typeof BUSY)[])
+  return BUSY_KEYS
     .filter((k) => !(t?.[k] <= BUSY[k]))
     .map((k) => `ENVIRONMENT_BUSY: generator ${k} ${t?.[k]} > ${BUSY[k]}; latency is contaminated client-side`);
 }
@@ -85,8 +87,11 @@ export function computeStats(samples: readonly PerfSample[], profile: PerfProfil
   // Chịu được profile hỏng (evaluateRun tính stats trước khi trả INVALID_RUN): không throw TypeError.
   const warmupSec = profile.arrival?.warmupSec ?? 0;
   const measured = samples.filter((s) => s.scheduledMs >= warmupSec * 1000);
-  const ok = measured.filter((s) => s.outcome === 'ok' && typeof s.latencyMs === 'number' && Number.isFinite(s.latencyMs));
-  const lat = ok.map((s) => s.latencyMs as number);
+  const ok = measured.filter(
+    (s): s is PerfSample & { latencyMs: number } =>
+      s.outcome === 'ok' && typeof s.latencyMs === 'number' && Number.isFinite(s.latencyMs),
+  );
+  const lat = ok.map((s) => s.latencyMs);
   const windowSec = Math.max((profile.arrival?.durationSec ?? 0) - warmupSec, 1e-9);
   return {
     samples: samples.length,

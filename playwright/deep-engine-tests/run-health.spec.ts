@@ -43,7 +43,7 @@ function playwright(dir: string, args: string[], env: Record<string, string> = {
     .status;
 }
 
-const readHealth = (file: string): RunHealth => JSON.parse(fs.readFileSync(file, 'utf8')) as RunHealth;
+const readHealth = (file: string): RunHealth => JSON.parse(fs.readFileSync(file, 'utf8'));
 
 test.describe('Run health reporter (bug-hunting Phase 4)', () => {
   test.describe.configure({ timeout: 120_000 });

@@ -24,10 +24,11 @@ export const percentileProperty: PropertyDef<[number[], number], PercentileImpl>
   predicate: (impl) => ([values, p]) => {
     const r = impl(values, p);
     if (values.length === 0) return r === null;
+    if (r === null) throw new Error('result is null for non-empty sample');
     const rank = Math.ceil((p / 100) * values.length);
-    const atMost = values.filter((v) => v <= (r as number)).length;
-    const below = values.filter((v) => v < (r as number)).length;
-    if (!values.includes(r as number)) throw new Error(`result ${r} is not a sample value`);
+    const atMost = values.filter((v) => v <= r).length;
+    const below = values.filter((v) => v < r).length;
+    if (!values.includes(r)) throw new Error(`result ${r} is not a sample value`);
     if (atMost < rank || below >= rank) throw new Error(`result ${r} has ${below} below / ${atMost} at-or-below, rank ${rank}`);
     return true;
   },

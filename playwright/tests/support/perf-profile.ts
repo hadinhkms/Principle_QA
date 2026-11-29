@@ -44,7 +44,10 @@ const positive = (n: unknown, max: number) => typeof n === 'number' && Number.is
 export function stableStringify(v: unknown): string {
   if (Array.isArray(v)) return `[${v.map(stableStringify).join(',')}]`;
   if (v && typeof v === 'object') {
-    return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${stableStringify((v as Record<string, unknown>)[k])}`).join(',')}}`;
+    return `{${Object.entries(v)
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+      .map(([k, val]) => `${JSON.stringify(k)}:${stableStringify(val)}`)
+      .join(',')}}`;
   }
   return JSON.stringify(v);
 }
@@ -83,6 +86,7 @@ function sloProblems(p: PerfProfile): string[] {
 }
 
 export function validateProfile(input: unknown): string[] {
+  // SAFETY: Narrowing untrusted input to inspect PerfProfile fields with runtime checks below
   const p = input as PerfProfile;
   if (p?.schemaVersion !== PROFILE_SCHEMA) return [`UNSUPPORTED_PROFILE: ${String(p?.schemaVersion)}`];
   const problems: string[] = [];

@@ -12,7 +12,7 @@ export interface FlowResult {
 
 const describeActive = (page: Page) =>
   page.evaluate(() => {
-    const el = document.activeElement as HTMLElement | null;
+    const el = document.activeElement;
     if (!el || el === document.body) return 'body';
     return `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}${el.getAttribute('data-testid') ? `[${el.getAttribute('data-testid')}]` : ''}`;
   });
@@ -38,7 +38,13 @@ export async function checkDialogFocus(page: Page, c: { trigger: Locator; dialog
     return { problems: ['DIALOG_NOT_OPENED: trigger did not open the dialog from the keyboard'], trace };
   }
   const sem = await c.dialog.evaluate((el, sel) => {
-    const controls = Array.from(el.querySelectorAll<HTMLElement>(sel)).filter((x) => !(x as HTMLButtonElement).disabled);
+    const isDisabled = (x: HTMLElement): boolean =>
+      (x instanceof HTMLButtonElement ||
+        x instanceof HTMLInputElement ||
+        x instanceof HTMLSelectElement ||
+        x instanceof HTMLTextAreaElement) &&
+      x.disabled;
+    const controls = Array.from(el.querySelectorAll<HTMLElement>(sel)).filter((x) => !isDisabled(x));
     return {
       role: el.getAttribute('role'),
       modal: el.getAttribute('aria-modal'),
@@ -87,7 +93,7 @@ const readLiveRegions = (page: Page) =>
       return {
         key: e.id || e.outerHTML.slice(0, 60),
         text: e.textContent?.trim() ?? '',
-        exposed: !e.closest('[aria-hidden="true"]') && style.display !== 'none' && style.visibility !== 'hidden' && !(e as HTMLElement).hidden,
+        exposed: !e.closest('[aria-hidden="true"]') && style.display !== 'none' && style.visibility !== 'hidden' && !(e instanceof HTMLElement && e.hidden),
       };
     }),
   );

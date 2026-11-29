@@ -69,9 +69,13 @@ export async function expectNetworkFaultRecovery(
         .poll(
           async () =>
             options.submitButton!.evaluate((el) => {
-              const btn = el as HTMLButtonElement;
+              const isDisabledProp =
+                (el instanceof HTMLButtonElement ||
+                  el instanceof HTMLInputElement ||
+                  el instanceof HTMLFieldSetElement) &&
+                el.disabled === true;
               return (
-                btn.disabled === true ||
+                isDisabledProp ||
                 el.getAttribute('aria-disabled') === 'true' ||
                 el.getAttribute('aria-busy') === 'true' ||
                 el.getAttribute('data-loading') === 'true'
@@ -165,8 +169,11 @@ export async function expectPerformanceBudget(
   );
   if (budget.maxDomInteractiveMs !== undefined || budget.maxTransferSizeBytes !== undefined) {
     const m = await page.evaluate(() => {
-      const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-      const res = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
+      const navEntry = performance.getEntriesByType('navigation')[0];
+      const nav = navEntry instanceof PerformanceNavigationTiming ? navEntry : undefined;
+      const res = performance
+        .getEntriesByType('resource')
+        .filter((entry): entry is PerformanceResourceTiming => entry instanceof PerformanceResourceTiming);
       return {
         domInteractiveMs: nav ? Math.round(nav.domInteractive) : 0,
         transferSizeBytes: (nav?.transferSize ?? 0) + res.reduce((s, r) => s + (r.transferSize || 0), 0),

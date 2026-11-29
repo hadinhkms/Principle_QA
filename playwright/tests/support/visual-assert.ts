@@ -55,16 +55,26 @@ export async function expectApprovedScreenshot(target: Page | Locator, name: str
   // Mask chỉ tìm TRONG target (một mask không thể che chính target) và bị giới hạn diện tích.
   const mask = masks.map((m) => target.locator(m.selector));
   const measured = await measureMasks(target, mask);
-  const review = {
+  const review: {
+    schemaVersion: string;
+    name: string;
+    env: Awaited<ReturnType<typeof observeVisualEnv>>;
+    masks: MaskRule[];
+    maskCoverage: { selector: string; count: number; areaRatio: number }[];
+    baseline: { sha256: string | null; approvedSha256: string | null };
+    result: 'MATCH' | 'BLOCKED' | 'DIFF';
+    problems: string[];
+    images: Record<string, string>;
+  } = {
     schemaVersion: 'visual-review/1',
     name,
     env,
     masks,
     maskCoverage: measured.map((m, i) => ({ selector: masks[i].selector, ...m })),
-    baseline: { sha256: fs.existsSync(file) ? sha256(fs.readFileSync(file)) : null, approvedSha256: null as string | null },
-    result: 'MATCH' as 'MATCH' | 'BLOCKED' | 'DIFF',
-    problems: [] as string[],
-    images: {} as Record<string, string>,
+    baseline: { sha256: fs.existsSync(file) ? sha256(fs.readFileSync(file)) : null, approvedSha256: null },
+    result: 'MATCH',
+    problems: [],
+    images: {},
   };
   const keep = (label: string, bytes: Buffer) => {
     review.images[label] = sha256(bytes);
@@ -96,7 +106,7 @@ export async function expectApprovedScreenshot(target: Page | Locator, name: str
     else await expect(target).toHaveScreenshot(name, { ...SHOT, mask });
   } catch (err) {
     review.result = 'DIFF';
-    review.problems.push(`VISUAL_DIFF: ${stripAnsi((err as Error).message).split('\n')[0]}`);
+    review.problems.push(`VISUAL_DIFF: ${stripAnsi(err instanceof Error ? err.message : String(err)).split('\n')[0]}`);
     for (const label of ['expected', 'actual', 'diff']) {
       const att = info.attachments.find((a) => a.path && a.name === `${base}-${label}.png`);
       if (att?.path && fs.existsSync(att.path)) keep(label, fs.readFileSync(att.path));

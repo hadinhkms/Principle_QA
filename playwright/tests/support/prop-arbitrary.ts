@@ -88,10 +88,12 @@ export function stringOf(alphabet: string, opts: { minLength?: number; maxLength
 
 export function tuple<T extends unknown[]>(...items: { [K in keyof T]: Arbitrary<T[K]> }): Arbitrary<T> {
   return {
+    // SAFETY: Each items[i].generate returns T[i], so the mapped array matches tuple T
     generate: (rng, size) => items.map((a) => a.generate(rng, size)) as T,
     shrink: (v) => {
       const out: T[] = [];
       items.forEach((a, i) => {
+        // SAFETY: Replacing element i with a shrunk T[i] preserves the tuple shape T
         for (const s of a.shrink(v[i])) out.push(v.map((x, j) => (j === i ? s : x)) as T);
       });
       return out;

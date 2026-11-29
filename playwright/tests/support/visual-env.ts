@@ -63,8 +63,19 @@ export async function observeVisualEnv(page: Page): Promise<VisualEnvKey> {
   };
 }
 
+const VISUAL_ENV_KEYS: readonly (keyof VisualEnvKey)[] = [
+  'os',
+  'browser',
+  'viewport',
+  'deviceScaleFactor',
+  'locale',
+  'timezone',
+  'colorScheme',
+  'fontProbe',
+];
+
 export function diffEnv(approved: VisualEnvKey, actual: VisualEnvKey): string[] {
-  return (Object.keys(approved) as (keyof VisualEnvKey)[])
+  return VISUAL_ENV_KEYS
     .filter((k) => approved[k] !== actual[k])
     .map((k) => `${k}: approved ${approved[k]} != actual ${actual[k]}`);
 }

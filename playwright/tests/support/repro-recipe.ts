@@ -54,7 +54,8 @@ const GREP_SAFE = /^[A-Za-z0-9 _.:@#[\]()|*+?^-]{1,200}$/;
 const FORBIDDEN_ENV = /^(NODE_|PATH$|PW_|PLAYWRIGHT_|EVIDENCE_|DEBUG$)/;
 const ENV_NAME = /^[A-Z][A-Z0-9_]*$/;
 const SESSION_HINT = /storageState|\.auth[\\/]|"cookies"\s*:|STORAGE_STATE|SESSION_FILE/i;
-const isInt = (n: unknown, min: number, max: number) => Number.isInteger(n) && (n as number) >= min && (n as number) <= max;
+const isInt = (n: unknown, min: number, max: number): n is number =>
+  typeof n === 'number' && Number.isInteger(n) && n >= min && n <= max;
 
 function shapeProblems(r: ReproRecipe): string[] {
   const problems: string[] = [];
@@ -85,6 +86,7 @@ function commandProblems(c: ReproRecipe['command']): string[] {
 }
 
 export function validateRecipe(input: unknown, options: RecipeCheckOptions = {}): string[] {
+  // SAFETY: Narrowing untrusted input to inspect ReproRecipe fields with runtime checks below
   const recipe = input as ReproRecipe;
   const problems = shapeProblems(recipe);
   if (problems[0]?.startsWith('UNSUPPORTED_RECIPE')) return problems;

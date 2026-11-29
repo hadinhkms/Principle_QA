@@ -63,7 +63,7 @@ export async function expectApiSchemaContract(
     );
   }
 
-  const body = (await response.json()) as Record<string, unknown>;
+  const body: Record<string, unknown> = await response.json();
   expect(body !== null && typeof body === 'object', 'Body JSON phải là một object').toBe(true);
 
   for (const [field, expectedType] of Object.entries(requiredFields)) {
@@ -135,7 +135,7 @@ export async function expectMassAssignmentIgnored(
   ).toContain(response.status());
 
   if (forbiddenEchoFields.length > 0 && (response.headers()['content-type'] || '').includes('json')) {
-    const body = (await response.json()) as Record<string, unknown>;
+    const body: Record<string, unknown> = await response.json();
     for (const key of forbiddenEchoFields) {
       expect(
         Object.prototype.hasOwnProperty.call(body, key),

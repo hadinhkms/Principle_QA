@@ -72,7 +72,7 @@ export function redactValue(value: unknown, secrets: readonly string[] = [], dep
   if (Array.isArray(value)) return value.map((item) => redactValue(item, secrets, depth + 1));
   if (value && typeof value === 'object') {
     const out: Record<string, unknown> = {};
-    for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
+    for (const [key, item] of Object.entries(value)) {
       out[key] = SENSITIVE_KEY.test(key) ? REDACTED : redactValue(item, secrets, depth + 1);
     }
     return out;

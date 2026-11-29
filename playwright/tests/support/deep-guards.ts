@@ -1,6 +1,12 @@
 import { expect, type Dialog, type Locator, type Page, type Request, type Response } from '@playwright/test';
 import { DEFAULT_MUTATION_METHODS, matchesUrlPattern } from './state-boundary-guards';
 
+declare global {
+  interface Window {
+    __xss_triggered?: boolean;
+  }
+}
+
 export {
   expectNetworkFaultRecovery,
   expectMultiTabConcurrency,
@@ -26,9 +32,13 @@ export const UNICODE_OVERFLOW_PAYLOADS = ['\u0000\u200B\uFEFF', '👨‍👩‍�
 async function isButtonDisabledOrBusy(locator: Locator): Promise<boolean> {
   return locator
     .evaluate((el) => {
-      const btn = el as HTMLButtonElement;
+      const isDisabledProp =
+        (el instanceof HTMLButtonElement ||
+          el instanceof HTMLInputElement ||
+          el instanceof HTMLFieldSetElement) &&
+        el.disabled === true;
       return (
-        btn.disabled === true ||
+        isDisabledProp ||
         el.getAttribute('aria-disabled') === 'true' ||
         el.getAttribute('aria-busy') === 'true' ||
         el.getAttribute('data-loading') === 'true' ||
@@ -134,17 +144,16 @@ export async function expectSafeXssRender(
     for (const payload of payloads) {
       dialogTriggered = '';
       await page.evaluate(() => {
-        (window as unknown as Record<string, unknown>).__xss_triggered = false;
+        window.__xss_triggered = false;
       });
       await inputAction(payload);
       await expect(options.sinkLocator, '[expectSafeXssRender] Sink locator must be attached').toBeAttached();
 
       const audit = await options.sinkLocator.evaluate((sink) => {
-        const win = window as unknown as Record<string, unknown>;
         const selector =
           'script, iframe, object, embed, svg[onload], [onerror], [onload], [onclick], [onmouseover], a[href^="javascript:" i]';
         return {
-          xssTriggered: win.__xss_triggered === true,
+          xssTriggered: window.__xss_triggered === true,
           dangerousNodes: Array.from(sink.querySelectorAll(selector)).map((el) => el.tagName.toLowerCase()),
           textContent: (sink.textContent || '').trim(),
         };

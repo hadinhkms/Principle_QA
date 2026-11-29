@@ -110,7 +110,7 @@ test.describe('@REQ-16-P3 Phase 3 - Visual regression & accessibility (TC-16-P3-
     expect(extraMask.problems.join()).toContain('MASK_NOT_APPROVED');
     expect(checkBaseline({ file, env, masks: [{ selector: '[data-testid="total"]', reason: '' }] }).problems.join()).toContain('MASK_WITHOUT_REASON');
     const approvalPath = path.join(path.dirname(file), APPROVAL_FILE);
-    const manifest = JSON.parse(fs.readFileSync(approvalPath, 'utf8')) as ApprovalManifest;
+    const manifest: ApprovalManifest = JSON.parse(fs.readFileSync(approvalPath, 'utf8'));
     const name = path.basename(file);
     fs.writeFileSync(approvalPath, JSON.stringify({ ...manifest, baselines: { [name]: { ...approval, reason: '' } } }));
     expect(checkBaseline({ file, env, masks: [TIMESTAMP_MASK] }).problems.join()).toContain('APPROVAL_INVALID');
@@ -198,7 +198,11 @@ test.describe('@REQ-16-P3 Phase 3 - Visual regression & accessibility (TC-16-P3-
       clipped: ['reflow', 'REFLOW_CONTENT_CLIPPED'],
     };
     expect(Object.keys(faults).length + 2, 'every variant is exercised').toBe(A11Y_VARIANTS.length);
-    for (const [variant, [check, code]] of Object.entries(faults) as [A11yVariant, ['dialog' | 'form' | 'reflow', string]][]) {
+    const faultVariants = A11Y_VARIANTS.filter(
+      (v): v is Exclude<A11yVariant, 'good' | 'unlabeled'> => v !== 'good' && v !== 'unlabeled',
+    );
+    for (const variant of faultVariants) {
+      const [check, code] = faults[variant];
       const r = await flows(variant);
       evidence.attach(`a11y-${variant}-report.json`, r);
       expect(codes(r[check]), variant).toContain(code);

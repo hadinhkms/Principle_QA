@@ -1,5 +1,16 @@
 import type { Page } from '@playwright/test';
 
+declare global {
+  interface Window {
+    __runtimeTrapFetchPatched?: boolean;
+    __runtimeTrapReportFetchFailure?: (p: {
+      url: string;
+      method: string;
+      errorText: string;
+    }) => Promise<void>;
+  }
+}
+
 export function attachFetchFailureProbe(
   page: Page,
   onFetchFailure: (url: string, method: string, errorText: string) => void,
@@ -21,16 +32,8 @@ export function attachFetchFailureProbe(
 
   void page
     .addInitScript(() => {
-      const w = window as unknown as {
-        __runtimeTrapFetchPatched?: boolean;
-        __runtimeTrapReportFetchFailure?: (p: {
-          url: string;
-          method: string;
-          errorText: string;
-        }) => Promise<void>;
-      };
-      if (w.__runtimeTrapFetchPatched || typeof window.fetch !== 'function') return;
-      w.__runtimeTrapFetchPatched = true;
+      if (window.__runtimeTrapFetchPatched || typeof window.fetch !== 'function') return;
+      window.__runtimeTrapFetchPatched = true;
       const origFetch = window.fetch.bind(window);
       window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
         try {
@@ -45,8 +48,8 @@ export function attachFetchFailureProbe(
           const resolvedUrl = new URL(rawUrl, window.location.href).href;
           const method =
             init?.method || (input instanceof Request ? input.method : undefined) || 'GET';
-          if (typeof w.__runtimeTrapReportFetchFailure === 'function') {
-            await w
+          if (typeof window.__runtimeTrapReportFetchFailure === 'function') {
+            await window
               .__runtimeTrapReportFetchFailure({
                 url: resolvedUrl,
                 method,

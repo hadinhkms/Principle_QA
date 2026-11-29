@@ -63,8 +63,8 @@ export function perfMetricsSuite(m: typeof PerfMetrics): void {
   must(m.sampleProblems(raw.map((s) => (s.seq === 4 ? { ...s, warmup: false } : s)), PROFILE).some((p) => p.startsWith('WARMUP')), 'warm-up unlabel not flagged');
   // busyProblems: đúng ngưỡng là chưa bận; vượt 1 đơn vị là bận (từng trường).
   must(m.busyProblems({ ...QUIET, ...m.BUSY }).length === 0, 'telemetry at the busy limit flagged');
-  for (const k of Object.keys(m.BUSY) as (keyof typeof m.BUSY)[]) {
-    must(m.busyProblems({ ...QUIET, [k]: m.BUSY[k] + 1 }).length === 1, `busy ${k} not flagged`);
+  for (const [k, limit] of Object.entries(m.BUSY)) {
+    must(m.busyProblems({ ...QUIET, [k]: limit + 1 }).length === 1, `busy ${k} not flagged`);
   }
   // evaluateRun: exit 0 / 1 / 2 theo verdict; profile chưa duyệt không bao giờ ra SLO_*.
   const ok = m.evaluateRun(PROFILE, samples(() => 'ok', () => 10), QUIET);
@@ -88,6 +88,7 @@ export function perfMetricsSuite(m: typeof PerfMetrics): void {
   must(ok.workloadHash === workloadHash(PROFILE), `valid profile hash ${ok.workloadHash}`);
   const oneProblem = m.evaluateRun({ ...PROFILE, target: { alias: 'k', route: 'no-slash' } }, samples(() => 'ok', () => 10), QUIET);
   must(oneProblem.exitCode === 2 && oneProblem.verdict === 'INVALID_RUN' && oneProblem.workloadHash === 'invalid', `one profile problem ${oneProblem.exitCode}`);
+  // SAFETY: Intentional missing arrival block to verify evaluateRun rejects malformed profile
   const noArrival = m.evaluateRun({ ...PROFILE, arrival: undefined as never }, samples(() => 'ok', () => 10), QUIET);
   must(noArrival.exitCode === 2, 'a profile without arrival must be INVALID_RUN, not a crash');
   for (const [seq, label] of [[-1, 'negative'], [20, 'equal to expected']] as const) {

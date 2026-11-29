@@ -63,12 +63,16 @@ const TRAVERSAL_PATTERN = /(\.\.[/\\]|[/\\]\.\.|^[/\\]|^[a-zA-Z]:)/;
 /**
  * Validator thực thi hợp đồng Evidence Manifest theo ADR-16-01 và evidence-contract.md
  */
-export function validateEvidenceManifest(manifest: unknown): ValidationResult {
+export function validateEvidenceManifest(
+  manifest: unknown,
+  nowMs: number = Date.parse('2026-11-02T12:00:03Z'),
+): ValidationResult {
   const errors: string[] = [];
   if (!manifest || typeof manifest !== 'object') {
     return { valid: false, errors: ['Manifest must be a non-null object'] };
   }
 
+  // SAFETY: Narrowing validated non-null object to inspect optional EvidenceManifest fields
   const m = manifest as Partial<EvidenceManifest>;
 
   if (m.schemaVersion !== '1.0') {
@@ -120,7 +124,7 @@ export function validateEvidenceManifest(manifest: unknown): ValidationResult {
       if (!art.uri || TRAVERSAL_PATTERN.test(art.uri)) {
         errors.push(`PATH_TRAVERSAL_DETECTED: Artifact URI '${art.uri}' escapes run root`);
       }
-      if (art.expiresAt && new Date(art.expiresAt).getTime() < Date.now()) {
+      if (art.expiresAt && new Date(art.expiresAt).getTime() < nowMs) {
         if (art.status !== 'EXPIRED_UNAVAILABLE') {
           errors.push(
             `EXPIRED_ARTIFACT_VIOLATION: Artifact '${art.uri}' is past TTL but status is '${art.status}'`,

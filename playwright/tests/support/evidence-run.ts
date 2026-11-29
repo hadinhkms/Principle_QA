@@ -69,7 +69,8 @@ export function readSourceIdentity(cwd: string, env: NodeJS.ProcessEnv = process
       id.untrackedDigest = sha256(untracked.join('\n'));
     }
   } catch (err) {
-    id.errors.push(`GIT_IDENTITY_UNAVAILABLE: ${redactText((err as Error).message).slice(0, 300)}`);
+    const msg = err instanceof Error ? err.message : String(err);
+    id.errors.push(`GIT_IDENTITY_UNAVAILABLE: ${redactText(msg).slice(0, 300)}`);
   }
   return id;
 }
@@ -79,7 +80,8 @@ function recordEnv(env: NodeJS.ProcessEnv): Record<string, string> {
   const names = (env.EVIDENCE_RECORD_ENV ?? '').split(',').map((n) => n.trim()).filter((n) => /^[A-Z][A-Z0-9_]*$/.test(n));
   const out: Record<string, string> = {};
   for (const name of names) {
-    if (env[name] !== undefined && !SECRET_NAME.test(name)) out[name] = redactText(env[name] as string, secrets);
+    const val = env[name];
+    if (val !== undefined && !SECRET_NAME.test(name)) out[name] = redactText(val, secrets);
   }
   return out;
 }
@@ -96,7 +98,7 @@ function defaultRunId(env: NodeJS.ProcessEnv): string {
  */
 export function initEvidenceRun(configDir: string, env: NodeJS.ProcessEnv = process.env): RunContext {
   const existing = env[CONTEXT_ENV];
-  if (existing) return JSON.parse(existing) as RunContext;
+  if (existing) return JSON.parse(existing);
   const ctx: RunContext = {
     runId: env.EVIDENCE_RUN_ID || defaultRunId(env),
     root: path.resolve(configDir, env.EVIDENCE_ROOT || 'test-results/evidence'),
@@ -112,7 +114,8 @@ export function initEvidenceRun(configDir: string, env: NodeJS.ProcessEnv = proc
 
 /** Worker đọc context; config chưa gọi `initEvidenceRun` thì ghi nhận lỗi thay vì đoán command. */
 export function readRunContext(fallbackDir: string, env: NodeJS.ProcessEnv = process.env): RunContext {
-  if (env[CONTEXT_ENV]) return JSON.parse(env[CONTEXT_ENV] as string) as RunContext;
+  const existing = env[CONTEXT_ENV];
+  if (existing) return JSON.parse(existing);
   const ctx = initEvidenceRun(fallbackDir, env);
   ctx.argv = [];
   ctx.source.errors.push('RUN_CONTEXT_NOT_INITIALISED: config did not call initEvidenceRun()');

@@ -74,7 +74,7 @@ export function createEvidenceCollector(
   const observables: Observable[] = [];
   const cleanup: EvidenceManifest['cleanup'] = [];
   const fail = (stage: CollectionError['stage'], target: string, err: unknown) => {
-    const message = String((err as Error)?.message ?? err);
+    const message = err instanceof Error ? err.message : String(err);
     errors.push({ stage, target, message: redactText(message, secrets).slice(0, 500) });
   };
 
@@ -152,7 +152,7 @@ export function createEvidenceCollector(
       cleanup.push({ label, outcome: 'OK', error: null, at: new Date().toISOString() });
       return true;
     } catch (err) {
-      const error = redactText(String((err as Error)?.message ?? err), secrets).slice(0, 500);
+      const error = redactText(err instanceof Error ? err.message : String(err), secrets).slice(0, 500);
       cleanup.push({ label, outcome: 'FAILED', error, at: new Date().toISOString() });
       return false;
     }
@@ -183,7 +183,12 @@ export function createEvidenceCollector(
     snapshot,
     cleanup: runCleanup,
     observe: (o: Observable) =>
-      observables.push(redactValue({ ...o }, secrets) as Observable),
+      observables.push({
+        expectedSource: redactText(o.expectedSource, secrets),
+        expected: redactText(o.expected, secrets),
+        actual: redactText(o.actual, secrets),
+        anchor: redactText(o.anchor, secrets),
+      }),
     finalize,
   };
 }
