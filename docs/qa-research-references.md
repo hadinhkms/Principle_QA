@@ -161,7 +161,48 @@ Tài liệu toàn diện để xây dựng quy chuẩn kiểm thử (SOP), check
 
 ---
 
-## 5. Nhóm Repo Chiến Lược & Kiến Trúc Kiểm Thử Hệ Thống (System Testing, Chaos & SRE)
+## 5. Design Systems & Interaction Engines
+
+> **Lưu ý phạm vi sử dụng:** Chỉ nghiên cứu **interaction patterns, accessibility (a11y), state machine và cấu trúc trang** (dashboard, data grid, form, workflow). **Không** dùng các dashboard template cũ làm chuẩn code implementation và luôn tôn trọng ranh giới license của từng repository.
+
+### 5.1. [`carbon-design-system/carbon`](https://github.com/carbon-design-system/carbon) & [`alphagov/govuk-frontend`](https://github.com/alphagov/govuk-frontend)
+- **URL Carbon**: https://github.com/carbon-design-system/carbon
+- **URL GOV.UK**: https://github.com/alphagov/govuk-frontend
+- **Trọng tâm**: Enterprise Design System (IBM Carbon) và Government Service Design System (GOV.UK).
+- **Năng lực cốt lõi**:
+  - Carbon: kiến trúc thông tin enterprise, dense data tables, batch actions, navigation và design tokens.
+  - GOV.UK: user-centered form design, xử lý lỗi rõ ràng, phân cấp thông tin và accessibility-first.
+
+### 5.2. [`chakra-ui/zag`](https://github.com/chakra-ui/zag) & [`chakra-ui/ark`](https://github.com/chakra-ui/ark) (Zag.js / Ark UI)
+- **URL Zag.js**: https://github.com/chakra-ui/zag
+- **URL Ark UI**: https://github.com/chakra-ui/ark
+- **Trọng tâm**: State-machine-driven interaction logic độc lập framework (React, Vue, Solid, Svelte).
+- **Năng lực cốt lõi**:
+  - Mô hình hóa hành vi component (Dialog, Select, DatePicker, nested overlays, focus/Escape handling) bằng state machine tường minh.
+
+### 5.3. [`adobe/react-spectrum`](https://github.com/adobe/react-spectrum) (React Aria)
+- **URL**: https://github.com/adobe/react-spectrum
+- **Trọng tâm**: Chuẩn mực accessibility, keyboard interactions, screen reader announcements và internationalization (i18n).
+- **Năng lực cốt lõi**:
+  - Tham chiếu hợp đồng ARIA roles/states, focus restoration và hành vi điều hướng bàn phím cho các control phức tạp.
+
+### 5.4. [`tabler/tabler`](https://github.com/tabler/tabler)
+- **URL**: https://github.com/tabler/tabler
+- **Trọng tâm**: Admin dashboard & page layout patterns (KPI cards, tables, filters, empty states).
+- **Năng lực cốt lõi**:
+  - Tham khảo bố cục màn hình quản trị và tổ chức widget; chỉ học page pattern, không copy markup/template cũ làm chuẩn code.
+
+### 5.5. [`appsmithorg/appsmith`](https://github.com/appsmithorg/appsmith) & [`baidu/amis`](https://github.com/baidu/amis)
+- **URL Appsmith**: https://github.com/appsmithorg/appsmith
+- **URL AMIS**: https://github.com/baidu/amis
+- **Trọng tâm**: Low-code internal tool workflows và JSON schema-driven UI.
+- **Năng lực cốt lõi**:
+  - Appsmith: tổ chức công cụ nội bộ, CRUD workflow và phân quyền hành động.
+  - AMIS: mô tả giao diện bằng JSON schema — hữu ích để thiết kế test dựa trên accessible role/name (`getByRole`, `getByLabel`) thay vì DOM selector dễ gãy.
+
+---
+
+## 6. Nhóm Repo Chiến Lược & Kiến Trúc Kiểm Thử Hệ Thống (System Testing, Chaos & SRE)
 
 Dành cho việc tham khảo kiến trúc kiểm thử toàn diện của các tập đoàn công nghệ lớn (Distributed Systems, Microservices, Resilience, Chaos Engineering):
 
@@ -182,7 +223,7 @@ Dành cho việc tham khảo kiến trúc kiểm thử toàn diện của các t
 
 ---
 
-## 6. Gợi Ý Chọn Nhanh Theo Mục Đích Nghiên Cứu (Quick Recommendation Guide)
+## 7. Gợi Ý Chọn Nhanh Theo Mục Đích Nghiên Cứu (Quick Recommendation Guide)
 
 Khi người dùng đưa ra một yêu cầu cụ thể, ưu tiên tra cứu và đề xuất theo ma trận sau:
 
@@ -207,7 +248,7 @@ Khi người dùng đưa ra một yêu cầu cụ thể, ưu tiên tra cứu và
 
 ---
 
-## 7. Bảng Tra Cứu Nhanh Chi Tiết (Comprehensive Quick Lookup Table)
+## 8. Bảng Tra Cứu Nhanh Chi Tiết (Comprehensive Quick Lookup Table)
 
 | Tên Repository | Link GitHub | Nhóm Phân Loại | Phù hợp nhất khi muốn research... |
 |---|---|---|---|
@@ -229,7 +270,13 @@ Khi người dùng đưa ra một yêu cầu cụ thể, ưu tiên tra cứu và
 | `TheJambo/awesome-testing` | https://github.com/TheJambo/awesome-testing | 4. Bách khoa & Best Practices | Thư viện toàn diện: Functional, Usability, Security, Performance, Load testing. |
 | `ZoranPandovski/awesome-testing-tools` | https://github.com/ZoranPandovski/awesome-testing-tools | 4. Bách khoa & Best Practices | Danh bạ công cụ test automation, performance, API và test management. |
 | `atinfo/awesome-test-automation` | https://github.com/atinfo/awesome-test-automation | 4. Bách khoa & Best Practices | Chuyên sâu về design patterns (POM, Screenplay) và framework kiểm thử cho Web. |
-| `abhivaikar/howtheytest` | https://github.com/abhivaikar/howtheytest | 5. System Testing & Chaos | Case studies thực tế từ Big Tech: Netflix, Uber, Slack về E2E, Contract & Chaos testing. |
-| `kamranahmedse/developer-roadmap` | https://roadmap.sh/qa | 5. System Testing & Chaos | Bản đồ kỹ năng QA chuẩn hóa: Black-box/White-box, CI/CD, Security, Performance. |
-| `dastergon/awesome-sre` | https://github.com/dastergon/awesome-sre | 5. System Testing & Chaos | Nghiên cứu tiêu chuẩn độ tin cậy, observability và vận hành hệ thống phân tán. |
-| `dastergon/awesome-chaos-engineering` | https://github.com/dastergon/awesome-chaos-engineering | 5. System Testing & Chaos | Thiết kế kịch bản giả lập lỗi mạng, sập dịch vụ, fault injection và self-recovery. |
+| `abhivaikar/howtheytest` | https://github.com/abhivaikar/howtheytest | 6. System Testing & Chaos | Case studies thực tế từ Big Tech: Netflix, Uber, Slack về E2E, Contract & Chaos testing. |
+| `kamranahmedse/developer-roadmap` | https://roadmap.sh/qa | 6. System Testing & Chaos | Bản đồ kỹ năng QA chuẩn hóa: Black-box/White-box, CI/CD, Security, Performance. |
+| `dastergon/awesome-sre` | https://github.com/dastergon/awesome-sre | 6. System Testing & Chaos | Nghiên cứu tiêu chuẩn độ tin cậy, observability và vận hành hệ thống phân tán. |
+| `dastergon/awesome-chaos-engineering` | https://github.com/dastergon/awesome-chaos-engineering | 6. System Testing & Chaos | Thiết kế kịch bản giả lập lỗi mạng, sập dịch vụ, fault injection và self-recovery. |
+| `carbon-design-system/carbon` | https://github.com/carbon-design-system/carbon | 5. Design Systems & Engines | Pattern enterprise UX, dense data tables, batch actions, accessibility & design tokens. |
+| `alphagov/govuk-frontend` | https://github.com/alphagov/govuk-frontend | 5. Design Systems & Engines | Pattern form, error handling, phân cấp thông tin và accessibility-first. |
+| `chakra-ui/zag` & `chakra-ui/ark` | https://github.com/chakra-ui/zag | 5. Design Systems & Engines | State machine cho behavior component (overlay, focus, Escape) độc lập framework. |
+| `adobe/react-spectrum` | https://github.com/adobe/react-spectrum | 5. Design Systems & Engines | React Aria: chuẩn ARIA, keyboard interaction, focus restoration và i18n. |
+| `tabler/tabler` | https://github.com/tabler/tabler | 5. Design Systems & Engines | Tham khảo layout admin dashboard & widget patterns (không dùng làm chuẩn code). |
+| `appsmithorg/appsmith` & `baidu/amis` | https://github.com/appsmithorg/appsmith | 5. Design Systems & Engines | Workflow công cụ nội bộ và schema-driven UI (AMIS) phục vụ test theo role/name. |

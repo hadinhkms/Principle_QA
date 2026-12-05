@@ -78,8 +78,9 @@ Skill này không gắn nhãn `BUG`.
 ## Bước 3 — Đánh giá design và flow
 
 Soát theo reference: **mục 4** (10 heuristic Nielsen) và **mục 6** (checklist design: phân cấp
-thị giác, câu chữ, trạng thái, nhất quán, mobile, hành động nguy hiểm). Chỉ ghi điểm có bằng
-chứng cụ thể (frame/màn, bước, nguyên văn chữ, ảnh).
+thị giác, câu chữ, trạng thái, nhất quán, mobile, hành động nguy hiểm); với màn hình quản trị
+hoặc bảng dữ liệu, soát thêm [checklist Dashboard & Admin Flow](references/personas-and-heuristics.md#61-checklist-b%E1%BB%95-sung-cho-dashboard--admin-flow).
+Chỉ ghi điểm có bằng chứng cụ thể (frame/màn, bước, nguyên văn chữ, ảnh).
 
 Agent không có cảm xúc: nhận định "khó hiểu", "rối" phải gắn tín hiệu quan sát được, ví dụ
 "nút chính ghi `Tiếp tục` nhưng thực tế gửi đơn", "6 bước để đổi 1 trường". Ghi cả **điểm

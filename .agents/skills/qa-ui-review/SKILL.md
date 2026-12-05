@@ -42,7 +42,8 @@ pages. State the selected mode and reason; neither mode changes the confirmed-bu
    remains Not verified. Green checks do not replace review of affected UI behavior.
 3. Read changed code and enough dependency context to explain its behavior. Load only
    relevant rubric sections (A layout/content, B mobile/input, C state/interaction,
-   D overlays/stability/motion/themes). Do not dump the entire repository, test output,
+   D overlays/stability/motion/themes, E dashboard/data grid/workflows when reviewing
+   dashboards, data tables, or admin workflows). Do not dump the entire repository, test output,
    DOM, or all screenshots into context. Expand to callers, global CSS, or other sections
    when the evidence requires it; do not impose a file/token cap that hides a defect.
 4. Inspect representative changed states and failure evidence. Use region screenshots
@@ -90,7 +91,7 @@ and retain Not verified. Checkpoints never replace mandatory reruns or final gat
   styles and behavior inherited from component libraries.
 - Review web and React Native using platform-appropriate behavior. Do not apply DOM,
   Tailwind, CSS viewport units, or Safari rules directly to native controls.
-- Read relevant sections of [the 15-point rubric](references/ui-review-rubric.md) in
+- Read relevant sections of [the 19-point rubric](references/ui-review-rubric.md) in
   Quick, and all applicable sections in Full. Distinguish checks outside the selected
   review scope from N/A checks and from in-scope checks left Not verified.
 
@@ -137,6 +138,9 @@ Keep **classification**, **severity**, and **confidence** separate:
   `responsive`, `idempotency`, or other existing capabilities where accurate.
 - Use a focused axe scan where available plus keyboard/focus assertions for relevant
   accessibility flows. The small interactive-name helper is not a WCAG conformance scan.
+- For schema-driven UI (JSON-rendered forms/tables) and Web Components (including
+  shadow DOM), prefer accessible role and name locators (`getByRole`, `getByLabel`) over
+  brittle internal DOM/CSS selectors or generated wrapper classes.
 - Inspect actual helper exports/signatures before use. Existing helpers in
   `playwright/tests/support/ui-checks.ts` cover horizontal overflow, text overflow,
   occlusion, interactive accessible names, responsive integrity, and broken images.

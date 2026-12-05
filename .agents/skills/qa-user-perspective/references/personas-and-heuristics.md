@@ -87,6 +87,14 @@ hưởng tới `P-A11Y`/`P-LOWTECH` mà không có đường vòng (tối đa m�
 | Mobile & chạm | Vùng chạm đủ lớn, hành động chính trong tầm ngón cái, không phụ thuộc hover, bàn phím đúng loại cho trường? |
 | Tiếp cận | Tương phản đủ, thông tin không chỉ truyền bằng màu, icon có nhãn, chữ phóng to không vỡ? |
 
+### 6.1. Checklist bổ sung cho Dashboard & Admin Flow
+
+| Nhóm | Câu hỏi kiểm tra |
+|---|---|
+| Actionability / drill-down | Số liệu KPI/biểu đồ có dẫn thẳng tới danh sách hoặc hành động xử lý tương ứng không, hay người dùng phải tự nhớ rồi sang màn khác lọc lại? |
+| Contextual Continuity | Khi mở chi tiết một dòng (drawer/màn con) rồi quay lại hoặc chuyển trang, bộ lọc, sắp xếp và vị trí cuộn có được giữ nguyên không? |
+| Filter & Bulk Clarity | Bộ lọc đang bật có hiện rõ bằng chip/tóm tắt dễ xoá không? Khi chọn hàng loạt qua nhiều trang, người dùng có biết rõ mình đang tác động lên *các dòng trang này* hay *toàn bộ kết quả lọc* không? |
+
 ## 7. Mẫu viết Expected đề xuất
 
 Viết sao cho BA chép thẳng được thành expected và QA kiểm chứng được:

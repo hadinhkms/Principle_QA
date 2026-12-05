@@ -82,6 +82,30 @@ design choice is not a bug. Use the classification and report rules in the paren
     WCAG AA text contrast is generally 4.5:1, or 3:1 for qualifying large text; evaluate
     non-text contrast separately under its applicable criterion and exceptions.
 
+## E. Dashboard, data grid, and workflows
+
+16. **Dense data tables and bulk actions.** Check sticky headers and pinned columns
+    against topbar/sidebar z-index, and verify horizontal scroll affordances when columns
+    overflow. Check URL or state sync for filter, sort, and pagination; verify whether
+    multi-select state and the bulk action bar persist, clear, or warn across page
+    changes and filter updates. Exercise long text, empty/null cells, and action menus
+    in narrow columns.
+17. **KPI cards, widgets, and data visualization.** Verify each widget handles four
+    independent states: skeleton/loading without layout shift (CLS), empty/zero-data,
+    local error with scoped retry (without blanking sibling widgets), and loaded. Check
+    chart/card tooltips against `overflow: hidden` clipping, extreme numbers
+    (`tabular-nums`, truncation, unit formatting), and non-color-only status/series
+    encoding.
+18. **Permission-driven UI and workflow state.** Check 3-layer consistency across
+    navigation visibility, hidden or disabled actions (with clear reason/tooltip when
+    applicable), and API authorization guards. Verify conditional form fields (reset,
+    validation, and submission of hidden/cleared values) and explicit confirmation with
+    impact summary for destructive bulk actions.
+19. **State-machine and nested overlays.** Check focus restoration after closing a
+    drawer/modal or deleting an active row. Test nested overlays (such as Select,
+    Combobox, or DatePicker inside a Modal or Drawer) to confirm `Escape` and
+    click-outside dismiss only the inner overlay without closing the parent container.
+
 ## Authoritative references
 
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/): use the applicable criteria and exceptions.
