@@ -2,7 +2,7 @@
 
 > **Trạng thái:** ACCEPTED · **Ngày:** 2026-11-02  
 > **Người đề xuất:** Tech Lead & Senior QA Architect · **Phạm vi:** Phase 0 (Task T0.4 & AC-16-P0-3)  
-> **Tham chiếu:** `_Plan_implement/plan-16-testing-professionalization/evidence-contract.md`
+> **Tham chiếu:** `playwright/tests/fixtures/evidence.fixture.ts`, `playwright/tests/support/evidence-collector.ts`, `playwright/tests/support/evidence-reporter.ts`
 
 ---
 

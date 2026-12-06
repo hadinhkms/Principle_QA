@@ -13,6 +13,10 @@ description: >-
 ## Purpose
 Use this skill when a phase targets API contract compliance, schema evolution, async delivery guarantees, idempotency, and eventual consistency across producer/consumer boundaries.
 
+## Progressive Disclosure References
+- **[../qa-system-testing/references/async-verification.md](../qa-system-testing/references/async-verification.md)**: Async delivery, idempotency key, ordering, DLQ, and eventual-consistency verification patterns.
+- **Support helpers (`playwright/tests/support/contract-async-guards.ts`)**: `expectContractSchema`, `expectIdempotentDelivery`, and `expectAsyncDeadlineGuard` (inspect actual parameter signatures before calling).
+
 ## Scope and routing
 - Use this skill for contracts crossing asynchronous producer/consumer boundaries:
   messages/events, compatibility across versions, delivery/retry behavior, ordering,
@@ -61,12 +65,14 @@ Use this skill when a phase targets API contract compliance, schema evolution, a
 - For an existing requirement, run `npm run qa:impact -- <REQ-id>` and
   `npm run qa:gaps` from the target repository root before changing test artifacts.
 - When writing Playwright tests, follow that repository's traceability, fixture,
-  capability-guard, size-limit, and test-data conventions. Do not assume this
+  capability-guard, Rule 14 (reproducibility & dual proof), Rule 15 (code-size budgets
+  in `.github/copilot-instructions.md`), and test-data conventions. Do not assume this
   repository's helpers or paths exist in an external project; inspect its actual
   exports and scripts first.
 - After editing a Playwright spec, run `npm run verify` from its Playwright project.
-  For test-case/traceability edits, run the target repository's matrix and QA checks
-  when available, and report unavailable tools explicitly.
+  For test-case/traceability edits, run `npm run qa:matrix`, `npm run qa:check`,
+  `npm run qa:limits -- --strict`, and `npm test` at the repository root when available,
+  and report unavailable tools explicitly.
 
 ## Output expectation
 Provide:

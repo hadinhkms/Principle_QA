@@ -26,8 +26,8 @@ const {
 } = require('./pr-impact-graph');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
-const REQ_FILE = /^(?:requirements|test-cases)\/(REQ-\d{3})[-.]/;
-const REQ_TAG = /@(REQ-\d{3})\b/g;
+const REQ_FILE = /^(?:requirements|test-cases)\/(REQ-\d{3,})[-.]/;
+const REQ_TAG = /@(REQ-\d{3,})\b/g;
 
 function tagsIn(text) {
   return [...String(text || '').matchAll(REQ_TAG)].map((m) => m[1]);

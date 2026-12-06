@@ -29,11 +29,11 @@
 | **CAP-07** | Journey & Bug Annotation | `Existing` | `playwright/tests/support/evidence.ts:62` | `seed` / `support` | Milestone capture và khoanh khung đỏ vị trí lỗi |
 | **CAP-08** | Automated Accessibility | `Existing` | `playwright/tests/a11y/login.a11y.spec.ts:1` | `own` / `tests` | Quét Axe-core DOM và bàn phím Tab/Enter |
 | **CAP-09** | Mutation & Controlled Probes | `Existing` | `playwright/deep-engine-tests/hm-contracts.spec.ts:1` | `seed` / harness | 8 mutant probes tự kiểm chứng độ nhạy guards |
-| **CAP-10** | Visual Regression Testing | `Proposed` | *Chưa triển khai mã nguồn* (Phase 3) | `seed` / `support` | Cần baseline governance cho `toHaveScreenshot()` |
-| **CAP-11** | Performance & Workload | `Proposed` | *Chưa triển khai mã nguồn* (Phase 4) | `own` / `tools` | Cần spike k6 adapter và chốt SLO với SRE |
-| **CAP-12** | Consumer-Driven Contract | `Partial` | `playwright/tests/support/api-guards.ts:40` | `seed` / `support` | Đã có schema validator; chưa có CDC broker/Pact |
-| **CAP-13** | Evidence Manifest & Receipt | `Partial` | `playwright/tests/support/evidence.ts:91` | `seed` / `support` | Đã có ảnh/log; chưa có manifest schema 5 chiều |
-| **CAP-14** | Independent Bug Reproduce | `Partial` | `.github/copilot-instructions.md:29` (Rule 14) | `ship` (Policy) | Quy tắc 3 bước đã định nghĩa; chưa có runner recipe |
+| **CAP-10** | Visual Regression Testing | `Partial (Opt-in Harness)` | `playwright/visual.config.ts:1`, `playwright/tests/support/visual-assert.ts:1` | `seed` / `support` | Có harness opt-in `visual-{assert,baseline,env}.ts`; baseline từng sản phẩm tự chốt |
+| **CAP-11** | Performance & Workload | `Partial (Opt-in Local Harness)` | `playwright/tests/support/perf-{profile,metrics,loadgen,compare}.ts:1`, `playwright/deep-engine-tests/performance-adapter.spec.ts:1` | `seed` / `support` | Có local harness opt-in; chưa gắn SLO/k6 của từng sản phẩm |
+| **CAP-12** | Consumer-Driven Contract | `Partial` | `playwright/tests/support/contract-async-guards.ts:1`, `playwright/deep-engine-tests/api-contract-async.spec.ts:1` | `seed` / `support` | Đã có schema/async contract guards; chưa có CDC broker/Pact |
+| **CAP-13** | Evidence Manifest & Receipt | `Existing` | `playwright/tests/support/evidence-collector.ts:1`, `playwright/tests/support/evidence-reporter.ts:1`, `playwright/tests/fixtures/evidence.fixture.ts:1` | `seed` / `support` | Đủ manifest schema 5 chiều, redaction, SHA-256 và multi-runner receipt |
+| **CAP-14** | Independent Bug Reproduce | `Existing` | `playwright/tests/support/evidence-reporter.ts:1`, `.github/copilot-instructions.md:29` (Rule 14) | `ship` / `seed` | Quy tắc tái hiện 2/3 lần, đối chiếu before/after và dual-proof đã kiểm chứng |
 | **CAP-15** | Skills Catalog Gate | `Existing` | `tools/skills/index.js:1` (Plan 19 P3) | `ship` (Hub) | `npm run skills:check` kiểm frontmatter, links, scripts, helper APIs |
 | **CAP-16** | AI / Visual Browser Agent | `Opt-in` | `.agents/skills/qa-exploratory/SKILL.md:1` | `ship` (Policy) | Chỉ chạy ở chế độ exploratory/opt-in; không bắt buộc trên CI mặc định |
 

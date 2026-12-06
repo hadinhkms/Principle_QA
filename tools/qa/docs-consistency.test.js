@@ -319,3 +319,33 @@ test('P5-W4-01: 7 quyết định chính sách Đợt 4 & Rule 15 mặc định 
   assert.match(uiReview, /Q-001/);
   assert.match(uiReview, /Pass \/ Risk \/ Fail \/ Not verified \/ N\/A/);
 });
+
+test('AC-P2-04: docs/ (ship) không có broken relative link và không trỏ vào _Plan_implement/ (own)', () => {
+  const docsDir = path.join(ROOT, 'docs');
+  const docFiles = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith('.md')) docFiles.push(full);
+    }
+  };
+  walk(docsDir);
+
+  for (const file of docFiles) {
+    const relFile = path.relative(ROOT, file).replace(/\\/g, '/');
+    const raw = fs.readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '');
+
+    for (const [, targetRaw] of raw.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+      const target = targetRaw.split('#')[0].trim();
+      if (!target || /^(https?:|mailto:|#)/.test(target)) continue;
+      assert.doesNotMatch(
+        target,
+        /(?:^|\/)_Plan_implement(?:\/|$)/,
+        `${relFile} (ship) không được link tới _Plan_implement/ (own): "${targetRaw}"`,
+      );
+      const resolved = path.resolve(path.dirname(file), target);
+      assert.ok(fs.existsSync(resolved), `${relFile}: broken relative link "${targetRaw}"`);
+    }
+  }
+});

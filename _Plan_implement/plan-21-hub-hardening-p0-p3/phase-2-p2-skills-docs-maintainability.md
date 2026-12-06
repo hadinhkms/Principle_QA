@@ -1,6 +1,6 @@
 # Phase 2 — P2 Skills, Docs Drift & Tools Maintainability
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `GATE2_LOCKED / READY_FOR_EXECUTION`  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DONE`  
 > **Tác giả Nghiệp vụ:** `@principal-ba` · **Tác giả Kỹ thuật:** `@tl` · Research Gate: R0 Không áp dụng (L2)  
 > **Cấp độ:** `L2` · **Ưu tiên:** `P2` · **Phụ thuộc:** Phase 1
 
@@ -117,11 +117,11 @@
 ---
 
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
-- [ ] `T2.1`..`T2.4` hoàn tất; 0 broken link trong `docs/` và `.agents/skills/`.
-- [ ] `npm run skills:check`, `npm test`, `npm run qa:check`, `npm run qa:limits -- --strict` exit `0`.
-- [ ] `cd playwright && npm run verify` exit `0`.
-- [ ] `sources-req-tc.js` ≤ 195L (< 200L); mọi file chạm tuân thủ Rule 15.
-- [ ] Đính kèm Evidence Block 5 yếu tố tại mục `§I`.
+- [x] `T2.1`..`T2.4` hoàn tất; 0 broken link trong `docs/` và `.agents/skills/`.
+- [x] `npm run skills:check`, `npm test`, `npm run qa:check`, `npm run qa:limits -- --strict` exit `0`.
+- [x] `cd playwright && npm run verify` exit `0`.
+- [x] `sources-req-tc.js` ≤ 195L (< 200L); mọi file chạm tuân thủ Rule 15.
+- [x] Đính kèm Evidence Block 5 yếu tố tại mục `§I`.
 
 ---
 
@@ -132,4 +132,10 @@
 ---
 
 ## I. Bằng Chứng Thực Nghiệm (Evidence Block)
-_(Điền khi thực thi hoàn tất)_
+1. **Exact Commands:** `npm run qa:ci` (`npm test` + `qa:check` + `qa:matrix:check`) · `cd playwright && npm run verify`
+2. **Exit Codes:** `0` · `0`
+3. **Quantitative Metrics:** `npm test`: `309/309` pass (`11.72s`); `qa:limits --strict`: `202` files pass (`sources-req-tc.js`: `194L`); `skills:check`: `9` skills / `36` files pass; `playwright verify`: `58` tests listed, `0` lint/typecheck errors
+4. **Terminal Output Snippet:**
+   - `ℹ tests 309 | ℹ pass 309 | ℹ fail 0 | ℹ duration_ms 11716.3643`
+   - `QA Code Limits — quét 202 file trong "playwright, tools" ✓ Tất cả file automation đều nằm trong ngưỡng an toàn`
+5. **Git Revision & Working Tree:** `ca8891253210e23c786d5e2c530553bb92863267` (`hadinhkms/mizuchi`, Phase 2 changes ready to commit)

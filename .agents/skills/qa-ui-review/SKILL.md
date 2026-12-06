@@ -145,7 +145,11 @@ Keep **classification**, **severity**, and **confidence** separate:
   `playwright/tests/support/ui-checks.ts` cover horizontal overflow, text overflow,
   occlusion, interactive accessible names, responsive integrity, and broken images.
   They do not alone establish full accessibility, correct contrast, focus behavior,
-  mobile keyboard behavior, or motion quality. Add focused assertions where needed.
+  mobile keyboard behavior, or motion quality. Add focused assertions where needed:
+  use `playwright/tests/support/a11y-flows.ts` (`checkDialogFocus`, `checkFormErrors`,
+  `checkReflow`, `expectA11yFlow`) and `playwright/tests/support/a11y-screenshot-pair.ts`
+  (`captureA11yScreenshotPair`), and opt-in visual regression via `playwright/tests/support/visual-*.ts`
+  and `playwright/visual.config.ts` (`npm run test:visual`) when visual baselines are configured.
 - Use `deep-guards.ts` for relevant async resilience/idempotency scenarios and
   `captureAnnotatedBugEvidence` from `evidence.ts` for confirmed visual bugs, following
   their actual interfaces. Import test fixtures as required by the workspace.

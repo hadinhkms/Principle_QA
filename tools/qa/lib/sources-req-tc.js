@@ -6,6 +6,9 @@ const {
   RE_TC_HEADING,
   RE_ID_NEAR_MISS,
   RE_ID_CANONICAL,
+  RE_REQ_ID,
+  RE_TC_ID,
+  RE_TC_ID_GLOBAL,
 } = require('./sources-constants');
 const {
   readText,
@@ -49,7 +52,7 @@ function loadRequirements(root, options = {}) {
         invalid: cells[2] || '',
         boundary: cells[3] || '',
         expected: cells[4] || '',
-        testCases: (cells[5] || '').match(/TC-\d{3}/g) || [],
+        testCases: (cells[5] || '').match(RE_TC_ID_GLOBAL) || [],
       }));
 
     let pageExposure = null;
@@ -135,7 +138,7 @@ function loadTestCases(root, options = {}) {
 
     for (const cells of tableRowsUnder(lines, /^##\s+Traceability/i)) {
       const [reqId, acId, tcId, automation, spec, priority] = cells;
-      if (!/^REQ-\d{3}$/.test(reqId || '')) {
+      if (!RE_REQ_ID.test(reqId || '')) {
         const looksLikeData =
           /^req[-_ ]?\d+/i.test(reqId || '') || /^tc[-_]?\d+/i.test(tcId || '');
         if (looksLikeData) nearMisses.push({ raw: `${reqId} | ${tcId}`, file: rel });
@@ -155,7 +158,7 @@ function loadTestCases(root, options = {}) {
     }
 
     for (const cells of tableRowsUnder(lines, /Case không automation/i)) {
-      const m = (cells[0] || '').match(/TC-\d{3}/);
+      const m = (cells[0] || '').match(RE_TC_ID);
       if (m && (cells[1] || '').trim()) noAutomationReasons.add(m[0]);
     }
 

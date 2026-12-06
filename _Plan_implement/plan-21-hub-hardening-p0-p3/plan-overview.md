@@ -58,7 +58,7 @@
 |---|---|:---:|---|---|:---:|
 | 0 | [phase-0-p0-blocker.md](phase-0-p0-blocker.md) | P0 | — | `@principal-ba` / `@tl` | `DONE` |
 | 1 | [phase-1-p1-tools-playwright.md](phase-1-p1-tools-playwright.md) | P1 | Phase 0 | `@principal-ba` / `@tl` | `DONE` |
-| 2 | [phase-2-p2-skills-docs-maintainability.md](phase-2-p2-skills-docs-maintainability.md) | P2 | Phase 1 | `@principal-ba` / `@tl` | `LOCKED` |
+| 2 | [phase-2-p2-skills-docs-maintainability.md](phase-2-p2-skills-docs-maintainability.md) | P2 | Phase 1 | `@principal-ba` / `@tl` | `DONE` |
 | 3 | [phase-3-p3-handoffs-deps.md](phase-3-p3-handoffs-deps.md) | P3 | Phase 2 | `@principal-ba` / `@tl` | `LOCKED` |
 
 ```text

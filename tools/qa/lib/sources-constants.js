@@ -2,11 +2,15 @@
 
 // Nới khuôn heading: chấp nhận ##..#####, và dấu ngăn là `:` `-` `–` `—` hoặc không có.
 // `\s{0,3}` và `#{2,6}`: CommonMark cho phép heading thụt lề tới 3 dấu cách và tới cấp 6.
-const RE_AC_HEADING = /^\s{0,3}#{2,6}\s*(AC-\d{3})\b\s*[:\-–—]?\s*(.*?)\s*$/;
-const RE_TC_HEADING = /^\s{0,3}#{2,6}\s*(TC-\d{3})\b\s*[:\-–—]?\s*(.*?)\s*$/;
-const RE_ID_NEAR_MISS = /^\s{0,3}#{2,6}\s*((?:AC|TC|REQ)[-_]?\d{1,4})\b/i;
-const RE_ID_CANONICAL = /^(AC|TC|REQ)-\d{3}$/;
-const RE_TC_AC_TITLE = /^(TC-\d{3})\s*-\s*(AC-\d{3})\b/;
+const RE_AC_HEADING = /^\s{0,3}#{2,6}\s*(AC-\d{3,})\b\s*[:\-–—]?\s*(.*?)\s*$/;
+const RE_TC_HEADING = /^\s{0,3}#{2,6}\s*(TC-\d{3,})\b\s*[:\-–—]?\s*(.*?)\s*$/;
+const RE_ID_NEAR_MISS = /^\s{0,3}#{2,6}\s*((?:AC|TC|REQ)[-_]?\d+)\b/i;
+const RE_ID_CANONICAL = /^(AC|TC|REQ)-\d{3,}$/;
+const RE_TC_AC_TITLE = /^(TC-\d{3,})\s*-\s*(AC-\d{3,})\b/;
+const RE_REQ_ID = /^REQ-\d{3,}$/;
+const RE_TC_ID = /TC-\d{3,}/;
+const RE_TC_ID_GLOBAL = /TC-\d{3,}/g;
+const RE_REQ_TAG = /^@?REQ-\d{3,}$/;
 const RE_SETUP_FILE = /\.setup\.(spec\.)?[jt]sx?$/;
 
 const AUTOMATION_ALIASES = new Map([
@@ -93,7 +97,7 @@ const PLAYWRIGHT_SAFE_CALL_WHITELIST = new Set([
   'locator', 'getByRole', 'getByText', 'getByLabel', 'getByPlaceholder',
   'getByAltText', 'getByTitle', 'getByTestId', 'frameLocator', 'frame', 'frames',
   'mainFrame', 'contentFrame', 'ownerFrame', 'first', 'last', 'nth', 'filter',
-  'and', 'or', ' describe',
+  'and', 'or', 'describe',
   'click', 'dblclick', 'tap', 'fill', 'type', 'press', 'pressSequentially',
   'clear', 'check', 'uncheck', 'setChecked', 'selectOption', 'setInputFiles',
   'focus', 'blur', 'hover', 'dragTo', 'scrollIntoViewIfNeeded', 'dispatchEvent',
@@ -157,6 +161,10 @@ module.exports = {
   RE_ID_NEAR_MISS,
   RE_ID_CANONICAL,
   RE_TC_AC_TITLE,
+  RE_REQ_ID,
+  RE_TC_ID,
+  RE_TC_ID_GLOBAL,
+  RE_REQ_TAG,
   RE_SETUP_FILE,
   AUTOMATION_ALIASES,
   ASYNC_MATCHERS,

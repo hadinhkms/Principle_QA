@@ -334,17 +334,42 @@ id: REQ-001
 
 ### ac-005: viết thường
 
-### AC-0012: bốn chữ số
+### AC-12: hai chữ số
 `;
   withRepo({ 'requirements/a.md': text }, (root) => {
     const [req] = loadRequirements(root);
     assert.deepEqual(req.acs.map((a) => a.id), ['AC-001'], 'chỉ mã đúng quy ước mới thành AC');
     assert.deepEqual(
       req.nearMisses.map((n) => n.raw),
-      ['AC-8', 'AC_012', 'ac-005', 'AC-0012'],
+      ['AC-8', 'AC_012', 'ac-005', 'AC-12'],
       'bốn mã hỏng phải được nêu tên để commands.js bắn dinh-danh-sai-quy-uoc',
     );
     assert.equal(req.nearMisses[0].line, lineOf(text, '### AC-8:'), 'nearMiss cũng phải trỏ đúng dòng thật');
+  });
+});
+
+test('loadRequirements & loadTestCases: hỗ trợ mã >= 4 chữ số (REQ-1000, AC-1000, TC-1000)', () => {
+  withRepo({
+    'requirements/REQ-1000-big.md': '---\nid: REQ-1000\n---\n\n### AC-1000: bốn chữ số hợp lệ\n',
+    'test-cases/REQ-1000-big.md': [
+      '## Traceability',
+      '| Requirement | Acceptance criterion | Test case | Automation | Spec | Priority |',
+      '|---|---|---|---|---|---|',
+      '| REQ-1000 | AC-1000 | TC-1000 | Yes | playwright/tests/big.spec.ts | P1 |',
+      '',
+      '### TC-1000: bốn chữ số',
+      '- **Capabilities**: boundary',
+    ].join('\n'),
+  }, (root) => {
+    const [req] = loadRequirements(root);
+    assert.equal(req.id, 'REQ-1000');
+    assert.deepEqual(req.acs.map((a) => a.id), ['AC-1000']);
+    assert.equal(req.nearMisses.length, 0);
+    const tc = loadTestCases(root);
+    assert.equal(tc.links.length, 1);
+    assert.equal(tc.links[0].reqId, 'REQ-1000');
+    assert.equal(tc.links[0].tcId, 'TC-1000');
+    assert.equal(tc.details[0].tcId, 'TC-1000');
   });
 });
 

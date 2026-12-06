@@ -51,7 +51,7 @@ function checkRequirementsGaps({
         kind: 'dinh-danh-sai-quy-uoc',
         where: `${req.file}:${nm.line}`,
         message: `"${nm.raw}" trông giống mã định danh nhưng sai quy ước (đúng: AC-001, TC-001).`,
-        action: 'Sửa về đúng 3 chữ số, nếu không mục này vô hình với mọi báo cáo.',
+        action: 'Sửa về tối thiểu 3 chữ số (vd: AC-001, TC-1000), nếu không mục này vô hình với mọi báo cáo.',
       });
     }
 

@@ -23,6 +23,8 @@ This skill provides an end-to-end methodology for designing, automating, and aud
 Load these reference guides when designing test cases or writing Playwright API specs:
 - **[references/api-deep-testing-checklist.md](references/api-deep-testing-checklist.md)**: Deep API Test Matrix covering OWASP API Security Top 10, HTTP status & error contract semantics, EP/BVA & injection payloads, concurrency/race conditions, and pagination/filtering edge cases.
 - **[references/playwright-api-patterns.md](references/playwright-api-patterns.md)**: Ready-to-use Playwright TypeScript templates (`APIRequestContext`, `ApiClient`, Read-After-Write, Read-After-Reject, BOLA/IDOR, Mass Assignment, Race Condition `Promise.all`, and Hybrid API+UI specs) that strictly pass `eslint` and `tools/qa`.
+- **[references/standin-mock-pattern.md](references/standin-mock-pattern.md)**: Isolated HAR replay mocking with `playwright/tests/support/har-standin-server.ts`.
+- **[../../../docs/security-test-matrix.md](../../../docs/security-test-matrix.md)**: Workspace security test matrix (OWASP coverage & auth/authz boundaries).
 
 ---
 
@@ -36,7 +38,7 @@ Load these reference guides when designing test cases or writing Playwright API 
    npm run qa:gaps
    npm run qa:limits
    ```
-   Always read the target repository's `AGENTS.md` and `.github/copilot-instructions.md` before modifying `requirements/`, `test-cases/`, or `playwright/tests/`. In this workspace, Rule 15 sets ceilings of `Util/Helper ≤ 150` and `Service ≤ 200` (outside `tests/`), `Module ≤ 250` (Page Object, Fixture and `ApiClient` inside `tests/`), and `Test/Spec ≤ 800`; its 80% warning points are `120/160/200/640`. Keep new or expanded files below the warning point.
+   Always read the target repository's `AGENTS.md` and `.github/copilot-instructions.md` before modifying `requirements/`, `test-cases/`, or `playwright/tests/`. Follow Rule 15 in [`.github/copilot-instructions.md`](../../../.github/copilot-instructions.md) as the single source of truth for file line ceilings, 80% warning thresholds, and proactive file splitting.
    For asynchronous producer-consumer contracts, schema evolution, retries, ordering, replay, and DLQ behavior, also use [qa-contract-testing](../qa-contract-testing/SKILL.md).
 
 2. **Configure Canonical Metadata in `requirements/REQ-xxx-*.md`**:
@@ -155,4 +157,3 @@ After creating or updating requirements, test cases, or API specs, run the verif
    npm test
    ```
    *(Must result in 0 `blocker` and 0 `major` findings, all created/edited files strictly within code-size budgets, clean Hub/Project boundary, and 100% passing unit tests. In external repos without `tools/qa`, use the repository's documented audit tool if available. If an organization-specific audit script is configured, resolve its actual location from the environment or project configuration rather than assuming a fixed drive path. If no audit tool is available, report that limitation and verify changed-file limits manually.)*
-   - For isolated HAR replay mocking, see `references/standin-mock-pattern.md` and `playwright/tests/support/har-standin-server.ts`.

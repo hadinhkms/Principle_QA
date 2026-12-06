@@ -3,10 +3,10 @@
 ## Mô hình
 
 ```
-        Hub (_Automation-Project)
-        build dashboard + prompt + tooling
+        QA Hub (Principle_QA) — tách biệt khỏi _Automation-Project
+        chuẩn hoá skills + prompts/rules + tooling kiểm chứng
                     |
-                    | sync một chiều
+                    | sync một chiều (qua script của consumer / orchestrator)
                     v
    +----------------+----------------+
    |                |                |
@@ -41,7 +41,7 @@ không thể ở nhóm `ship`.**
 
 ### 1. Ở Hub — chặn lúc sync
 
-`scripts/lib/sync-manifest.js` (nguồn dùng chung của `sync-satellites.js` và
+`Principle_QA` giữ chuẩn QA (`ship`), bản khởi tạo (`seed`) và `sync-manifest.json`, tách biệt hoàn toàn với repo orchestrator/dashboard ngoài Hub (như `_Automation-Project`). Ở phía repo đồng bộ, `scripts/lib/sync-manifest.js` (nguồn dùng chung của `sync-satellites.js` và
 `pre-sync-drift.js`) có `FORBIDDEN_SYNC_MODULES` và ném lỗi nếu ai đó vô tình
 thêm thư mục business vào danh sách sync:
 
@@ -80,8 +80,8 @@ business bị ghi đè sau vài tháng.
 
 ## Điều chưa làm được
 
-- **Chưa có cơ chế `seed` thật.** Hub hiện chỉ có `MODULES_TO_SYNC` (luôn ghi đè). Muốn
-  nhóm `seed` hoạt động đúng thì `sync-satellites.js` cần thêm chế độ "copy nếu thiếu".
-  Hiện tại nhóm `seed` mới chỉ là khai báo ý định, chưa được máy thi hành.
-- **Đường về từ project lên Hub vẫn cụt.** Project học được gì không gửi ngược lên được;
-  sync là một chiều.
+- **Thực thi `seed` (copy-if-missing) phụ thuộc repo đồng bộ bên ngoài.** Trong `Principle_QA`,
+  `sync-manifest.json` đã phân rõ `ship` / `seed` / `own` và `npm run qa:boundary` kiểm tra
+  chặt; việc chạy chế độ "copy nếu thiếu" nằm ở script đồng bộ của repo consumer / `_Automation-Project`.
+- **Đường về từ project lên Hub vẫn thủ công.** Bài học từ dự án đích được đề xuất qua
+  `qa:learn` và PR vào `Principle_QA`; sync tự động vẫn là một chiều.

@@ -125,7 +125,7 @@ export default tseslint.config(
         {
           // Traceability REQ -> AC -> TC -> script.
           selector:
-            "CallExpression[callee.name='test'] > Literal:first-child[value!=/^TC-[0-9]{3}/]",
+            "CallExpression[callee.name='test'] > Literal:first-child[value!=/^TC-[0-9]{3,}/]",
           message: 'Test title phải bắt đầu bằng mã TC-xxx để trace về test case.',
         },
         {

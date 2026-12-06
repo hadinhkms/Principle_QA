@@ -108,6 +108,8 @@ Requirement im lặng về hành vi → không tự bịa Expected result: tạo
   Ảnh bug chụp bằng `captureAnnotatedBugEvidence` được đính vào Playwright report; không tự lưu
   vào thư mục `evidence/` riêng. Không ghi `Yes`/`No`/`Có`/`manual` trong bảng kết quả (công cụ
   truy vết đọc các giá trị này).
+  - **Evidence fixture (opt-in):** Với spec cần thu thập evidence bundle tự động, dùng fixture
+    `evidence` từ `playwright/tests/fixtures/evidence.fixture.ts` (đã gộp sẵn trong `test-fixtures.ts`).
 - Sau khi sửa test case hoặc traceability, chạy `npm run qa:matrix` rồi
   `npm run qa:check` tại root nếu các script có sẵn; không được phát sinh finding
   mới mức `major` trở lên.

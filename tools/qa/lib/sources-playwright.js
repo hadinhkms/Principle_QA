@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { RE_TC_AC_TITLE, RE_SETUP_FILE, ASYNC_MATCHERS } = require('./sources-constants');
+const { RE_TC_AC_TITLE, RE_SETUP_FILE, RE_REQ_TAG, ASYNC_MATCHERS } = require('./sources-constants');
 const { readText } = require('./sources-markdown');
 const { extractTestCallbackBody } = require('./sources-callback');
 const { extractVerifiedHelperImports } = require('./sources-imports');
@@ -111,7 +111,7 @@ function loadAutomatedTests(root, options = {}) {
         inspection = inspectSpecSource(fileLines, spec.line, options);
       }
 
-      const reqTag = tags.find((t) => /^@?REQ-\d{3}$/.test(t));
+      const reqTag = tags.find((t) => RE_REQ_TAG.test(t));
       const reqId = reqTag ? (reqTag.startsWith('@') ? reqTag.slice(1) : reqTag) : null;
 
       tests.push({
