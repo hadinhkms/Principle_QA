@@ -29,6 +29,7 @@
     "deep-engine-tests/**/*.ts",
     "playwright.config.ts",
     "deep-engine.config.ts",
+    "visual.config.ts",
     "eslint.config.mjs"
   ],
   "exclude": ["node_modules", "playwright-report", "test-results"]

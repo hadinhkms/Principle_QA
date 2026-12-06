@@ -71,3 +71,49 @@ test('against the real repo, page objects behind test-fixtures select REQ-001', 
     assert.deepEqual(impactedReqs([file], repoIo()), ['REQ-001'], file);
   }
 });
+
+test('resolves tsconfig path aliases (@pages/*, @fixtures/*, @support/*, @data/*, @api/*)', () => {
+  const tsconfig = JSON.stringify({
+    compilerOptions: {
+      baseUrl: '.',
+      paths: {
+        '@fixtures/*': ['./tests/fixtures/*'],
+        '@pages/*': ['./tests/pages/*'],
+        '@api/*': ['./tests/api/*'],
+        '@data/*': ['./tests/data/*'],
+        '@support/*': ['./tests/support/*'],
+      },
+    },
+  });
+  const aliasFiles = {
+    'playwright/tsconfig.json': tsconfig,
+    'playwright/tests/auth/a.spec.ts':
+      "import { test } from '@fixtures/app';\ntest.describe('a', { tag: '@REQ-011' }, () => {});",
+    'playwright/tests/fixtures/app.ts': "import { PageA } from '@pages/page-a';",
+    'playwright/tests/pages/page-a.ts': "import { apiCall } from '@api/client';",
+    'playwright/tests/api/client.ts': "import { cfg } from '@support/cfg';",
+    'playwright/tests/support/cfg.ts': "import { seed } from '@data/seed';",
+    'playwright/tests/data/seed.ts': 'export const seed = 1;',
+  };
+  const aliasIo = {
+    readFile: (p) => aliasFiles[p] ?? null,
+    listFiles: () => Object.keys(aliasFiles).filter((k) => k.endsWith('.ts')),
+  };
+  assert.deepEqual(impactedReqs(['playwright/tests/data/seed.ts'], aliasIo), ['REQ-011']);
+});
+
+test('resolves barrel index.ts imports, custom qa.config.json projectDir and circular imports', () => {
+  const customFiles = {
+    'qa.config.json': JSON.stringify({ projectDir: 'e2e' }),
+    'e2e/tests/orders/order.spec.ts':
+      "import { helper } from '../support';\ntest.describe('o', { tag: '@REQ-022' }, () => {});",
+    'e2e/tests/support/index.ts': "export * from './cycle-a';",
+    'e2e/tests/support/cycle-a.ts': "import { b } from './cycle-b'; export const helper = b;",
+    'e2e/tests/support/cycle-b.ts': "import { helper } from './cycle-a'; export const b = helper;",
+  };
+  const customIo = {
+    readFile: (p) => customFiles[p] ?? null,
+    listFiles: () => Object.keys(customFiles).filter((k) => k.endsWith('.ts')),
+  };
+  assert.deepEqual(impactedReqs(['e2e/tests/support/cycle-b.ts'], customIo), ['REQ-022']);
+});

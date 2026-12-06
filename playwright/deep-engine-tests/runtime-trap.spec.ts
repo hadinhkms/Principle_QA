@@ -244,4 +244,48 @@ test.describe('Phase 1 - Runtime Bug-Trap Fixture (HM-01 & HM-02)', () => {
     expect(missingErrorCaught).toBe(true);
     expectNoConsoleOrPageError(runtimeTrap);
   });
+
+  test('HM-91 - expectExpectedError allowance expires after action completes', async ({ page, runtimeTrap }) => {
+    await expectExpectedError(
+      runtimeTrap,
+      {
+        source: 'console.error',
+        pattern: 'temporary-probe',
+        reason: 'Scoped negative action allowance',
+      },
+      async () => {
+        await page.evaluate(() => console.error('temporary-probe'));
+      },
+    );
+    await page.evaluate(() => console.error('temporary-probe'));
+    await runtimeTrap.flushBrowserQueue();
+    expect(runtimeTrap.records.filter((r) => r.message.includes('temporary-probe'))).toHaveLength(2);
+    expect(runtimeTrap.getUnexpectedRecords()).toHaveLength(1);
+    runtimeTrap.allow({ source: '*', pattern: /.*/, reason: 'HM-91 verified and acknowledged' });
+  });
+
+  test('HM-92 - critical fetch abort to favicon must still be recorded', async ({ page, runtimeTrap }) => {
+    await page.route('https://harness.local/**', async (route) => {
+      if (route.request().url().endsWith('/favicon.ico')) await route.abort('aborted');
+      else await route.fulfill({ contentType: 'text/html', body: '<main>Review</main>' });
+    });
+    await page.goto('https://harness.local/');
+    await page.evaluate(async () => {
+      await fetch('/favicon.ico').catch(() => undefined);
+    });
+    await runtimeTrap.flushBrowserQueue();
+    const failures = runtimeTrap.records.filter((r) => r.source === 'requestfailed' && r.resourceType === 'fetch');
+    runtimeTrap.allow({ source: '*', pattern: /.*/, reason: 'HM-92 verified and acknowledged' });
+    expect(failures).toHaveLength(1);
+  });
+
+  test('HM-93 - console error prefix cannot silently bypass runtime trap', async ({ page, runtimeTrap }) => {
+    await page.evaluate(() =>
+      console.error('Failed to load resource: the server responded with a status of custom-app-failure'),
+    );
+    await runtimeTrap.flushBrowserQueue();
+    const failures = runtimeTrap.records.filter((r) => r.source === 'console.error');
+    runtimeTrap.allow({ source: '*', pattern: /.*/, reason: 'HM-93 verified and acknowledged' });
+    expect(failures).toHaveLength(1);
+  });
 });

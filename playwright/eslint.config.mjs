@@ -74,6 +74,7 @@ export default tseslint.config(
       'deep-engine-tests/**/*.ts',
       'playwright.config.ts',
       'deep-engine.config.ts',
+      'visual.config.ts',
     ],
     languageOptions: {
       parserOptions: { project: './tsconfig.json', tsconfigRootDir: import.meta.dirname },

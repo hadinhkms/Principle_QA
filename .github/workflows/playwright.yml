@@ -112,21 +112,13 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: npm
           cache-dependency-path: playwright/package-lock.json
-      - name: Unit test cho tools (100% PASS)
-        run: npm test
-      - name: Kiểm tra chất lượng bộ Skills (.agents/skills)
-        run: npm run skills:check
-      - name: Kiểm tra tính cập nhật của ma trận truy vết (Matrix Freshness)
-        run: node tools/qa matrix && git diff --exit-code test-cases/traceability.md
       - name: Install Playwright deps (cần cho --list)
         working-directory: playwright
         run: npm ci
-      - name: Kiểm tra ranh giới Hub <-> Project
-        run: node tools/boundary
       - name: Coverage report
         run: node tools/qa coverage
-      - name: Fail nếu traceability mục, có gap nghiêm trọng hoặc vượt giới hạn dòng
-        run: node tools/boundary --strict && node tools/qa drift --strict && node tools/qa gaps --strict && node tools/qa/limits --strict
+      - name: Run QA CI gate (unit test, boundary, drift, gaps, limits, skills, matrix freshness)
+        run: npm run qa:ci
 
   e2e:
     name: E2E (shard ${{ matrix.shard }}/2)

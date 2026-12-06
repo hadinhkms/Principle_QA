@@ -5,6 +5,31 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
 /**
+ * Tìm đường dẫn CLI JS của `@playwright/test` trong `projectDir` để gọi trực tiếp qua `process.execPath`
+ * (tránh `npx` và `shell: true` gây cảnh báo Node 24 DEP0190).
+ */
+function resolvePlaywrightCli(projectDir) {
+  try {
+    const pkgJsonPath = require.resolve('@playwright/test/package.json', { paths: [projectDir] });
+    const pkg = JSON.parse(fs.readFileSync(pkgJsonPath, 'utf8'));
+    const binRel = typeof pkg.bin === 'string' ? pkg.bin : pkg.bin && pkg.bin.playwright;
+    if (binRel) {
+      const resolved = path.resolve(path.dirname(pkgJsonPath), binRel);
+      if (fs.existsSync(resolved)) return resolved;
+    }
+  } catch {
+    // Fallback xuống node_modules/@playwright/test/cli.js bên dưới
+  }
+
+  const fallback = path.join(projectDir, 'node_modules', '@playwright', 'test', 'cli.js');
+  if (fs.existsSync(fallback)) return fallback;
+
+  throw new Error(
+    `Không tìm thấy CLI @playwright/test trong "${projectDir}" — hãy cài dependency (npm ci) trước khi chạy.`,
+  );
+}
+
+/**
  * Chạy `playwright test --list --reporter=json` hoặc parse `options.listJson`.
  */
 function fetchPlaywrightListJson(root, options = {}) {
@@ -32,21 +57,25 @@ function fetchPlaywrightListJson(root, options = {}) {
     };
   }
 
-  const useShell = process.platform === 'win32';
+  let cliPath;
+  try {
+    cliPath = resolvePlaywrightCli(projectDir);
+  } catch (err) {
+    return { json: null, rel, project, error: err.message };
+  }
+
   const args = [
-    'playwright', 'test', '--list', '--reporter=json',
+    cliPath, 'test', '--list', '--reporter=json',
     `--project=${project}`, '--pass-with-no-tests',
   ];
-  const argv = useShell ? args.map((a) => (/\s/.test(a) ? `"${a}"` : a)) : args;
 
   let raw;
   try {
-    raw = execFileSync('npx', argv, {
+    raw = execFileSync(process.execPath, args, {
       cwd: projectDir,
       encoding: 'utf8',
       maxBuffer: 32 * 1024 * 1024,
       stdio: ['ignore', 'pipe', 'pipe'],
-      shell: useShell,
     });
   } catch (err) {
     return {
@@ -66,4 +95,4 @@ function fetchPlaywrightListJson(root, options = {}) {
   }
 }
 
-module.exports = { fetchPlaywrightListJson };
+module.exports = { fetchPlaywrightListJson, resolvePlaywrightCli };

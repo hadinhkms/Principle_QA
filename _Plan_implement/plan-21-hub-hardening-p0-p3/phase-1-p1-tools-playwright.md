@@ -1,6 +1,6 @@
 # Phase 1 — P1 Tools, Playwright & CI Gate Hardening
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `GATE2_LOCKED / READY_FOR_EXECUTION`  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DONE`  
 > **Tác giả Nghiệp vụ:** `@principal-ba` · **Tác giả Kỹ thuật:** `@tl` · Research Gate: R0 Không áp dụng (L2)  
 > **Cấp độ:** `L2` · **Ưu tiên:** `P1` · **Phụ thuộc:** Phase 0
 
@@ -115,11 +115,11 @@
 ---
 
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
-- [ ] `T1.1`..`T1.5` hoàn tất; mọi file mới/sửa đạt ngân sách dòng Rule 15 (`npm run qa:limits -- --strict` exit `0`).
-- [ ] `npm test` exit `0` (gồm `sources-playwright-list.test.js` và `pr-impact.test.js`).
-- [ ] `npm run qa:check` và `npm run qa:ci` exit `0`.
-- [ ] `cd playwright && npm run verify` và `cd playwright && npm run test:deep-engine` exit `0`; `p1-review.ai-test.spec.ts` đã xóa sạch.
-- [ ] Đính kèm Evidence Block 5 yếu tố tại mục `§I`.
+- [x] `T1.1`..`T1.5` hoàn tất; mọi file mới/sửa đạt ngân sách dòng Rule 15 (`npm run qa:limits -- --strict` exit `0`).
+- [x] `npm test` exit `0` (gồm `sources-playwright-list.test.js` và `pr-impact.test.js`).
+- [x] `npm run qa:check` và `npm run qa:ci` exit `0`.
+- [x] `cd playwright && npm run verify` và `cd playwright && npm run test:deep-engine` exit `0`; `p1-review.ai-test.spec.ts` đã xóa sạch.
+- [x] Đính kèm Evidence Block 5 yếu tố tại mục `§I`.
 
 ---
 
@@ -130,4 +130,10 @@
 ---
 
 ## I. Bằng Chứng Thực Nghiệm (Evidence Block)
-_(Điền khi thực thi hoàn tất)_
+1. **Exact Commands:** `node --test tools/qa/lib/sources-playwright-list.test.js` · `npm run qa:ci` · `cd playwright && npm run verify && npm run test:deep-engine`
+2. **Exit Codes:** `0` · `0` · `0`
+3. **Quantitative Metrics:** `sources-playwright-list.test.js`: `4/4` pass (`2.60s`), 0 `[DEP0190]`; `qa:ci`: `npm test` + `qa:check` (`201` files limits pass, `9` skills/`36` files pass) + `qa:matrix:check` (`24s`); `playwright verify + test:deep-engine`: `66/66` pass (`2.0m`)
+4. **Terminal Output Snippet:**
+   - `QA Code Limits — quét 201 file trong "playwright, tools" ✓ Tất cả file automation đều nằm trong ngưỡng an toàn`
+   - `66 passed (2.0m) | run-receipt.json verdict=COMPLETE`
+5. **Git Revision & Working Tree:** `bcee608107db56c62125a6479fa248d3cd25ae85` (`hadinhkms/mizuchi`, Phase 1 files modified/added, ready to commit)
