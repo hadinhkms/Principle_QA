@@ -2,11 +2,13 @@
 
 > Tài liệu này ghi nhận các hạng mục cần thực hiện bên ngoài phạm vi repository `Principle_QA` (GitHub remote, repo satellite, dịch vụ ngoài hoặc app đích). Các plan tương ứng tại Hub đã hoàn tất 100% phạm vi tự chủ và được archive sạch, không để treo `OPEN` trên Hub.
 
-## 1. Git Hygiene & Remote Branches (Plan 20 — Phase 0 / `GAP-20-4`)
-- **Nhánh local:** `feat/craft-anything-patterns` đã được tích hợp đầy đủ trong `main @ 88eaf60`; dọn nhánh local sau khi merge nhánh hoàn tất plan về `D:\Principle_QA`.
-- **Nhánh remote cũ (Owner xử lý trên GitHub/local khi push):**
-  - `origin/chore/gate-fix-node22` — kiểm tra lại nếu đã merge vào `main` thì xoá nhánh remote.
-  - `origin/docs/qa-exploratory-skill` — kiểm tra lại nếu đã merge vào `main` thì xoá nhánh remote.
+## 1. Git Hygiene & Remote Branches (Plan 20 — Phase 0 / `GAP-20-4` · Rà soát Plan 21 P3.1)
+- **Nhánh local (chờ Owner xác nhận trước khi xoá — không tự ý xoá):**
+  - `feat/craft-anything-patterns` — đã tích hợp vào `main @ 88eaf60` (`Owner: @qa-owner`, `Status: Awaiting Owner Confirmation`).
+  - `hadinhkms/mizuchi` / `hadinhkms/proteus` — nhánh triển khai worktree Plan 21 (`Owner: @qa-owner`, `Status: Active / Merge local sau nghiệm thu`).
+- **Nhánh remote cũ (ngoài phạm vi Hub — chỉ xử lý khi Owner push/dọn trên GitHub):**
+  - `origin/chore/gate-fix-node22` (`Owner: @qa-owner`, `Status: Pending Remote Cleanup`) — kiểm tra nếu đã merge vào `main` thì xoá nhánh remote.
+  - `origin/docs/qa-exploratory-skill` (`Owner: @qa-owner`, `Status: Pending Remote Cleanup`) — kiểm tra nếu đã merge vào `main` thì xoá nhánh remote.
 
 ## 2. Sync & Satellite Repos (Plan 19 — `GAP-19-1`, `GAP-19-2`; `decisions.json` D-01..D-03, D-05..D-09, D-11)
 - **`D:\_Automation-Project` (Hub sync orchestrator):**

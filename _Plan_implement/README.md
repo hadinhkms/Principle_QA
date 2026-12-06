@@ -1,6 +1,6 @@
 # Implementation Plans Dashboard — Principle QA
 
-> **Cập nhật gần nhất:** 2026-12-03 (**1 plan active**, 14/14 plan trước đã hoàn tất & archive)  
+> **Cập nhật gần nhất:** 2026-12-06 (**1 plan active**, 14/14 plan trước đã hoàn tất & archive)  
 > **Chuẩn áp dụng:** Master Process (`.master_process/plan/README.md`, `plan-check`, `plan-archive`).  
 > **Hạng mục ngoài phạm vi Hub:** [EXTERNAL_HANDOFFS.md](EXTERNAL_HANDOFFS.md) (remote GitHub, satellite repos `_Automation-Project` / `CarThings` / `Vieclam24h`, Mixpanel EU MCP, Jira `JS-8939`, app đích thật).
 
@@ -10,7 +10,7 @@
 
 | Mã Plan | Tên Kế Hoạch | Cấp Độ | Trạng Thái | File Overview |
 |---|---|:---:|:---:|---|
-| `PLAN-21-HUB-HARDENING-P0-P3` | Hub Hardening (P0 → P3) | `L2` | `GATE2_LOCKED / READY_FOR_EXECUTION` | [plan-overview.md](plan-21-hub-hardening-p0-p3/plan-overview.md) |
+| `PLAN-21-HUB-HARDENING-P0-P3` | Hub Hardening (P0 → P3) | `L2` | `PHASE0_3_DONE / READY_FOR_GATE4` | [plan-overview.md](plan-21-hub-hardening-p0-p3/plan-overview.md) |
 
 ## 2. 📋 Quy ước & Công cụ kiểm tra
 

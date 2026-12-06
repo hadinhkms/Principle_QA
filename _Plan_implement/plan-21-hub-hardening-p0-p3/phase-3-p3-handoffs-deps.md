@@ -1,6 +1,6 @@
 # Phase 3 — P3 External Handoffs, Dependencies & Final Regression
 
-> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `GATE2_LOCKED / READY_FOR_EXECUTION`  
+> **Parent Plan:** [plan-overview.md](plan-overview.md) · **Status:** `DONE`  
 > **Tác giả Nghiệp vụ:** `@principal-ba` · **Tác giả Kỹ thuật:** `@tl` · Research Gate: R0 Không áp dụng (L2)  
 > **Cấp độ:** `L2` · **Ưu tiên:** `P3` · **Phụ thuộc:** Phase 2
 
@@ -104,11 +104,11 @@
 ---
 
 ## F. Tiêu Chí Ra Phase (Exit Criteria)
-- [ ] `T3.1`..`T3.3` hoàn tất; `_Plan_implement/EXTERNAL_HANDOFFS.md` đã phân tách & cập nhật trạng thái/owner.
-- [ ] `cd playwright && npm ci && npm run verify && npm run test:deep-engine` exit `0`, giữ `typescript` `5.9.x`.
-- [ ] `npm run qa:ci` và `npm test` tại `D:\Principle_QA` exit `0`.
-- [ ] `README.md` và `_Plan_implement/README.md` cập nhật khớp lệnh thực tế; `git status` không còn file rác/nháp.
-- [ ] Đính kèm Evidence Block 5 yếu tố tại mục `§I` và chuyển sang Gate 3 / Gate 4 / Gate 4.5 để đóng Plan 21.
+- [x] `T3.1`..`T3.3` hoàn tất; `_Plan_implement/EXTERNAL_HANDOFFS.md` đã phân tách & cập nhật trạng thái/owner.
+- [x] `cd playwright && npm ci && npm run verify && npm run test:deep-engine` exit `0`, giữ `typescript` `5.9.x`.
+- [x] `npm run qa:ci` và `npm test` tại `D:\Principle_QA` (worktree `mizuchi`) exit `0`.
+- [x] `README.md` và `_Plan_implement/README.md` cập nhật khớp lệnh thực tế; `git status` không còn file rác/nháp.
+- [x] Đính kèm Evidence Block 5 yếu tố tại mục `§I` và chuyển sang Gate 3 / Gate 4 / Gate 4.5 để đóng Plan 21.
 
 ---
 
@@ -119,4 +119,10 @@
 ---
 
 ## I. Bằng Chứng Thực Nghiệm (Evidence Block)
-_(Điền khi thực thi hoàn tất)_
+1. **Exact Commands:** `cd playwright && npm ci && npm run verify && npm run test:deep-engine` · `npm run qa:ci`
+2. **Exit Codes:** `0` · `0`
+3. **Quantitative Metrics:** `typescript@5.9.3` (`npm ci` `118` packages in `5s`); `verify`: `202` files limits pass, `58` tests listed; `test:deep-engine`: `66/66` pass (`2.0m`)
+4. **Terminal Output Snippet:**
+   - `typescript: 5.9.3 | added 118 packages, and audited 119 packages in 5s`
+   - `66 passed (2.0m) | run-receipt.json verdict=COMPLETE`
+5. **Git Revision & Working Tree:** `efab103dd916418cf7a6e85841631e7541167b3e` (`hadinhkms/mizuchi`, Phase 3 changes ready to commit)

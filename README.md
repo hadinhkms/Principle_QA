@@ -153,6 +153,8 @@ npm run test:smoke       # chỉ @smoke
 npm run test:p0          # chỉ @p0
 npm run test:a11y        # chỉ @a11y
 npm run test:cross       # firefox + webkit + mobile-chrome
+npm run test:deep-engine # harness tự kiểm chứng đột biến (HM-00..HM-17)
+npm run test:visual      # visual regression (opt-in, visual.config.ts)
 npm run test:ui          # chế độ UI
 npm run test:debug       # chế độ debug
 npm run report           # mở HTML report
@@ -170,11 +172,13 @@ npm run qa:gaps                 # NÊN THÊM script nào hoặc thiếu test bi�
 npm run qa:impact -- REQ-001    # requirement đổi thì PHẢI SỬA file nào
 npm run qa:drift                # traceability mục ở đâu
 npm run qa:matrix               # tự động tạo/cập nhật ma trận truy vết (traceability.md)
+npm run qa:matrix:check         # kiểm tra traceability.md không bị stale (exit != 0 nếu lệch)
 npm run qa:scaffold             # tự động sinh bộ 3 file REQ/TC/Spec hoặc reverse từ spec (hỗ trợ --wizard)
 npm run qa:summary              # tóm tắt chỉ số sức khỏe QA (hỗ trợ --json cho Dashboard)
 npm run qa:fix                  # tự động sửa và chuẩn hoá liên kết truy vết (hỗ trợ --dry-run)
 npm run qa:boundary             # ranh giới Hub <-> project còn khớp không
-npm run qa:check                # boundary + drift + gaps + limits --strict
+npm run qa:check                # boundary + drift + gaps + limits --strict + skills:check
+npm run qa:ci                   # full gate: npm test + qa:check + qa:matrix:check
 npm run skills:check            # kiểm tra frontmatter, link, npm scripts & helper APIs của .agents/skills/*
 npm run decisions               # quản lý và render nhật ký quyết định kỹ thuật
 ```
