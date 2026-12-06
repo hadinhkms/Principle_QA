@@ -336,6 +336,10 @@ test('AC-P2-04: docs/ (ship) không có broken relative link và không trỏ v�
     const relFile = path.relative(ROOT, file).replace(/\\/g, '/');
     const raw = fs.readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '');
 
+    for (const [, codeRef] of raw.matchAll(/`([^`]*_Plan_implement\/[^`\s]+)`/g)) {
+      assert.fail(`${relFile} (ship) không được tham chiếu inline tới _Plan_implement/ (own): "${codeRef}"`);
+    }
+
     for (const [, targetRaw] of raw.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
       const target = targetRaw.split('#')[0].trim();
       if (!target || /^(https?:|mailto:|#)/.test(target)) continue;

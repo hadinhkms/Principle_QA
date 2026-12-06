@@ -116,4 +116,15 @@ test('resolves barrel index.ts imports, custom qa.config.json projectDir and cir
     listFiles: () => Object.keys(customFiles).filter((k) => k.endsWith('.ts')),
   };
   assert.deepEqual(impactedReqs(['e2e/tests/support/cycle-b.ts'], customIo), ['REQ-022']);
+
+  const trailingFiles = {
+    ...customFiles,
+    'e2e/tests/orders/trailing.spec.ts':
+      "import { helper } from '../support/';\ntest.describe('t', { tag: '@REQ-023' }, () => {});",
+  };
+  const trailingIo = {
+    readFile: (p) => trailingFiles[p] ?? null,
+    listFiles: () => Object.keys(trailingFiles).filter((k) => k.endsWith('.ts')),
+  };
+  assert.deepEqual(impactedReqs(['e2e/tests/support/cycle-b.ts'], trailingIo), ['REQ-022', 'REQ-023']);
 });

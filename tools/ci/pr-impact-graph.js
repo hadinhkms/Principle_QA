@@ -83,8 +83,9 @@ function importTargets(file, text, options = {}) {
   const knownFiles = options.knownFiles || null;
   const targets = [];
   for (const [, spec] of String(text || '').matchAll(IMPORT_RE)) {
-    const resolved = resolveSpecifier(posix(file), spec, aliases);
-    if (!resolved) continue;
+    const rawResolved = resolveSpecifier(posix(file), spec, aliases);
+    if (!rawResolved) continue;
+    const resolved = rawResolved.replace(/\/+$/, '');
     if (knownFiles && !knownFiles.has(resolved) && knownFiles.has(`${resolved}/index`)) {
       targets.push(`${resolved}/index`);
     } else {

@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { execFileSync } = require('node:child_process');
+const { spawnSync } = require('node:child_process');
 const { fetchPlaywrightListJson, resolvePlaywrightCli } = require('./sources-playwright-list');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
@@ -39,12 +39,14 @@ test('fetchPlaywrightListJson runs without DEP0190 shell warning in stderr', () 
     "if (res.error) { console.error(res.error); process.exit(1); }",
     'console.log(JSON.stringify({ suites: Array.isArray(res.json?.suites) }));',
   ].join(' ');
-  const out = execFileSync(process.execPath, ['-e', script], {
+  const res = spawnSync(process.execPath, ['-e', script], {
     cwd: REPO_ROOT,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
   });
-  const parsed = JSON.parse(out.trim());
+  assert.equal(res.status, 0, res.stderr);
+  assert.doesNotMatch(res.stderr, /DEP0190/);
+  const parsed = JSON.parse(res.stdout.trim());
   assert.equal(parsed.suites, true);
 });
 
