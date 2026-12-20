@@ -46,3 +46,8 @@ Toàn bộ trần dòng cứng, mốc vùng vàng 80%, độ dài dòng và quy 
 
 - Khi viết mới hoặc thêm test/logic, chủ động tách spec theo nhóm luồng/chiều kiểm thử (`*.happy.spec.ts`, `*.validation.spec.ts`, `*.security.spec.ts`, `*.resilience.spec.ts`, giữ `{ tag: '@REQ-xxx' }` ở `test.describe`), tách Page Object theo khối UI con và tách `ApiClient` theo domain resource để luôn ở dưới vùng vàng 80%.
 - Chạy `npm run qa:limits -- --strict` (đã tích hợp trong `npm run qa:check`, `playwright` `npm run verify` và CI job `traceability`; có thể bật hook cục bộ opt-in bằng `git config core.hooksPath .githooks`).
+
+## Visual Craft Gate & SARIF tĩnh (Tùy chọn cho repo sản phẩm)
+
+- **Browser Visual Craft Gate (DOM/CSSOM, zero baseline):** dùng `runVisualCraftChecks` / `expectVisualCraft(page, options)` từ `playwright/tests/support/visual-craft-checks.ts` (và bộ luật thuần `visual-craft-rules.ts`) để kiểm 6 chỉ số thị giác trên 4 viewport (`1440 / 1024 / 768 / 390px`), hỗ trợ `archetype: 'workspace' | 'studio'` và guard cho tiếng Việt có dấu. Kiểm tra này tách biệt hoàn toàn với opt-in visual baseline regression (`playwright/visual.config.ts`, `npm run test:visual`). Các hành vi phụ thuộc phần cứng thật (bàn phím ảo iOS, safe-area vật lý, pinch-zoom) luôn giữ nhãn `NOT_VERIFIED_EMULATION_ONLY`.
+- **Cổng SARIF tĩnh tùy chọn trong CI (repo sản phẩm):** dự án sản phẩm có thể bổ sung bước phân tích tĩnh không bắt buộc trong GitHub Actions bằng lệnh `npx impeccable detect --format sarif > impeccable.sarif` và upload qua `github/codeql-action/upload-sarif`. Playwright trong workspace không phụ thuộc gói ngoài này để chạy.

@@ -106,6 +106,33 @@ design choice is not a bug. Use the classification and report rules in the paren
     Combobox, or DatePicker inside a Modal or Drawer) to confirm `Escape` and
     click-outside dismiss only the inner overlay without closing the parent container.
 
+## F. Aesthetic craft and anti-AI-slop
+
+20. **Aesthetic craft, grayscale hierarchy, and anti-AI-slop.** Evaluate visual craft
+    beyond broken geometry:
+    - **Grayscale-First visual hierarchy:** Inspect whether page focal point, grouping,
+      and primary vs. secondary actions stay clear without color (luminance, weight,
+      size, and spacing carry structure rather than hue alone).
+    - **Anti-AI-slop checklist:** Flag recurring decorative clutter when it impairs
+      scannability or visual consistency: nested cards (`border`/`box-shadow`/`radius`
+      stacked 2+ levels without structural need), identical icon+heading+text card grids,
+      repetitive eyebrows/kickers on every block, decorative gradient text that reduces
+      legibility, decorative glassmorphism without contrast/fallback, decorative
+      side-stripe borders, low-contrast gray text on colored fills, raw emoji used in
+      place of product icons, and unstyled default browser surfaces.
+    - **Floating HUD / overlay glassmorphism exception (CAD/NLE):** Do **not** flag
+      `UI-SLOP-xx` for purposeful floating HUD or overlay glassmorphism in CAD, NLE, or
+      studio workspaces when text/controls meet WCAG AA contrast and provide a
+      `prefers-reduced-transparency` fallback.
+    - **Remove-before-add reporting discipline:** State what to **remove** first (not only
+      what to add): `visible problem -> impact on perception/usability -> fix direction`
+      (using concrete steering actions: strip, simplify, tighten, align, clarify).
+    - **Rule 14 boundary:** Classify confirmed visual clutter as `UI-SLOP-xx` (`P0–P3`)
+      and keep source-only observations as `UI-RISK-xx` or `UI-SLOP-xx (Static)`. Only
+      elevate `UI-SLOP-xx` to release-blocking `BUG-xx` when workspace Rule 14 is fully
+      satisfied (reproducible runtime defect with dual-proof blocking a flow or failing
+      accessibility/contrast).
+
 ## Authoritative references
 
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/): use the applicable criteria and exceptions.
@@ -113,4 +140,5 @@ design choice is not a bug. Use the classification and report rules in the paren
   and [enhanced, AAA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced).
 - [MDN viewport lengths](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length)
   and [viewport configuration](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport).
-- [MDN reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion).
+- [MDN reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)
+  and [reduced transparency](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-transparency).

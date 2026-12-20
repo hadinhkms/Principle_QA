@@ -95,6 +95,29 @@ hưởng tới `P-A11Y`/`P-LOWTECH` mà không có đường vòng (tối đa m�
 | Contextual Continuity | Khi mở chi tiết một dòng (drawer/màn con) rồi quay lại hoặc chuyển trang, bộ lọc, sắp xếp và vị trí cuộn có được giữ nguyên không? |
 | Filter & Bulk Clarity | Bộ lọc đang bật có hiện rõ bằng chip/tóm tắt dễ xoá không? Khi chọn hàng loạt qua nhiều trang, người dùng có biết rõ mình đang tác động lên *các dòng trang này* hay *toàn bộ kết quả lọc* không? |
 
+### 6.2. Đánh giá tải nhận thức (Cognitive Load — 8 mục)
+
+Chấm mỗi màn hình/bước theo 8 tiêu chí sau (đếm số mục vi phạm có bằng chứng quan sát):
+
+| # | Tiêu chí | Câu hỏi kiểm tra |
+|---|---|---|
+| 1 | Single focus | Màn hình/vùng hiện tại có một mục tiêu chính rõ ràng thay vì tranh giành sự chú ý giữa nhiều tác vụ? |
+| 2 | Chunking ≤ 4 | Thông tin hoặc nhóm trường liên quan có được chia thành khối gọn ≤ 4 đơn vị mỗi nhóm? |
+| 3 | Grouping | Các thành phần cùng ngữ nghĩa có được gom bằng khoảng trắng/cấu trúc rõ ràng thay vì đặt rời rạc? |
+| 4 | Visual hierarchy | Phân cấp chính–phụ có rõ ngay khi bỏ màu (kích thước, độ đậm, vị trí, khoảng cách)? |
+| 5 | One decision at a time | Mỗi bước trong luồng chỉ yêu cầu người dùng ra một quyết định rõ ràng thay vì trộn nhiều quyết định song song? |
+| 6 | ≤ 4 choices | Tại cùng một điểm chọn, số lựa chọn đồng cấp có giữ ≤ 4 (hoặc đã có phân nhóm/lọc/gợi ý mặc định)? |
+| 7 | Working memory | Người dùng có làm tiếp được mà không phải tự nhớ số liệu/mã từ màn hoặc bước trước? |
+| 8 | Progressive disclosure | Tuỳ chọn nâng cao/ít dùng có được ẩn gọn vào bước sau hoặc ngăn phụ để không đè nặng luồng chính? |
+
+**Thang điểm chung (đồng bộ `Design_Lab`) và ánh xạ sang mã `UXF-xx` (thang mức độ `0–4` tại mục 5):**
+
+| Tổng mục vi phạm | Mức tải nhận thức | Ánh xạ sang `UXF-xx` (thang `0–4`) |
+|---|---|---|
+| `0–1` | Tốt (nhẹ tải) | Mức `0` (không mở `UXF`) hoặc `UXF-xx` mức `1` (thẩm mỹ) nếu chỉ tinh chỉnh nhỏ |
+| `2–3` | Trung bình | `UXF-xx` mức `2` (Nhỏ — gây khựng/chậm nhưng người dùng tự vượt qua) |
+| `4+` | Nặng (quá tải nhận thức) | `UXF-xx` mức `3` (Lớn), hoặc mức `4` (Thảm hoạ) nếu nằm trên luồng tạo giá trị chính / ảnh hưởng `P-A11Y` hoặc `P-LOWTECH` không có đường vòng |
+
 ## 7. Mẫu viết Expected đề xuất
 
 Viết sao cho BA chép thẳng được thành expected và QA kiểm chứng được:

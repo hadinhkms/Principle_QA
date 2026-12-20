@@ -77,9 +77,11 @@ Skill này không gắn nhãn `BUG`.
 
 ## Bước 3 — Đánh giá design và flow
 
-Soát theo reference: **mục 4** (10 heuristic Nielsen) và **mục 6** (checklist design: phân cấp
-thị giác, câu chữ, trạng thái, nhất quán, mobile, hành động nguy hiểm); với màn hình quản trị
-hoặc bảng dữ liệu, soát thêm [checklist Dashboard & Admin Flow](references/personas-and-heuristics.md#61-checklist-b%E1%BB%95-sung-cho-dashboard--admin-flow).
+Soát theo reference: **mục 4** (10 heuristic Nielsen), **mục 6** (checklist design: phân cấp
+thị giác, câu chữ, trạng thái, nhất quán, mobile, hành động nguy hiểm), và **mục 6.2**
+([đánh giá tải nhận thức Cognitive Load 8 mục](references/personas-and-heuristics.md)); với
+màn hình quản trị hoặc bảng dữ liệu, soát thêm
+[checklist Dashboard & Admin Flow](references/personas-and-heuristics.md#61-checklist-b%E1%BB%95-sung-cho-dashboard--admin-flow).
 Chỉ ghi điểm có bằng chứng cụ thể (frame/màn, bước, nguyên văn chữ, ảnh).
 
 Agent không có cảm xúc: nhận định "khó hiểu", "rối" phải gắn tín hiệu quan sát được, ví dụ
@@ -93,7 +95,7 @@ hợp nhất với người dùng cuối → lý do**. Phân loại:
 
 | Loại | Khi nào | Cách viết |
 |---|---|---|
-| `UXF-xx` góp ý | Design/flow đúng spec nhưng chưa tối ưu cho người dùng | Đề xuất cụ thể + lý do; nhiều phương án thì xếp hạng và nói rõ chọn phương án nào |
+| `UXF-xx` góp ý | Design/flow đúng spec nhưng chưa tối ưu cho người dùng (gồm phát hiện tải nhận thức từ mục 6.2: `0–1`/`2–3`/`4+` ánh xạ sang mức `0–4`) | Đề xuất cụ thể + lý do; nhiều phương án thì xếp hạng và nói rõ chọn phương án nào |
 | `EXP-xx` Expected đề xuất | Requirement chưa nói chi tiết (thông báo lỗi, trạng thái rỗng, loading, giới hạn, hành vi khi huỷ…) | Viết thành câu expected kiểm chứng được, ví dụ: "Khi mất mạng lúc gửi, giữ nguyên dữ liệu đã nhập và hiện `Không gửi được, vui lòng thử lại` kèm nút Thử lại" |
 | `SPEC-xx` góp ý đổi spec | Spec/AC đã quy định nhưng chính điều đó gây ma sát | Nêu AC hiện tại, đề xuất thay thế, tác động nếu giữ nguyên |
 | `Q-xxx` câu hỏi | Cần thông tin nghiệp vụ mới quyết được (luật, chính sách, dữ liệu) | Câu hỏi cho PO/BA/Designer kèm phương án gợi ý |

@@ -43,7 +43,8 @@ pages. State the selected mode and reason; neither mode changes the confirmed-bu
 3. Read changed code and enough dependency context to explain its behavior. Load only
    relevant rubric sections (A layout/content, B mobile/input, C state/interaction,
    D overlays/stability/motion/themes, E dashboard/data grid/workflows when reviewing
-   dashboards, data tables, or admin workflows). Do not dump the entire repository, test output,
+   dashboards, data tables, or admin workflows, and F aesthetic craft when checking
+   visual hierarchy, grayscale clarity, or AI-slop). Do not dump the entire repository, test output,
    DOM, or all screenshots into context. Expand to callers, global CSS, or other sections
    when the evidence requires it; do not impose a file/token cap that hides a defect.
 4. Inspect representative changed states and failure evidence. Use region screenshots
@@ -91,7 +92,7 @@ and retain Not verified. Checkpoints never replace mandatory reruns or final gat
   styles and behavior inherited from component libraries.
 - Review web and React Native using platform-appropriate behavior. Do not apply DOM,
   Tailwind, CSS viewport units, or Safari rules directly to native controls.
-- Read relevant sections of [the 19-point rubric](references/ui-review-rubric.md) in
+- Read relevant sections of [the 20-point rubric](references/ui-review-rubric.md) in
   Quick, and all applicable sections in Full. Distinguish checks outside the selected
   review scope from N/A checks and from in-scope checks left Not verified.
 
@@ -102,6 +103,7 @@ Keep **classification**, **severity**, and **confidence** separate:
 | Classification | Required basis |
 | --- | --- |
 | Static risk (`UI-RISK-xx`) | Concrete source path/line and a plausible trigger; rendered impact remains unverified. |
+| Aesthetic / AI-slop (`UI-SLOP-xx`, `P0–P3`) | Rendered visual-craft or AI-slop defect from Section F (remove-before-add format); source-only findings remain `UI-RISK-xx` or `UI-SLOP-xx (Static)`. Only elevate to release-blocking `BUG-xx` when workspace Rule 14 is satisfied. |
 | Confirmed bug (`BUG-xx`) | The reproducibility and dual-proof gate in workspace rule 14 has been satisfied. |
 | Design recommendation (`UI-REC-xx`) | Optional improvement, tied to a user goal; not counted as a defect. |
 | Open question (`Q-xxx`, vd `Q-001`) | Expected behavior or product scope needs confirmation. |
@@ -147,9 +149,13 @@ Keep **classification**, **severity**, and **confidence** separate:
   They do not alone establish full accessibility, correct contrast, focus behavior,
   mobile keyboard behavior, or motion quality. Add focused assertions where needed:
   use `playwright/tests/support/a11y-flows.ts` (`checkDialogFocus`, `checkFormErrors`,
-  `checkReflow`, `expectA11yFlow`) and `playwright/tests/support/a11y-screenshot-pair.ts`
-  (`captureA11yScreenshotPair`), and opt-in visual regression via `playwright/tests/support/visual-*.ts`
-  and `playwright/visual.config.ts` (`npm run test:visual`) when visual baselines are configured.
+  `checkReflow`, `expectA11yFlow`), `playwright/tests/support/a11y-screenshot-pair.ts`
+  (`captureA11yScreenshotPair`), and DOM/CSSOM visual craft checks in
+  `playwright/tests/support/visual-craft-checks.ts` (`runVisualCraftChecks`,
+  `expectVisualCraft`) & `playwright/tests/support/visual-craft-rules.ts` (zero-baseline
+  craft gate, distinct from opt-in visual baseline regression in
+  `playwright/tests/support/visual-assert.ts`, `visual-baseline.ts`, and `visual-env.ts`
+  via `playwright/visual.config.ts` / `npm run test:visual`).
 - Use `deep-guards.ts` for relevant async resilience/idempotency scenarios and
   `captureAnnotatedBugEvidence` from `evidence.ts` for confirmed visual bugs, following
   their actual interfaces. Import test fixtures as required by the workspace.
