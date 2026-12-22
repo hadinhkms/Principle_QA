@@ -50,7 +50,9 @@ function analyse(manifest, root = ROOT) {
       const p = norm(item.path);
       if (!declared.has(p)) declared.set(p, []);
       declared.get(p).push(cat);
-      if (!fs.existsSync(path.join(root, p))) {
+      // `optional` chỉ có hiệu lực ở nhóm own: liên kết cục bộ (junction) không commit nên máy khác và CI không có.
+      const mayBeAbsent = cat === 'own' && item.optional === true;
+      if (!mayBeAbsent && !fs.existsSync(path.join(root, p))) {
         problems.push({
           kind: 'path-khong-ton-tai',
           severity: 'major',

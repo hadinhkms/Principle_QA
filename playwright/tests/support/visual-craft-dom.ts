@@ -65,9 +65,13 @@ export async function collectStaticCraftSnapshot(page: Page): Promise<Omit<DomCr
     const isExcluded = (el: Element, cs: CSSStyleDeclaration): boolean =>
       SHELL.has(el.tagName) || el.matches('[role="dialog"],[role="menu"],[role="listbox"],[aria-modal="true"],[data-craft-ignore]') ||
       ((cs.position === 'fixed' || cs.position === 'absolute') && (parseInt(cs.zIndex, 10) || 0) >= 10);
+    const SIDES = ['top', 'right', 'bottom', 'left'];
+    const isClear = (v: string): boolean => /transparent|rgba\([^)]*,\s*0\)|\/\s*0%?\s*\)/.test(v);
+    // Split layers on commas outside color functions; Tailwind `shadow-none` computes to transparent layers, not 'none'.
+    const hasVisibleShadow = (v: string): boolean => v !== 'none' && v.split(/,(?![^(]*\))/).some((layer) => !isClear(layer));
     const isCard = (el: Element, cs: CSSStyleDeclaration, r: DOMRect): boolean =>
       isVisible(cs, r) && !isExcluded(el, cs) && r.width >= 180 && r.height >= 80 &&
-      (cs.boxShadow !== 'none' || ((parseFloat(cs.borderTopWidth) || 0) >= 1 && cs.borderTopStyle !== 'none' && cs.borderTopColor !== 'rgba(0, 0, 0, 0)'));
+      (hasVisibleShadow(cs.boxShadow) || SIDES.filter((s) => (parseFloat(cs.getPropertyValue(`border-${s}-width`)) || 0) >= 1 && !isClear(cs.getPropertyValue(`border-${s}-color`))).length >= 3);
 
     const nestedCards: DomCraftSnapshot['nestedCards'] = [];
     for (const el of Array.from(document.querySelectorAll('div,section,article,li'))) {

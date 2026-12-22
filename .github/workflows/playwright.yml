@@ -120,9 +120,26 @@ jobs:
       - name: Run QA CI gate (unit test, boundary, drift, gaps, limits, skills, matrix freshness)
         run: npm run qa:ci
 
+  # Repo chưa khai báo ứng dụng để test: E2E được bỏ qua và nói rõ, không tính là đạt.
+  # Đặt repository variable BASE_URL là E2E chạy lại; khi đó thiếu secret vẫn đỏ như cũ.
+  e2e-not-configured:
+    name: E2E NOT CONFIGURED (skipped, not passed)
+    if: ${{ vars.BASE_URL == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Report that E2E did not run
+        run: |
+          echo "::warning title=E2E not configured::Repository variable BASE_URL is empty, so no E2E test ran. This is not a pass."
+          echo "### E2E: chưa cấu hình, không chạy test nào (không phải PASS)" >> "$GITHUB_STEP_SUMMARY"
+
   e2e:
     name: E2E (shard ${{ matrix.shard }}/2)
     needs: [quality, traceability]
+    if: ${{ vars.BASE_URL != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -198,7 +215,7 @@ jobs:
   report:
     name: Merge report
     needs: e2e
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.e2e.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

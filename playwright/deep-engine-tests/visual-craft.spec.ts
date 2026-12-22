@@ -81,4 +81,36 @@ test.describe('Phase 2 - Automated Browser Visual Craft Gate (HM-18)', () => {
     expect(emptyReport.skippedRules).toContain('reducedMotion');
     await expectVisualCraft(page, { archetype: 'landing', failOn: ['P0', 'P1', 'P2'] });
   });
+
+  test('HM-18 - TC-2.4 dividers and fully transparent shadows are not cards; visible borders and shadows still are', async ({
+    page,
+  }) => {
+    const wrap = async (style: string): Promise<string[]> => {
+      await page.setContent(
+        `<main><section id="outer" style="padding:16px;width:600px;${style}">
+          <article id="inner" style="border:1px solid #ccc;width:300px;height:120px">Card</article>
+        </section></main>`,
+      );
+      const report = await runVisualCraftChecks(page);
+      return report.violations.filter((v) => v.rule === 'noNestedCardSlop').map((v) => v.selector);
+    };
+
+    for (const style of [
+      'border-top:1px solid #ccc',
+      'border-block:1px solid #ccc',
+      'box-shadow:0 0 #0000,0 0 #0000',
+      'box-shadow:0 1px 3px rgb(0 0 0 / 0)',
+      'border:1px solid transparent',
+    ]) {
+      expect(await wrap(style), `not a card: ${style}`).toEqual([]);
+    }
+    for (const style of [
+      'border:1px solid #ccc',
+      'border:1px solid #ccc;border-left:0',
+      'box-shadow:0 0 #0000,0 1px 3px rgb(0 0 0 / 0.1)',
+      'box-shadow:0 1px 3px rgb(255, 0, 0)',
+    ]) {
+      expect(await wrap(style), `is a card: ${style}`).toEqual(['#inner']);
+    }
+  });
 });
