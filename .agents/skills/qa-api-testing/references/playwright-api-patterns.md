@@ -13,8 +13,15 @@
 Because `playwright/eslint.config.mjs` enforces `'playwright/no-conditional-in-test': 'error'` on `tests/**/*.spec.ts`, keep conditional branching (such as idempotent teardown ignoring `404` or building dynamic auth headers) inside `playwright/tests/api/api-client.ts`:
 
 ```typescript
-import type { APIRequestContext, APIResponse } from '@playwright/test';
-import { env, optionalEnv } from '../support/env';
+import { test as base, expect, type APIRequestContext, type APIResponse } from '@playwright/test';
+
+// Project-owned file: the Hub ships no fixture or env helper files. Create it yourself and copy the sample below.
+export function requireEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(`[env] Missing required env var ${name}`);
+  return value;
+}
+export const optionalEnv = (name: string, fallback: string): string => process.env[name] ?? fallback;
 
 export interface RequestOptions {
   token?: string;
@@ -36,7 +43,7 @@ export class ApiClient {
   }
 
   public url(pathname: string): string {
-    return new URL(pathname, env.apiBaseURL).toString();
+    return new URL(pathname, requireEnv('API_BASE_URL')).toString();
   }
 
   async get(pathname: string, options?: RequestOptions): Promise<APIResponse> {
@@ -82,6 +89,12 @@ export class ApiClient {
     }
   }
 }
+
+// Exposes the `api` fixture used by the samples below (import from './api/api-client').
+export const test = base.extend<{ api: ApiClient }>({
+  api: async ({ request }, use) => { await use(new ApiClient(request)); },
+});
+export { expect };
 ```
 
 ---
@@ -92,7 +105,7 @@ Never trust the `POST` response alone. Always verify status, headers, exact sche
 
 ```typescript
 import { randomUUID } from 'node:crypto';
-import { test, expect } from '../fixtures/test-fixtures';
+import { test, expect } from './api/api-client';
 
 test.describe('REQ-002 - User Management API', { tag: '@REQ-002' }, () => {
   test(
@@ -163,7 +176,7 @@ When testing invalid payloads (`400`/`422`), verify both the structured error re
 
 ```typescript
 import { randomUUID } from 'node:crypto';
-import { test, expect } from '../fixtures/test-fixtures';
+import { test, expect } from './api/api-client';
 import { UNICODE_OVERFLOW_PAYLOADS } from '../support/deep-guards';
 
 test.describe('REQ-002 - User Management API', { tag: '@REQ-002' }, () => {
@@ -212,8 +225,7 @@ test.describe('REQ-002 - User Management API', { tag: '@REQ-002' }, () => {
 
 ```typescript
 import { randomUUID } from 'node:crypto';
-import { test, expect } from '../fixtures/test-fixtures';
-import { requireEnv } from '../support/env';
+import { test, expect, requireEnv } from './api/api-client';
 
 test.describe('REQ-002 - User Management API Security', { tag: '@REQ-002' }, () => {
   test(
@@ -279,7 +291,7 @@ Use `Promise.all` to fire parallel requests and prove atomic locking / idempoten
 
 ```typescript
 import { randomUUID } from 'node:crypto';
-import { test, expect } from '../fixtures/test-fixtures';
+import { test, expect } from './api/api-client';
 
 test.describe('REQ-003 - Order & Coupon API Concurrency', { tag: '@REQ-003' }, () => {
   test(
@@ -351,27 +363,25 @@ Follow `docs/test-data-management.md`: use `api` to seed state in milliseconds, 
 
 ```typescript
 import { randomUUID } from 'node:crypto';
-import { test, expect } from '../fixtures/test-fixtures';
+import { test, expect } from './api/api-client';
 import { expectNoHorizontalScroll } from '../support/ui-checks';
 
 test.describe('REQ-004 - Hybrid API Seed and UI Verification', { tag: '@REQ-004' }, () => {
   test(
     'TC-007 - AC-007 displays API-seeded user profile accurately on Dashboard UI',
     { tag: ['@p1', '@ui', '@api'] },
-    async ({ page, api, dashboardPage }) => {
+    async ({ page, api }) => {
       const email = `hybrid.${randomUUID()}@example.com`;
-      const userId = await api.createUser({
-        email,
-        password: 'StrongPassword!123',
-        role: 'viewer',
-      });
+      const created = await api.post('/api/users', { data: { email, fullName: 'Hybrid User', role: 'viewer' } });
+      expect(created.status()).toBe(201);
+      const { id: userId } = (await created.json()) as { id: string };
 
       try {
         await page.goto('/dashboard');
-        await expect(dashboardPage.heading).toBeVisible();
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         await expectNoHorizontalScroll(page);
       } finally {
-        await api.deleteUser(userId);
+        await api.deleteIgnoreNotFound(`/api/users/${userId}`);
       }
     },
   );

@@ -13,7 +13,7 @@ dùng cột "Mã chuẩn để trích dẫn" dưới đây.
 | SDH-03 | Bền vững sau reload | `DH-11` |
 | SDH-04 | UI geometry & a11y | Chưa có mã chuẩn — trích dẫn helper + capability `ui-geometry`/`a11y` |
 | SDH-05 | XSS & injection sinks | `DH-05` |
-| SDH-06 | Lỗi ngầm console/pageerror/5xx | Chưa có mã chuẩn — trích dẫn `runtimeTrap` |
+| SDH-06 | Lỗi ngầm console/pageerror/5xx | Chưa có mã chuẩn — dùng `page.on('console'\|'pageerror'\|'response')` |
 
 Category của mục SDH-04 dưới đây là `Resilience & Recovery` chỉ vì enum catalog hiện chưa có nhóm UI;
 đừng suy ra rằng lỗi hình học là lỗi phục hồi.
@@ -60,4 +60,4 @@ Category của mục SDH-04 dưới đây là `Resilience & Recovery` chỉ vì 
 - **Category**: Resilience & Recovery
 - **Trigger**: Mọi kịch bản kiểm thử E2E tương tác với trang web và gọi API nền.
 - **Failure Mode**: Giao diện bề ngoài vẫn chuyển trang hoặc hiển thị thông báo chung chung nhưng bên dưới phát sinh `Uncaught TypeError`, `console.error`, ảnh `<img>` gãy (`naturalWidth === 0`) hoặc API phụ trả về HTTP `>= 500`.
-- **Actionable Check**: Luôn import `{ test, expect }` từ `fixtures/test-fixtures` để kích hoạt bẫy lỗi tự động `runtimeTrap` (Zero-Config Runtime Trap).
+- **Actionable Check**: Import `{ test, expect }` từ `@playwright/test` và gắn `page.on('console')`, `page.on('pageerror')`, `page.on('response')` (status ≥ 500) trong test hoặc fixture của dự án (Hub không ship bẫy lỗi tự động), rồi `expect(errors).toEqual([])` cuối test.

@@ -34,7 +34,7 @@ dẫn finding, dùng cột "Mã chuẩn để trích dẫn" dưới đây.
 - **Category**: Parallel Isolation
 - **Trigger**: Biến toàn cục lưu giữ token/ID giữa các `test(...)` hoặc test sau giả định dữ liệu do test trước tạo ra.
 - **Failure Mode**: Khi chạy CI `fullyParallel: true` hoặc `--repeat-each`, thứ tự chạy thay đổi làm test thất bại ngẫu nhiên hoặc ghi đè dữ liệu của nhau.
-- **Actionable Check**: Mỗi `test(...)` phải tự thiết lập dữ liệu độc lập và dùng `runtimeTrap` riêng biệt theo từng `page` fixture.
+- **Actionable Check**: Mỗi `test(...)` phải tự thiết lập dữ liệu độc lập và gắn bộ lắng nghe lỗi riêng (`page.on('console'|'pageerror')`) theo từng `page` fixture; `runtimeTrap` là của dự án, Hub không ship.
 
 ### [SPA-04] Chỉ kiểm tra sự tồn tại bề mặt của phần tử (Weak Existence-Only Assertion)
 <!-- staticRule: weak-existence-assertion | coverage: partial -->
