@@ -63,6 +63,32 @@ test('path khai thừa ở nhóm own cũng bị bắt: không chỉ riêng ship 
   });
 });
 
+test('own + optional: true được phép vắng mặt (junction cục bộ không có trên CI), --strict exit 0', () => {
+  withRepo({
+    ...CLEAN,
+    'sync-manifest.json': manifest({
+      own: [{ path: 'requirements', hubModule: 'requirements' }, { path: '.master_process', optional: true }],
+    }),
+  }, (root) => {
+    assert.deepEqual(runJson(root).report.problems, []);
+    assert.equal(run(root, ['--strict']).status, 0);
+  });
+});
+
+test('optional không nới các nhóm khác, và phải là đúng true: ship/seed hay "true" vẫn bị bắt', () => {
+  const gone = { path: 'ghost', optional: true };
+  for (const [cat, entry] of [['ship', gone], ['seed', gone], ['own', { ...gone, optional: 'true' }]]) {
+    const base = JSON.parse(CLEAN['sync-manifest.json']);
+    withRepo({
+      ...CLEAN,
+      'sync-manifest.json': JSON.stringify({ ...base, [cat]: [...base[cat], entry] }),
+    }, (root) => {
+      assert.deepEqual(wheres(runJson(root).report, 'path-khong-ton-tai'), ['ghost'], cat);
+      assert.equal(run(root, ['--strict']).status, 1, cat);
+    });
+  }
+});
+
 // ---------------------------------------------------------------------------
 // Loại 2: một path khai ở hai nhóm
 // ---------------------------------------------------------------------------

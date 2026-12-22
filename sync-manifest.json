@@ -188,6 +188,7 @@
     },
     {
       "path": ".master_process",
+      "optional": true,
       "reason": "Liên kết Junction trỏ tới D:/_Master_process - quy trình chung, không sync từ Hub."
     },
     {

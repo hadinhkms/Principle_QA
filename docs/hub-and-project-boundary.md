@@ -68,6 +68,9 @@ Mục `own` khai `hubModule` để nói nó tương ứng với module nào bên
 đường dẫn: `playwright/tests/pages` có segment đầu là `playwright`, nhưng thứ Hub cấm là
 `pages`.
 
+Mục `own` khai `"optional": true` thì được phép vắng mặt. Chỉ dùng cho liên kết cục bộ không commit
+(như junction `.master_process`); ở nhóm `ship` và `seed` cờ này không có tác dụng.
+
 ## Thêm thư mục mới
 
 1. Quyết định nhóm: nó có business không? Project có cần sửa không?
