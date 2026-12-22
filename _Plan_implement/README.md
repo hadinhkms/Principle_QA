@@ -12,7 +12,7 @@
 |---|---|:---:|:---:|---|
 | `PLAN-21-HUB-HARDENING-P0-P3` | Hub Hardening (P0 → P3) | `L2` | `PHASE0_3_DONE / READY_FOR_GATE4` | [plan-overview.md](plan-21-hub-hardening-p0-p3/plan-overview.md) |
 | `PLAN-QA-karpathy-examples-2026-12-06` | QA Anti-Overengineering Examples | `L1` | `DRAFT` | [plan-overview.md](karpathy-examples-qa/plan-overview.md) |
-| `PLAN-QA-uiux-aesthetic-upgrade-2026-12-19` | QA Aesthetic Critique & Browser Visual Craft Gate (`RES-50`) | `L3` | `DRAFT` | [plan-overview.md](uiux-aesthetic-upgrade/plan-overview.md) |
+| `PLAN-QA-uiux-aesthetic-upgrade-2026-12-19` | QA Aesthetic Critique & Browser Visual Craft Gate (`RES-52`) | `L3` | `DRAFT` | [plan-overview.md](uiux-aesthetic-upgrade/plan-overview.md) |
 
 ## 2. 📋 Quy ước & Công cụ kiểm tra
 

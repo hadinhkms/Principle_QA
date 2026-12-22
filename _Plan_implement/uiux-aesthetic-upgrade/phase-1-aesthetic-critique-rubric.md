@@ -1,6 +1,6 @@
 # Phase 1 — Aesthetic Craft & Cognitive Load Critique Layer (`qa-ui-review` & `qa-user-perspective`)
 
-> **Tác giả Nghiệp vụ:** @ba · **Tác giả Kỹ thuật:** @tl · **Research:** `RES-50` · **Revision:** `R2` (`DEC-WAVE2-03`)  
+> **Tác giả Nghiệp vụ:** @ba · **Tác giả Kỹ thuật:** @tl · **Research:** `RES-52` · **Revision:** `R2` (`DEC-WAVE2-03`)  
 > **Cấp độ:** L3 · **Trạng thái:** `IMPLEMENTED — READY FOR GATE 3/4`
 
 ---
