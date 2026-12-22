@@ -97,6 +97,7 @@ test.describe('Phase 2 - Automated Browser Visual Craft Gate (HM-18)', () => {
 
     for (const style of [
       'border-top:1px solid #ccc',
+      'border-block:1px solid #ccc',
       'box-shadow:0 0 #0000,0 0 #0000',
       'box-shadow:0 1px 3px rgb(0 0 0 / 0)',
       'border:1px solid transparent',
@@ -105,6 +106,7 @@ test.describe('Phase 2 - Automated Browser Visual Craft Gate (HM-18)', () => {
     }
     for (const style of [
       'border:1px solid #ccc',
+      'border:1px solid #ccc;border-left:0',
       'box-shadow:0 0 #0000,0 1px 3px rgb(0 0 0 / 0.1)',
       'box-shadow:0 1px 3px rgb(255, 0, 0)',
     ]) {

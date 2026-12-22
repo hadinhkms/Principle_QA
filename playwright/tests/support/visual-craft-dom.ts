@@ -71,7 +71,7 @@ export async function collectStaticCraftSnapshot(page: Page): Promise<Omit<DomCr
     const hasVisibleShadow = (v: string): boolean => v !== 'none' && v.split(/,(?![^(]*\))/).some((layer) => !isClear(layer));
     const isCard = (el: Element, cs: CSSStyleDeclaration, r: DOMRect): boolean =>
       isVisible(cs, r) && !isExcluded(el, cs) && r.width >= 180 && r.height >= 80 &&
-      (hasVisibleShadow(cs.boxShadow) || SIDES.every((s) => (parseFloat(cs.getPropertyValue(`border-${s}-width`)) || 0) >= 1 && !isClear(cs.getPropertyValue(`border-${s}-color`))));
+      (hasVisibleShadow(cs.boxShadow) || SIDES.filter((s) => (parseFloat(cs.getPropertyValue(`border-${s}-width`)) || 0) >= 1 && !isClear(cs.getPropertyValue(`border-${s}-color`))).length >= 3);
 
     const nestedCards: DomCraftSnapshot['nestedCards'] = [];
     for (const el of Array.from(document.querySelectorAll('div,section,article,li'))) {
