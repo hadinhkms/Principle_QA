@@ -22,6 +22,17 @@ export async function collectStaticCraftSnapshot(page: Page): Promise<Omit<DomCr
       headings.push({ level: Number(el.tagName[1]), fontSize: parseFloat(cs.fontSize) || 0, selector: sel(el) });
     }
 
+    // Text sits in a column when it, or an ancestor below body, has a sibling beside it on the same row.
+    const inColumn = (el: Element): boolean => {
+      for (let a: Element | null = el; a && a !== document.body; a = a.parentElement) {
+        const ar = a.getBoundingClientRect();
+        for (const o of Array.from(a.parentElement?.children ?? [])) {
+          const or = o.getBoundingClientRect();
+          if (o !== a && or.width > 0 && or.height > 0 && or.top < ar.bottom - 1 && or.bottom > ar.top + 1 && (or.right <= ar.left + 1 || or.left >= ar.right - 1)) return true;
+        }
+      }
+      return false;
+    };
     const prose: DomCraftSnapshot['prose'] = [];
     for (const el of Array.from(document.querySelectorAll('p'))) {
       if ((el.textContent || '').trim().length < 120 || el.closest('table,pre,aside')) continue;
@@ -33,7 +44,7 @@ export async function collectStaticCraftSnapshot(page: Page): Promise<Omit<DomCr
       const chPx = measured > 2 ? measured : fs * 0.55;
       const lhPx = cs.lineHeight === 'normal' ? fs * 1.2 : parseFloat(cs.lineHeight) || fs * 1.2;
       const clipped = (cs.overflow === 'hidden' || cs.overflowY === 'hidden') && el.scrollHeight > el.clientHeight + 1;
-      prose.push({ selector: sel(el), charsPerLine: Math.round(r.width / chPx), lineHeightRatio: Number((lhPx / fs).toFixed(2)), clipped, widthRatio: Number((r.width / vw).toFixed(2)) });
+      prose.push({ selector: sel(el), charsPerLine: Math.round(r.width / chPx), lineHeightRatio: Number((lhPx / fs).toFixed(2)), clipped, widthRatio: Number((r.width / vw).toFixed(2)), inColumn: inColumn(el) });
     }
 
     const navs: DomCraftSnapshot['navs'] = [];
@@ -68,7 +79,12 @@ export async function collectStaticCraftSnapshot(page: Page): Promise<Omit<DomCr
     const SIDES = ['top', 'right', 'bottom', 'left'];
     const isClear = (v: string): boolean => /transparent|rgba\([^)]*,\s*0\)|\/\s*0%?\s*\)/.test(v);
     // Split layers on commas outside color functions; Tailwind `shadow-none` computes to transparent layers, not 'none'.
-    const hasVisibleShadow = (v: string): boolean => v !== 'none' && v.split(/,(?![^(]*\))/).some((layer) => !isClear(layer));
+    // A hairline rule (blur 0, spread 0, one axis offset <= 2px) draws a divider, not a card edge.
+    const isRule = (l: string): boolean => {
+      const [x, y, b = 0, sp = 0] = (l.replace(/\([^)]*\)/g, '').match(/-?[\d.]+px/g) || []).map(parseFloat);
+      return b === 0 && sp === 0 && (x === 0) !== (y === 0) && Math.abs(x) + Math.abs(y) <= 2;
+    };
+    const hasVisibleShadow = (v: string): boolean => v !== 'none' && v.split(/,(?![^(]*\))/).some((layer) => !isClear(layer) && !isRule(layer));
     const isCard = (el: Element, cs: CSSStyleDeclaration, r: DOMRect): boolean =>
       isVisible(cs, r) && !isExcluded(el, cs) && r.width >= 180 && r.height >= 80 &&
       (hasVisibleShadow(cs.boxShadow) || SIDES.filter((s) => (parseFloat(cs.getPropertyValue(`border-${s}-width`)) || 0) >= 1 && !isClear(cs.getPropertyValue(`border-${s}-color`))).length >= 3);
@@ -86,30 +102,4 @@ export async function collectStaticCraftSnapshot(page: Page): Promise<Omit<DomCr
     }
     return { viewportWidth: vw, headings, prose, navs, imageGroups, nestedCards };
   });
-}
-
-export async function scanMotionElements(page: Page, reducedPhase: boolean): Promise<DomCraftSnapshot['motion']> {
-  return page.evaluate((inReduced) => {
-    const parseMaxMs = (v: string): number =>
-      Math.max(0, ...v.split(',').map((t) => { const s = t.trim(); return s.endsWith('ms') ? parseFloat(s) || 0 : s.endsWith('s') ? (parseFloat(s) || 0) * 1000 : 0; }));
-    const sel = (el: Element): string => (el.id ? `#${el.id}` : el.getAttribute('data-testid') ? `[data-testid="${el.getAttribute('data-testid')}"]` : el.tagName.toLowerCase());
-    let totalAnimated = 0;
-    const offenders: Array<{ selector: string; durationMs: number; kind: string }> = [];
-    for (const el of Array.from(document.querySelectorAll('*'))) {
-      if (el.closest('[role="progressbar"],[aria-busy="true"]')) continue;
-      const [cs, r] = [getComputedStyle(el), el.getBoundingClientRect()];
-      if (cs.display === 'none' || cs.visibility === 'hidden' || (r.width === 0 && r.height === 0)) continue;
-      const animMs = cs.animationName !== 'none' ? parseMaxMs(cs.animationDuration) : 0;
-      const transMs = cs.transitionProperty !== 'none' ? parseMaxMs(cs.transitionDuration) : 0;
-      if (animMs === 0 && transMs === 0) continue;
-      totalAnimated += 1;
-      if (!inReduced) continue;
-      if (animMs > 150) offenders.push({ selector: sel(el), durationMs: Math.round(animMs), kind: 'animation' });
-      const props = cs.transitionProperty.split(',').map((p) => p.trim());
-      if (transMs > 150 && !(props.length > 0 && props.every((p) => p === 'opacity') && transMs <= 150)) {
-        offenders.push({ selector: sel(el), durationMs: Math.round(transMs), kind: 'transition' });
-      }
-    }
-    return { totalAnimated, offenders };
-  }, reducedPhase);
 }
