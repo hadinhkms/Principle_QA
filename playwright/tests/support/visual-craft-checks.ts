@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test';
-import { collectStaticCraftSnapshot, scanMotionElements } from './visual-craft-dom';
+import { collectStaticCraftSnapshot } from './visual-craft-dom';
+import { scanMotionElements } from './visual-craft-motion';
 import {
   evaluateVisualCraftSnapshot,
   type DomCraftSnapshot,
@@ -46,12 +47,14 @@ export async function runVisualCraftChecks(
   if (!options?.disabledRules?.includes('reducedMotion')) {
     const baseline = await scanMotionElements(page, false);
     if (baseline.totalAnimated > 0) {
+      // Playwright cannot read the emulated value back, so read it from the page and restore exactly that.
+      const wasReduced = await page.evaluate(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       await page.emulateMedia({ reducedMotion: 'reduce' });
       try {
         const reduced = await scanMotionElements(page, true);
         motion = { totalAnimated: baseline.totalAnimated, offenders: reduced.offenders };
       } finally {
-        await page.emulateMedia({ reducedMotion: null });
+        await page.emulateMedia({ reducedMotion: wasReduced ? 'reduce' : 'no-preference' });
       }
     }
   }

@@ -2,6 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 import { initEvidenceRun } from './tests/support/evidence-run';
 
 const isCI = !!process.env.CI;
+const PERF_SPEC = '**/performance-adapter.spec.ts';
 // Chốt runId/command/source identity một lần ở runner; worker kế thừa qua env.
 initEvidenceRun(__dirname);
 
@@ -39,6 +40,15 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testIgnore: PERF_SPEC,
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      // Đo latency thật nên không được tranh CPU với worker khác: chỉ chạy sau khi 'chromium' xong.
+      // Chạy riêng file này: thêm `--project=performance --no-deps`.
+      name: 'performance',
+      testMatch: PERF_SPEC,
+      dependencies: ['chromium'],
       use: { ...devices['Desktop Chrome'] },
     },
   ],

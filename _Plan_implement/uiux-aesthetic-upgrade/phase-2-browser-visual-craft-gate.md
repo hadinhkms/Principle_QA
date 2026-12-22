@@ -1,6 +1,6 @@
 # Phase 2 — Automated Browser Visual Craft Gate & SARIF CI Integration
 
-> **Tác giả Nghiệp vụ:** @ba · **Tác giả Kỹ thuật:** @tl · **Research:** `RES-50` · **Revision:** `R2` (`DEC-WAVE2-03`)  
+> **Tác giả Nghiệp vụ:** @ba · **Tác giả Kỹ thuật:** @tl · **Research:** `RES-52` · **Revision:** `R2` (`DEC-WAVE2-03`)  
 > **Cấp độ:** L3 · **Trạng thái:** `IMPLEMENTED — READY FOR GATE 3/4`
 
 ---

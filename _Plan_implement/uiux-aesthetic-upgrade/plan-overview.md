@@ -2,7 +2,7 @@
 
 > **Plan ID:** `PLAN-QA-uiux-aesthetic-upgrade-2026-12-19` · **Revision:** `R2` (`DEC-WAVE2-03`) · **Baseline:** `377d032` · **Cấp độ:** L3  
 > **Trạng thái:** `IMPLEMENTED — READY FOR GATE 3/4`  
-> **Research:** `RES-50` (`PASS`) · `D:\_Master_Process\research\RES-50-uiux-aesthetic-skills\report.md`
+> **Research:** `RES-52` (`PASS`) · `D:\_Master_Process\research\RES-50-uiux-aesthetic-skills\report.md`
 
 ---
 
@@ -25,7 +25,7 @@ Phase 1 (Section F Rubric & Cognitive Load Skills) ──► Phase 2 (Playwright
 ```
 
 ## 3. Research Impact
-> Research: `RES-50` · `D:\_Master_Process\research\RES-50-uiux-aesthetic-skills\report.md`
+> Research: `RES-52` · `D:\_Master_Process\research\RES-50-uiux-aesthetic-skills\report.md`
 
 | IMP | Chủ | Xử lý | Lý do | Áp dụng ở | Kiểm chứng |
 |---|---|---|---|---|---|

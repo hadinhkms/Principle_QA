@@ -29,7 +29,7 @@ export interface VisualCraftReport {
 export interface DomCraftSnapshot {
   viewportWidth: number;
   headings: Array<{ level: number; fontSize: number; selector: string }>;
-  prose: Array<{ selector: string; charsPerLine: number; lineHeightRatio: number; clipped: boolean; widthRatio: number }>;
+  prose: Array<{ selector: string; charsPerLine: number; lineHeightRatio: number; clipped: boolean; widthRatio: number; inColumn?: boolean }>;
   navs: Array<{ selector: string; directLinks: number }>;
   imageGroups: Array<{ container: string; items: Array<{ selector: string; radiusPx: number }> }>;
   nestedCards: Array<{ selector: string; depth: number }>;
@@ -71,7 +71,7 @@ export function evaluateVisualCraftSnapshot(snap: DomCraftSnapshot, options?: Vi
     for (const p of snap.prose) {
       const checkMin = snap.viewportWidth >= 520 || p.widthRatio < 0.75;
       if (p.charsPerLine > 80 || (checkMin && p.charsPerLine < 45)) {
-        push({ rule: 'readableMeasure', selector: p.selector, computedValue: `${p.charsPerLine}ch`, expected: '45–80ch', severity: 'P1' });
+        push({ rule: 'readableMeasure', selector: p.selector, computedValue: `${p.charsPerLine}ch`, expected: '45–80ch', severity: p.charsPerLine < 45 && p.inColumn ? 'P2' : 'P1' });
       }
       if (p.lineHeightRatio < 1.45) {
         push({ rule: 'readableMeasure', selector: p.selector, computedValue: `line-height=${p.lineHeightRatio}${p.clipped ? ' (clipped)' : ''}`, expected: 'line-height >= 1.45', severity: p.clipped ? 'P0' : 'P1' });
