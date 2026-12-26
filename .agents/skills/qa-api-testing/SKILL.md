@@ -105,9 +105,10 @@ When authoring or auditing API Acceptance Criteria (`AC-xxx`), `Rules and valida
 Follow the patterns in [references/playwright-api-patterns.md](references/playwright-api-patterns.md) and enforce these mandatory workspace rules:
 
 1. **Imports & Fixtures**:
-   - Import `{ test, expect }` from `@playwright/test`, or from the project's own `api-client.ts` fixture (the Hub does not ship it; copy the `api-client.ts` block in the patterns reference).
-   - Use `{ request, api }` fixtures in test blocks (`request` is Playwright's `APIRequestContext`; `api` is the project's `ApiClient` from `playwright/tests/api/api-client.ts`, which you create).
-   - Read URLs and credentials only through `requireEnv()` / `optionalEnv()` (checked `process.env`), defined in the project's `api-client.ts`; never hard-code them.
+   - Always import `{ test, expect } from '../fixtures/test-fixtures'` (never from `@playwright/test`).
+   - Only if the project has no `fixtures/test-fixtures.ts` (for example one scaffolded with Master Process `init --with-playwright`): add the two fallback files from section 1 of the patterns reference and import from `'../support/project-api-client'` instead. Never overwrite an existing `api-client.ts` or `env.ts`.
+   - Use `{ request, api }` fixtures in test blocks (`request` is Playwright's `APIRequestContext`; `api` is `ApiClient` from `playwright/tests/api/api-client.ts`).
+   - Read URLs and credentials exclusively via `env`, `requireEnv()`, or `optionalEnv()` from `playwright/tests/support/env.ts`.
 
 2. **Traceability & ESLint Compliance (`playwright/eslint.config.mjs`)**:
    - `test.describe('REQ-xxx - <Feature>', { tag: '@REQ-xxx' }, () => { ... })`

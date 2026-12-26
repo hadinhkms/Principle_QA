@@ -13,15 +13,8 @@
 Because `playwright/eslint.config.mjs` enforces `'playwright/no-conditional-in-test': 'error'` on `tests/**/*.spec.ts`, keep conditional branching (such as idempotent teardown ignoring `404` or building dynamic auth headers) inside `playwright/tests/api/api-client.ts`:
 
 ```typescript
-import { test as base, expect, type APIRequestContext, type APIResponse } from '@playwright/test';
-
-// Project-owned file: the Hub ships no fixture or env helper files. Create it yourself and copy the sample below.
-export function requireEnv(name: string): string {
-  const value = process.env[name];
-  if (!value) throw new Error(`[env] Missing required env var ${name}`);
-  return value;
-}
-export const optionalEnv = (name: string, fallback: string): string => process.env[name] ?? fallback;
+import type { APIRequestContext, APIResponse } from '@playwright/test';
+import { env, optionalEnv } from '../support/env';
 
 export interface RequestOptions {
   token?: string;
@@ -43,7 +36,7 @@ export class ApiClient {
   }
 
   public url(pathname: string): string {
-    return new URL(pathname, requireEnv('API_BASE_URL')).toString();
+    return new URL(pathname, env.apiBaseURL).toString();
   }
 
   async get(pathname: string, options?: RequestOptions): Promise<APIResponse> {
@@ -89,10 +82,41 @@ export class ApiClient {
     }
   }
 }
+```
 
-// Exposes the `api` fixture used by the samples below (import from './api/api-client').
+**Fallback: the project has no `fixtures/test-fixtures.ts`** (for example one scaffolded with Master Process `init --with-playwright`). Skip this in a workspace that already has that file. Otherwise save the class above as `api/api-client.ts` next to the `support/` folder, add the two files below, and change the import in the samples from `'../fixtures/test-fixtures'` to `'../support/project-api-client'`. This fallback has no `runtimeTrap`, so attach `page.on('console')`, `page.on('pageerror')` and `page.on('response')` yourself in UI tests.
+
+`support/env.ts`:
+
+```typescript
+export function requireEnv(name: string): string {
+  const value = process.env[name];
+  if (value === undefined || value.trim() === '') throw new Error(`[config] Missing required env var ${name}`);
+  return value;
+}
+
+export function optionalEnv(name: string, fallback: string): string {
+  const value = process.env[name];
+  return value === undefined || value.trim() === '' ? fallback : value;
+}
+
+export const env = {
+  get apiBaseURL(): string {
+    return requireEnv('API_BASE_URL');
+  },
+};
+```
+
+`support/project-api-client.ts`:
+
+```typescript
+import { test as base, expect } from '@playwright/test';
+import { ApiClient } from '../api/api-client';
+
 export const test = base.extend<{ api: ApiClient }>({
-  api: async ({ request }, use) => { await use(new ApiClient(request)); },
+  api: async ({ request }, use) => {
+    await use(new ApiClient(request));
+  },
 });
 export { expect };
 ```
@@ -105,7 +129,7 @@ Never trust the `POST` response alone. Always verify status, headers, exact sche
 
 ```typescript
 import { randomUUID } from 'node:crypto';
-import { test, expect } from './api/api-client';
+import { test, expect } from '../fixtures/test-fixtures';
 
 test.describe('REQ-002 - User Management API', { tag: '@REQ-002' }, () => {
   test(
@@ -176,7 +200,7 @@ When testing invalid payloads (`400`/`422`), verify both the structured error re
 
 ```typescript
 import { randomUUID } from 'node:crypto';
-import { test, expect } from './api/api-client';
+import { test, expect } from '../fixtures/test-fixtures';
 import { UNICODE_OVERFLOW_PAYLOADS } from '../support/deep-guards';
 
 test.describe('REQ-002 - User Management API', { tag: '@REQ-002' }, () => {
@@ -225,7 +249,8 @@ test.describe('REQ-002 - User Management API', { tag: '@REQ-002' }, () => {
 
 ```typescript
 import { randomUUID } from 'node:crypto';
-import { test, expect, requireEnv } from './api/api-client';
+import { test, expect } from '../fixtures/test-fixtures';
+import { requireEnv } from '../support/env';
 
 test.describe('REQ-002 - User Management API Security', { tag: '@REQ-002' }, () => {
   test(
@@ -291,7 +316,7 @@ Use `Promise.all` to fire parallel requests and prove atomic locking / idempoten
 
 ```typescript
 import { randomUUID } from 'node:crypto';
-import { test, expect } from './api/api-client';
+import { test, expect } from '../fixtures/test-fixtures';
 
 test.describe('REQ-003 - Order & Coupon API Concurrency', { tag: '@REQ-003' }, () => {
   test(
@@ -363,7 +388,7 @@ Follow `docs/test-data-management.md`: use `api` to seed state in milliseconds, 
 
 ```typescript
 import { randomUUID } from 'node:crypto';
-import { test, expect } from './api/api-client';
+import { test, expect } from '../fixtures/test-fixtures';
 import { expectNoHorizontalScroll } from '../support/ui-checks';
 
 test.describe('REQ-004 - Hybrid API Seed and UI Verification', { tag: '@REQ-004' }, () => {
@@ -372,7 +397,7 @@ test.describe('REQ-004 - Hybrid API Seed and UI Verification', { tag: '@REQ-004'
     { tag: ['@p1', '@ui', '@api'] },
     async ({ page, api }) => {
       const email = `hybrid.${randomUUID()}@example.com`;
-      const created = await api.post('/api/users', { data: { email, fullName: 'Hybrid User', role: 'viewer' } });
+      const created = await api.post('/api/users', { data: { email, password: 'StrongPassword!123', role: 'viewer' } });
       expect(created.status()).toBe(201);
       const { id: userId } = (await created.json()) as { id: string };
 
