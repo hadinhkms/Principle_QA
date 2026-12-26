@@ -46,7 +46,7 @@ Mỗi kịch bản E2E hoặc Integration quan trọng phải kiểm chứng đ�
    - Với luồng hành trình chính (`@journey`), ghi lại ảnh chụp tại các mốc chuyển trạng thái (**Milestone States**: Khởi tạo $\to$ Nhập liệu $\to$ Submit $\to$ Hoàn tất) qua `captureJourneyStep()`.
 
 2. **Lớp Mạng, Runtime & Chịu lỗi (Network, API & Resilience Layer):**
-   - Fixture `runtimeTrap` tự động giám sát và chặn mọi lỗi ngầm: `console.error`, `pageerror` (Uncaught Exception), và HTTP `5xx` trên các request cùng origin.
+   - Fixture `runtimeTrap` tự động giám sát và chặn mọi lỗi ngầm: `console.error`, `pageerror` (Uncaught Exception), và HTTP `5xx` trên các request cùng origin. Dự án không có fixture này: tự gắn `page.on('console'|'pageerror'|'response')` (chỉ tính `5xx` cùng origin) rồi `expect(errors).toEqual([])` cuối test.
    - Áp dụng các hàm bảo vệ chuyên sâu trong `playwright/tests/support/deep-guards.ts`:
      - Chống gửi trùng khi nhấn đúp: `expectIdempotentSubmit(page, trigger, urlPattern)`
      - Bảo toàn dữ liệu form khi lỗi mạng/5xx: `expectNetworkFaultRecovery(page, trigger, options)`
@@ -72,7 +72,7 @@ Khi phát hiện một test fail hoặc hành vi bất thường, **bắt buộc
    - Chạy lại kịch bản trong trạng thái sạch: **2 lần liên tiếp** (`npx playwright test <spec> --repeat-each=2`) cho bug deterministic, **3 lần** (`--repeat-each=3`) cho bug intermittent/flaky, hoặc gọi lại API độc lập. Chỉ khi lỗi tái hiện nhất quán mới được công nhận là **Confirmed Bug (`BUG-xx`)**.
 3. **Bước 4.3 — Bằng chứng kép & Trình bày Báo cáo Bug (Dual Proof):**
    - **Mục mô tả tình huống:** Đặt tên đúng là **`Bối cảnh nghiệp vụ`** (ngắn gọn, tự nhiên, dễ hình dung tác động tới người dùng/hệ thống).
-   - **Bằng chứng thực thi:** Log từ `runtimeTrap`, cURL/HTTP status & payload thực tế, kết quả truy vấn DB thực tế so với mong đợi.
+   - **Bằng chứng thực thi:** Log từ `runtimeTrap` (hoặc log `console`/`pageerror`/`5xx` tự thu nếu dự án không có), cURL/HTTP status & payload thực tế, kết quả truy vấn DB thực tế so với mong đợi.
    - **Bằng chứng mã nguồn:** Chỉ rõ `file:line` gây lỗi (nếu có quyền đọc source app) hoặc chuỗi `Steps to Reproduce` tối giản.
    - **Bằng chứng hình ảnh (`Visual Evidence`):** Bắt buộc khoanh vùng **khung đỏ** trực tiếp vào vị trí bị sai bằng `captureAnnotatedBugEvidence` trong `playwright/tests/support/evidence.ts`.
 4. **Bước 4.4 — Bug Evidence Gate:** Trước khi viết bug draft, qua đủ 4 cổng trong

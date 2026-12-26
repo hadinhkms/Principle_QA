@@ -84,6 +84,43 @@ export class ApiClient {
 }
 ```
 
+**Fallback: the project has no `fixtures/test-fixtures.ts`** (for example one scaffolded with Master Process `init --with-playwright`). Skip this in a workspace that already has that file. Otherwise save the class above as `api/api-client.ts` next to the `support/` folder, add the two files below, and change the import in the samples from `'../fixtures/test-fixtures'` to `'../support/project-api-client'`. Set `API_BASE_URL` before running; the client fails fast without it. This fallback has no `runtimeTrap`, so in UI tests attach `page.on('console')`, `page.on('pageerror')` and `page.on('response')` (`5xx` on the app's own origin) yourself.
+
+`support/env.ts`:
+
+```typescript
+export function requireEnv(name: string): string {
+  const value = process.env[name];
+  if (value === undefined || value.trim() === '') throw new Error(`[config] Missing required env var ${name}`);
+  return value;
+}
+
+export function optionalEnv(name: string, fallback: string): string {
+  const value = process.env[name];
+  return value === undefined || value.trim() === '' ? fallback : value;
+}
+
+export const env = {
+  get apiBaseURL(): string {
+    return requireEnv('API_BASE_URL');
+  },
+};
+```
+
+`support/project-api-client.ts`:
+
+```typescript
+import { test as base, expect } from '@playwright/test';
+import { ApiClient } from '../api/api-client';
+
+export const test = base.extend<{ api: ApiClient }>({
+  api: async ({ request }, use) => {
+    await use(new ApiClient(request));
+  },
+});
+export { expect };
+```
+
 ---
 
 ## 2. Pattern A: Contract, Schema & Read-After-Write Persistence (`@p0 @smoke @api`)
@@ -164,7 +201,6 @@ When testing invalid payloads (`400`/`422`), verify both the structured error re
 ```typescript
 import { randomUUID } from 'node:crypto';
 import { test, expect } from '../fixtures/test-fixtures';
-import { UNICODE_OVERFLOW_PAYLOADS } from '../support/deep-guards';
 
 test.describe('REQ-002 - User Management API', { tag: '@REQ-002' }, () => {
   test(
@@ -189,7 +225,7 @@ test.describe('REQ-002 - User Management API', { tag: '@REQ-002' }, () => {
 
         // 2. Unicode / length overflow probe
         const overflowRes = await api.patch(`/api/users/${id}`, {
-          data: { fullName: UNICODE_OVERFLOW_PAYLOADS[2] },
+          data: { fullName: 'A'.repeat(1024) },
         });
         expect(overflowRes.status()).toBe(422);
 
@@ -358,20 +394,18 @@ test.describe('REQ-004 - Hybrid API Seed and UI Verification', { tag: '@REQ-004'
   test(
     'TC-007 - AC-007 displays API-seeded user profile accurately on Dashboard UI',
     { tag: ['@p1', '@ui', '@api'] },
-    async ({ page, api, dashboardPage }) => {
+    async ({ page, api }) => {
       const email = `hybrid.${randomUUID()}@example.com`;
-      const userId = await api.createUser({
-        email,
-        password: 'StrongPassword!123',
-        role: 'viewer',
-      });
+      const created = await api.post('/api/users', { data: { email, password: 'StrongPassword!123', role: 'viewer' } });
+      expect(created.status()).toBe(201);
+      const { id: userId } = (await created.json()) as { id: string };
 
       try {
         await page.goto('/dashboard');
-        await expect(dashboardPage.heading).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
         await expectNoHorizontalScroll(page);
       } finally {
-        await api.deleteUser(userId);
+        await api.deleteIgnoreNotFound(`/api/users/${userId}`);
       }
     },
   );
