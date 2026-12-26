@@ -46,7 +46,7 @@ Mỗi kịch bản E2E hoặc Integration quan trọng phải kiểm chứng đ�
    - Với luồng hành trình chính (`@journey`), ghi lại ảnh chụp tại các mốc chuyển trạng thái (**Milestone States**: Khởi tạo $\to$ Nhập liệu $\to$ Submit $\to$ Hoàn tất) qua `captureJourneyStep()`.
 
 2. **Lớp Mạng, Runtime & Chịu lỗi (Network, API & Resilience Layer):**
-   - Fixture `runtimeTrap` tự động giám sát và chặn mọi lỗi ngầm: `console.error`, `pageerror` (Uncaught Exception), và HTTP `5xx` trên các request cùng origin. Dự án không có fixture này: tự gắn `page.on('console'|'pageerror'|'response')` rồi `expect(errors).toEqual([])` cuối test.
+   - Fixture `runtimeTrap` tự động giám sát và chặn mọi lỗi ngầm: `console.error`, `pageerror` (Uncaught Exception), và HTTP `5xx` trên các request cùng origin. Dự án không có fixture này: tự gắn `page.on('console'|'pageerror'|'response')` (chỉ tính `5xx` cùng origin) rồi `expect(errors).toEqual([])` cuối test.
    - Áp dụng các hàm bảo vệ chuyên sâu trong `playwright/tests/support/deep-guards.ts`:
      - Chống gửi trùng khi nhấn đúp: `expectIdempotentSubmit(page, trigger, urlPattern)`
      - Bảo toàn dữ liệu form khi lỗi mạng/5xx: `expectNetworkFaultRecovery(page, trigger, options)`

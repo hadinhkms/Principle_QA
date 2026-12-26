@@ -106,7 +106,7 @@ Follow the patterns in [references/playwright-api-patterns.md](references/playwr
 
 1. **Imports & Fixtures**:
    - Always import `{ test, expect } from '../fixtures/test-fixtures'` (never from `@playwright/test`).
-   - Only if the project has no `fixtures/test-fixtures.ts` (for example one scaffolded with Master Process `init --with-playwright`): add the two fallback files from section 1 of the patterns reference and import from `'../support/project-api-client'` instead. Never overwrite an existing `api-client.ts` or `env.ts`.
+   - Only if the project has no `fixtures/test-fixtures.ts` (for example one scaffolded with Master Process `init --with-playwright`): follow the fallback in section 1 of the patterns reference (save `api/api-client.ts`, `support/env.ts` and `support/project-api-client.ts` in the folder that holds the project's `support/`) and import from `'../support/project-api-client'` instead. The `playwright/tests/api/` and `playwright/tests/support/` paths below are this workspace's; use the fallback paths in such a project. Never overwrite an existing `api-client.ts` or `env.ts`.
    - Use `{ request, api }` fixtures in test blocks (`request` is Playwright's `APIRequestContext`; `api` is `ApiClient` from `playwright/tests/api/api-client.ts`).
    - Read URLs and credentials exclusively via `env`, `requireEnv()`, or `optionalEnv()` from `playwright/tests/support/env.ts`.
 

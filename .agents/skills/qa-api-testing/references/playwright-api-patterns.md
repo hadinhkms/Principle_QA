@@ -84,7 +84,7 @@ export class ApiClient {
 }
 ```
 
-**Fallback: the project has no `fixtures/test-fixtures.ts`** (for example one scaffolded with Master Process `init --with-playwright`). Skip this in a workspace that already has that file. Otherwise save the class above as `api/api-client.ts` next to the `support/` folder, add the two files below, and change the import in the samples from `'../fixtures/test-fixtures'` to `'../support/project-api-client'`. This fallback has no `runtimeTrap`, so attach `page.on('console')`, `page.on('pageerror')` and `page.on('response')` yourself in UI tests.
+**Fallback: the project has no `fixtures/test-fixtures.ts`** (for example one scaffolded with Master Process `init --with-playwright`). Skip this in a workspace that already has that file. Otherwise save the class above as `api/api-client.ts` next to the `support/` folder, add the two files below, and change the import in the samples from `'../fixtures/test-fixtures'` to `'../support/project-api-client'`. Set `API_BASE_URL` before running; the client fails fast without it. This fallback has no `runtimeTrap`, so in UI tests attach `page.on('console')`, `page.on('pageerror')` and `page.on('response')` (`5xx` on the app's own origin) yourself.
 
 `support/env.ts`:
 
@@ -201,7 +201,6 @@ When testing invalid payloads (`400`/`422`), verify both the structured error re
 ```typescript
 import { randomUUID } from 'node:crypto';
 import { test, expect } from '../fixtures/test-fixtures';
-import { UNICODE_OVERFLOW_PAYLOADS } from '../support/deep-guards';
 
 test.describe('REQ-002 - User Management API', { tag: '@REQ-002' }, () => {
   test(
@@ -226,7 +225,7 @@ test.describe('REQ-002 - User Management API', { tag: '@REQ-002' }, () => {
 
         // 2. Unicode / length overflow probe
         const overflowRes = await api.patch(`/api/users/${id}`, {
-          data: { fullName: UNICODE_OVERFLOW_PAYLOADS[2] },
+          data: { fullName: 'A'.repeat(1024) },
         });
         expect(overflowRes.status()).toBe(422);
 
@@ -403,7 +402,7 @@ test.describe('REQ-004 - Hybrid API Seed and UI Verification', { tag: '@REQ-004'
 
       try {
         await page.goto('/dashboard');
-        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
         await expectNoHorizontalScroll(page);
       } finally {
         await api.deleteIgnoreNotFound(`/api/users/${userId}`);
