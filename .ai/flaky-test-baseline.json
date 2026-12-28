@@ -8,9 +8,7 @@
     "test-no-wall-clock": {
       "playwright/deep-engine-tests/performance-adapter.spec.ts": 2
     },
-    "test-skip-needs-quarantine": {
-      "tools/qa/lib/commands-deep.test.js": 1
-    },
+    "test-skip-needs-quarantine": {},
     "test-timeout-needs-reason": {},
     "test-no-in-test-import-actual": {}
   }
