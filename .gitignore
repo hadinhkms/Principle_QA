@@ -81,6 +81,7 @@ __pycache__/
 .coverage
 .coverage.*
 .gate-artifacts/
+.ai/intermediate/
 .DS_Store
 Thumbs.db
 .venv/
